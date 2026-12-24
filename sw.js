@@ -1,4 +1,4 @@
-const prefix='war-strategy-ww2-live-',version=prefix+'31e3f227e117';
+const prefix='war-strategy-ww2-live-',version=prefix+'07a984381d9e';
 const base=self.registration.scope;
 const core=['index.html','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
 self.addEventListener('install',event=>{
