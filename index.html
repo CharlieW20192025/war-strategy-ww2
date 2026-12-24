@@ -1146,6 +1146,187 @@ main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:52px}
 .odds b{font-size:14px}.fire-tags{font-size:10px;line-height:1.3;margin-top:2px;padding-top:2px}
 }
 
+#phone-tools{display:none}
+#field-print span{min-width:0;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+@media(pointer:coarse),(max-width:767px),(max-height:520px){
+body,button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button{touch-action:manipulation}
+#war-canvas,#turntable,#dock-tab-bar{touch-action:none;-webkit-user-select:none;user-select:none}
+html,body{overscroll-behavior:none}
+body{height:100dvh!important}
+#cmd-selected:not(.hidden){display:flex;flex-direction:column;gap:7px}
+#cmd-selected:not(.hidden)>*{margin:0}
+#cmd-selected #field-print{order:-3;flex:none;align-items:center;height:58px;gap:6px;padding:8px 10px}
+#field-print span{font-size:14px}#field-print b{font-size:12px;color:var(--mint)}
+#cmd-selected #sel-ops{order:-2;flex:none}
+#cmd-selected #sel-ops:empty{display:none}
+#cmd-selected #sel-ops:not(:has(button)){padding:3px;border:0}
+#sel-ops .battle-choices button{min-height:39px}
+#action-rail{padding:4px 0 7px;gap:4px}
+#action-rail button{min-height:38px;white-space:nowrap;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+#action-rail #btn-hq{flex:.85}
+#finder-input,#find-nation,.quality-box select{font-size:16px}
+#sys-menu-pop{z-index:80;max-height:calc(100dvh - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;overscroll-behavior:contain}
+#sys-menu-pop button{min-height:41px}
+#theatre .clash-head{height:41px}
+#theatre .clash-head button{min-height:39px}
+#theatre:not(.hidden):not(.large){top:calc(80px + env(safe-area-inset-top));animation:none}
+#combat-preview{max-width:94%}
+main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:var(--bar-clearance,138px)!important}
+#map-zoom-controls {transform:none;max-width:44px}
+#map-zoom-controls button{width:35px;height:35px}
+#map-mode-body>div{max-width:100%;flex-wrap:wrap;gap:1px}
+#map-mode-panel .map-mode-btn{min-width:35px;min-height:34px}
+#map-mode-panel #btn-toggle-mapmode{min-height:35px;min-width:57px}
+#navigator.folded #nav-actions button{min-width:35px;height:36px;line-height:1.3}
+#navigator.folded{width:133px}
+#tile-hover-card{display:none!important}
+#nav-actions button{touch-action:manipulation}
+#modal-save .modal-warroom,#modal-ledger .modal-warroom,#modal-mobile-install .modal-warroom,#modal-guide .modal-warroom,#modal-quality>section,#modal-event>div{max-height:92dvh;overflow-y:auto}
+#hud-toolbar button{letter-spacing:0}
+#model-ops button{min-height:36px}
+#btn-exec-planned,#btn-cancel-planned{min-height:40px}
+#planned-order-bar{flex-wrap:wrap;max-height:36dvh;overflow:auto}
+#po-route-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#po-div-controls button{min-width:33px;min-height:36px}
+#fire-result{font-size:12px;top:19%;max-width:87%;padding:7px 12px}
+#hud-faction-name{max-width:67px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hud-date{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#title-screen .front-content{padding-bottom:env(safe-area-inset-bottom)}
+}
+@media(max-width:767px) and (orientation:portrait),(max-width:559px){
+body>header.hud-header{padding-top:max(4px,env(safe-area-inset-top))!important;min-height:calc(74px + env(safe-area-inset-top))!important}
+#hud-toolbar button{height:36px}
+#phone-tools{position:absolute;bottom:9px;display:flex;align-items:center;right:8px;gap:3px;z-index:14;background:#0d2025ed;border-radius:4px;border:1px solid var(--edge);padding:3px}
+#phone-tools button{padding:4px 8px;min-height:35px;color:#edf3ed;font-weight:600;font-size:12px;border-radius:2px;background:#243e42}
+#phone-tools #quick-hq{background:#53452f;color:#ffe2a4}
+#phone-tools #quick-cancel{color:#abdcda}
+main:has(#planned-order-bar:not(.hidden)) #phone-tools,#workspace-main:has(#command-dock.dock-open) #phone-tools{display:none}
+#workspace-main:has(#command-dock.dock-open) #navigator{display:none}
+#last-engagement:not(.hidden){bottom:60px!important}
+#workspace-main:has(#command-dock.dock-open) #last-engagement{bottom:9px!important}
+#navigator:not(.folded){bottom:62px}
+#command-dock:not(.dock-open){height:calc(44px + env(safe-area-inset-bottom))!important}
+#command-dock.dock-open{height:min(51dvh,516px)!important;min-height:236px}
+#dock-tab-bar .dock-tab,#dock-toggle-btn{height:43px}
+#planned-order-bar>div:first-child{display:flex;align-items:center;justify-content:center;gap:4px;max-width:98%;flex-direction:row}
+#fuel-order{white-space:nowrap;font-size:11px}
+#map-zoom-controls #btn-zoom-reset{display:none}
+#btn-title-new,#btn-title-continue{min-height:46px}
+#nav-actions{gap:1px}
+#navigator.folded{bottom:9px;left:7px}
+#hud-faction-name{max-width:54px}
+#hud-date{max-width:95px}
+#map-mode-body{position:absolute;top:42px;left:0;width:calc(100vw - 71px)}
+#map-mode-body>div{display:grid;grid-template-columns:repeat(4,1fr);width:min(230px,100%)}
+#map-mode-body .hidden{display:none}
+#hud-toolbar #btn-end-turn{min-width:91px}
+body #map-legend-strip{display:none!important}
+#modal-scenario .theatre-tabs button{min-height:40px}
+}
+@media(max-width:370px){
+#phone-tools{max-width:calc(100% - 133px);gap:2px}
+#phone-tools button{font-size:11px;padding:3px 6px}
+#quick-ready{display:none}
+#navigator.folded{width:118px}
+#hud-toolbar button{font-size:11px;padding-inline:2px}
+#hud-toolbar #btn-end-turn{min-width:83px}
+#tab-orders #action-rail button{font-size:11px}
+#hud-faction-name{max-width:39px}
+#po-div-controls #btn-po-half,#po-div-controls #btn-po-all{display:none}
+}
+@media(max-height:520px) and (min-width:560px){
+body>header.hud-header{flex-wrap:nowrap!important;min-height:42px!important;max-height:46px!important;height:42px!important}
+body>header.hud-header>div:first-child{flex:1 1 auto!important;justify-content:flex-start;min-width:0;overflow:hidden}
+#hud-toolbar{width:auto;flex:0 0 260px}#hud-toolbar #btn-guide{display:none}
+#command-dock{padding-bottom:env(safe-area-inset-bottom)}
+#hud-toolbar button{height:34px}
+#cmd-selected #field-print{height:39px}
+#cmd-selected #field-print b{display:none}
+#theatre:not(.hidden):not(.large){top:52px;width:min(87vw,148vh)}
+#navigator.folded{width:123px}
+#landscape-dock-btn{display:inline-flex}
+#map-zoom-controls{transform:scale(.9)}
+#action-rail #cycle-ready{font-size:0}#action-rail #rail-ready{font-size:12px}#action-rail #rail-ready:before{content:"待命 "}
+#action-rail #find-place{flex:0 0 27px}
+#action-rail button{height:34px;min-height:34px;font-size:11px}
+#dock-tab-bar .dock-tab{font-size:10px;padding:6px 0}
+#planned-order-bar #btn-cancel-planned,#planned-order-bar #btn-exec-planned{min-height:33px;max-height:37px}
+#planned-order-bar #po-div-controls button{min-height:31px}
+#planned-order-bar #btn-po-half,#planned-order-bar #btn-po-all{display:none}
+#theatre.large:not(.hidden){max-height:96dvh}
+#po-div-controls{max-height:36px}
+#last-engagement:not(.hidden){bottom:8px}
+}
+@media(max-height:520px) and (min-width:560px) and (max-width:720px){
+#hud-turn,#hud-date{display:none}
+#hud-toolbar{flex:0 0 220px;gap:3px}
+#hud-toolbar #btn-end-turn{min-width:80px;font-size:11px}
+#command-dock .dock-tab{font-size:10px}
+#command-dock #btn-dock-collapse{display:none}
+}
+.pocket-row{display:flex;gap:15px;align-items:center;background:#122329;padding:12px;border:1px solid var(--edge)}
+.pocket-row img{width:min(126px,29vw);height:auto;flex:none}.pocket-row strong{font-size:16px;color:var(--paper)}.pocket-row p{margin:6px 0 10px;font-size:12px;color:#d1dddd;line-height:1.5}.pocket-row a{font-size:13px;color:#f6cb86;text-decoration:underline}
+#modal-mobile-install>div{max-height:91dvh;overflow:auto}
+#modal-mobile-install .warroom-header{position:sticky;top:0;z-index:1;background:#142327}
+#download-armies:not(.hidden){padding:8px 0;display:flex;align-items:center;gap:11px;color:#b6cfcf}#cache-army{padding:9px 12px;white-space:nowrap;min-width:104px}
+body #action-rail #btn-hq{flex:1.15;white-space:nowrap}
+#toast-box{width:max-content;max-width:85%;text-align:center}
+@media(max-width:480px){
+#hud-sup:before{content:"资 ";font-size:10px;color:#c2d9db}
+#hud-oil:before{content:"油 ";font-size:10px;color:#c2d9db}
+#hud-prov:before{content:"地 ";font-size:10px;color:#c2d9db}
+#hud-sup-rate{display:none}
+body #planned-order-bar button{min-height:36px}#btn-close-mobile-install{min-width:38px;min-height:38px}
+#toast-box{top:48px;max-width:89%}
+#toast-text{font-size:11px}
+}
+@media(max-width:359px){#hud-sup:before,#hud-oil:before,#hud-prov:before{display:none}body #hud-toolbar{gap:3px}}
+@media(max-height:520px) and (min-width:560px){
+body>header.hud-header{min-height:42px!important;padding:2px max(6px,env(safe-area-inset-right)) 2px max(6px,env(safe-area-inset-left))!important}
+body #action-rail #btn-hq{flex:1.4}
+#workspace-main #action-rail #cycle-ready{flex:1.2}
+#hud-toolbar button{min-width:37px}
+}
+
+#theatre:not(.hidden){position:fixed;top:16vh;left:calc(50vw - min(13.65vw,212px));transform:translateX(-50%);width:min(730px,63vw,116vh);z-index:36;pointer-events:none;border:1px solid #dac28b9c;box-shadow:0 14px 56px #02090bbf;background:#122429;animation:fromsky .23s ease-out}
+#theatre.large:not(.hidden){left:50vw;top:50%;transform:translate(-50%,-50%);width:min(1026px,94vw,162vh);z-index:75;box-shadow:0 0 0 130vmax #071013c4;animation:none;pointer-events:all}
+@keyframes fromsky{from{opacity:0;top:12vh}to{opacity:1;top:16vh}}
+.clash-head{height:39px;display:flex;align-items:center;gap:14px;padding:0 13px;color:#e0e9e4;font-size:13px;letter-spacing:.04em;pointer-events:auto}
+#theatre-place{color:#f1cf8a;margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.clash-head button{font-size:12px;padding:7px;white-space:nowrap;color:var(--gold)}
+.clash-title{font-size:12px;color:#c8ded9;white-space:nowrap}
+#encounter-film{display:block;width:100%;height:auto;pointer-events:all;cursor:pointer}
+#last-engagement:not(.hidden){position:absolute;right:14px;bottom:53px;z-index:12;font-size:12px;font-weight:600;border:1px solid #f4cd8c6b;border-radius:3px;padding:7px 12px;background:#0a1b21ed;color:#e7cb95}
+main:has(#planned-order-bar:not(.hidden)) #last-engagement{display:none}
+@media(max-width:767px),(max-height:500px){#theatre:not(.hidden){width:min(96vw,124vh);left:50%;top:18vh}.clash-head{height:34px;gap:3px;font-size:12px;padding:0 7px}.clash-title{display:none}#last-engagement:not(.hidden){bottom:10px;right:9px}#theatre.large:not(.hidden){width:min(96vw,152vh);top:50%}}
+@media(prefers-reduced-motion:reduce){#theatre{animation:none!important}}
+
+#modal-hq:not(.hidden){position:fixed;inset:0;background:#030c10cb;backdrop-filter:blur(7px);z-index:77;display:grid;place-items:center;color:var(--ink)}
+.order-book{width:min(790px,96vw);max-height:94dvh;overflow:auto;padding:22px 25px;background:linear-gradient(#172a2fea,#0d1d22 47%),url(horizons.png) left top/200% auto;border:1px solid #b6a16d99;box-shadow:0 14px 55px #0008}
+.hq-title,.hq-overview{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hq-title h2{font-size:24px;line-height:1.5;margin:4px 0}
+.hq-title button{height:34px;width:34px;flex:none}
+.hq-overview{border-bottom:1px solid var(--edge);padding-bottom:14px;font-size:13px;color:#bfd3d2}
+#hq-inspect{color:var(--gold);flex:none;padding:5px}
+#hq-points{font-size:14px;display:flex;align-items:center;gap:6px;color:var(--gold);margin:15px 0 5px}
+#hq-points i{background:#3c5357;display:inline-block;width:21px;height:9px;transform:skew(-24deg)}
+#hq-points i.lit{background:#fad38b;box-shadow:0 0 8px #feb85347}
+.order-book p{font-size:13px;line-height:1.6;color:#c3d3d1}
+#hq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+#hq-grid button{display:grid;grid-template-columns:42px 1fr;gap:8px 12px;text-align:left;align-items:start;padding:15px;border:1px solid #91a5a24d;background:#ffffff08;border-radius:3px}
+#hq-grid button:hover:not(:disabled),#hq-grid button.issued{border-color:var(--plan);background:#ffffff13}
+#hq-grid button:disabled:not(.issued){filter:saturate(.41);opacity:.65}
+.hq-icon{border-radius:50%;background:#0a151a;color:var(--plan);box-shadow:inset 0 0 0 3px #193136,inset 0 0 0 4px var(--plan);border:1px solid var(--plan);display:grid;place-items:center;height:42px;font:bold 19px var(--serif)}
+.order-detail strong{display:block;font:bold 17px var(--serif);color:var(--plan);margin-bottom:6px}
+.order-detail small{display:block;font-size:12.5px;color:#d8e1df;line-height:1.68}
+#hq-grid em{font-size:12px;grid-column:2;text-align:right;align-self:end;color:var(--plan);font-style:normal}
+#hq-rail{padding:12px 16px;border-left:2px solid var(--gold);background:#edc98a0d;color:#f5dcb5}
+#action-rail #btn-hq{background:#3f3829;border-color:#d5a96988;color:#f6d28e;flex:.76}
+#action-rail #btn-hq.inforce{color:#a7e9df;background:#17403f;border-color:#7db3a9aa}
+@media(max-width:630px){.order-book{padding:15px}.hq-title h2{font-size:18px}.hq-overview,.order-book p{font-size:12px}#hq-grid{grid-template-columns:1fr;gap:6px}#hq-grid button{position:relative;padding:10px;grid-template-columns:34px auto}#hq-grid em{position:absolute;right:11px;top:11px}.hq-icon{height:34px;font-size:15px}.order-detail strong{font-size:15px}.order-detail small{font-size:12px}}
+@media(max-width:361px),(max-height:460px){#action-rail button{padding:5px 2px!important}}
+
 #field-print:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1.55;background-image:url(units.png);background-size:304% 304%;background-position:inherit;z-index:-2}
 body #field-print{background-image:none}
 #modal-museum .museum-body .model-ring{top:58%;height:30%}
@@ -1308,6 +1489,8 @@ body #field-print{background-image:none}
 <canvas id="overview" width="376" height="220" aria-label="点选小地图移动视野"></canvas>
 </div>
 
+<button id="last-engagement" class="hidden" title="回放上次交火 (R)">▷ 交火回放</button>
+<div id="phone-tools"><button id="quick-front">前线</button><button id="quick-ready">待命</button><button id="quick-hq">作战令</button><button id="quick-cancel" class="hidden">取消</button></div>
       <div class="map-vignette"></div>
 
       
@@ -1450,7 +1633,7 @@ body #field-print{background-image:none}
  <button id="report-view" title="指挥简报 (Esc)">简报</button>
  <button id="cycle-front" title="下一支前线部队 (F)">前线</button>
  <button id="cycle-ready" title="下一支待命部队 (N)">待命 <span id="rail-ready"></span> ›</button>
- <button id="find-place" aria-label="查找省份或部队" title="搜索 (/)"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div>
+ <button id="btn-hq" aria-label="战区作战令">作战令</button><button id="find-place" aria-label="查找省份或部队" title="搜索 (/)"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div>
         <div id="cmd-empty" class="text-xs text-slate-300 space-y-2.5">
 <div id="situation"></div>
 
@@ -1600,6 +1783,18 @@ body #field-print{background-image:none}
   </div>
 
   
+<section id="theatre" class="hidden" aria-label="交火镜头">
+ <div class="clash-head"><span id="theatre-place"></span><span class="clash-title"><b id="theatre-attack"></b>　×　<b id="theatre-defend"></b></span>
+ <button id="theatre-restart" class="hidden">重播</button><button id="theatre-close">关闭 ✕</button></div>
+ <canvas id="encounter-film" width="1024" height="460" title="点击返回战场"></canvas></section>
+<div id="modal-hq" class="hidden" role="dialog" aria-modal="true" aria-label="战区作战令">
+ <section class="order-book">
+ <div class="hq-title"><div><span class="eyebrow">FIELD ORDERS　/　作战令</span><h2 id="hq-loc" class="serif"></h2></div>
+ <button class="btn-tac" id="hq-close" aria-label="关闭">✕</button></div>
+ <div class="hq-overview"><span id="hq-area"></span><button id="hq-inspect">地图定位 ↗</button></div>
+ <div id="hq-points"></div><p id="hq-message"></p><div id="hq-grid"></div>
+ <p id="hq-rail"></p>
+ </section></div>
 <div id="modal-museum" class="hidden" role="dialog" aria-modal="true" aria-label="军械库">
 <section class="museum-frame">
 <header><div><div class="eyebrow">ARMOURY　/　31 × 29</div><h2 class="serif">军械库</h2></div>
@@ -1630,7 +1825,7 @@ body #field-print{background-image:none}
  <div class="quality-line"><span>行动速度</span><select id="opt-speed"><option value="0.65">慢速 · 0.65×</option><option value="1">标准 · 1×</option><option value="1.75">快速 · 1.75×</option></select></div>
  <label class="quality-line"><span>地块天气效果</span><input type="checkbox" id="opt-climate"></label>
  <label class="quality-line"><span>战损飘字</span><input type="checkbox" id="opt-showNumbers"></label>
- <button class="btn-brass" id="quality-close">保存并返回</button>
+ <label class="quality-line"><span>出击时播放交火镜头</span><input type="checkbox" id="opt-film"></label><button class="btn-brass" id="quality-close">保存并返回</button>
  </section>
 </div>
 
@@ -1820,7 +2015,7 @@ body #field-print{background-image:none}
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-sky-500/30">
           <div class="font-extrabold text-sky-300 mb-1">2. 大地图操作、补给线与“包饺子”合围</div>
-          <div>• 手机端单指拖拽地图、双指捏合缩放，点底部 <strong class="text-amber-200">▲面板</strong> 展开/收起指令抽屉；电脑端滚轮自由缩放 45%–700%。</div>
+          <div>• 手机单指拖动，双指缩放，上下滑动页签栏开关面板。用「前线」定位部队，用「作战令」选择区域战术。电脑按 C 下令，R 重播交火。</div>
           <div>• <strong class="text-rose-300">⚠ 补给线与合围系统</strong>：陆军必须通过己方或盟友省份连通至任意重点城市(★)或首都。一旦被敌军切断后路，部队会显示红色 <strong class="text-rose-400">⚠断补</strong>，每回合自动损血 -15% 且攻防 -20%！善用机械化与装甲师穿插断补能以弱胜强。</div>
         </div>
         <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30">
@@ -2345,23 +2540,30 @@ body #field-print{background-image:none}
         <button id="btn-close-mobile-install" class="btn-tac w-7 h-7 rounded-lg text-xs">✕</button>
       </div>
       <div class="p-5 space-y-3.5 text-xs text-slate-200">
-        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/90 border border-amber-500/35">
-          <img id="mobile-preview-icon" src="icon-192.png" alt="应用图标" width="56" height="56" class="rounded-2xl border border-amber-400/60 shrink-0" style="width:56px;height:56px;" />
-          <div>
-            <div class="font-display font-extrabold text-sm text-amber-100">战争与策略之二战重制版</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">添加至桌面后呈独立软件全屏运行，无浏览器地址栏，离线秒开</div>
-          </div>
-        </div>
+<div class="pocket-row">
+ <img src="mobile.png" alt="手机版入口二维码" width="126" height="126">
+ <div><strong>手机扫码开战</strong><p>用手机浏览器访问同一战场。电脑和手机存档独立，可导出 JSON 后在另一端导入。</p>
+ <a target="_blank" rel="noopener" href="https://charliew20192025.github.io/war-strategy-ww2/">打开网页版 ↗</a></div>
+</div>
+<div id="download-armies" class="hidden">
+ <button id="cache-army" class="btn-brass">缓存全部模型</button><span id="cache-progress">约 75 MB，建议使用 Wi-Fi。可暂停后继续。</span>
+</div>
+
+
+
+
+
+
         <button id="btn-pwa-direct-install" class="hidden w-full btn-brass rounded-xl py-2.5 text-sm">⚡ 一键安装到手机桌面</button>
         <div class="dock-card p-3 space-y-1.5 text-[11px]">
           <div class="font-bold text-amber-300">🍎 苹果 iPhone / iPad（Safari 浏览器）</div>
-          <div>1. 使用 Safari 打开游戏，点击底部 <strong class="text-white">分享按钮（方框向上箭头）</strong></div>
-          <div>2. 向下滑动并点击 <strong class="text-amber-200">「添加到主屏幕」</strong> → 点击右上角 <strong class="text-emerald-300">「添加」</strong> 即可生成桌面图标！</div>
+          <div>1. 在 Safari 中打开游戏，轻点分享按钮。</div>
+          <div>2. 选择「添加到主屏幕」，再点击「添加」。</div>
         </div>
         <div class="dock-card p-3 space-y-1.5 text-[11px]">
           <div class="font-bold text-sky-300">🤖 安卓手机（Chrome / Edge / 系统浏览器）</div>
           <div>1. 点击浏览器右上角或底部 <strong class="text-white">菜单（⋮ / ≡）</strong></div>
-          <div>2. 点击 <strong class="text-sky-200">「安装应用」或「添加到主屏幕」</strong>，即可在手机桌面生成德苏对拼图标！</div>
+          <div>2. 在菜单中选择「安装应用」或「添加到主屏幕」。</div>
         </div>
       </div>
     </div>

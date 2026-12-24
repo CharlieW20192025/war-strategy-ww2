@@ -1,6 +1,6 @@
-const prefix='war-strategy-ww2-live-',version=prefix+'07a984381d9e';
+const prefix='war-strategy-ww2-live-',version=prefix+'a07ccabfccc7';
 const base=self.registration.scope;
-const core=['index.html','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
+const core=['index.html','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(async c=>{
     for(const f of core){
@@ -18,7 +18,7 @@ self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(base))return;
  const path=req.url.slice(base.length).split('?')[0]||'index.html';
- if(!core.includes(path)&&!/^regiments\/[a-z_-]+\.webp$/.test(path.replace('v2_','v_')))return;
+ if(!core.includes(path)&&!/^regiments\/[a-z0-9_-]+\.webp$/.test(path))return;
  event.respondWith((async()=>{
    const c=await caches.open(version),key=new URL(path,base).href;
    const hit=await c.match(key);
