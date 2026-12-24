@@ -1,6 +1,6 @@
-const prefix='war-strategy-ww2-live-',version=prefix+'f8f1f8b85f03';
+const prefix='war-strategy-ww2-live-',version=prefix+'fd7c08f159ee';
 const base=self.registration.scope;
-const core=['index.html','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
+const core=['index.html','field-art-0.png','field-art-1.png','field-art-2.png','field-art-3.png','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(async c=>{
     for(const f of core){
