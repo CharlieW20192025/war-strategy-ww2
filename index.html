@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="application-name" content="战争与策略之二战重制版" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="战争与策略之二战重制版" />
+  <meta name="theme-color" content="#0b1322" />
+  <link id="app-favicon" rel="icon" type="image/png" href="icon-192.png" />
+  <link id="app-apple-icon" rel="apple-touch-icon" href="icon-512.png" />
+  <link id="app-manifest-link" rel="manifest" href="manifest.json" />
+  <title>战争与策略之二战重制版 · 战地纪事</title>
+    <style>
+    /* ===== 铁血欧非 · 战地黄铜大战略 UI 视觉系统 ===== */
+    :root {
+      --brass: #d4a359;
+      --brass-bright: #f4d48e;
+      --brass-dark: #7d561b;
+      --paper: #f3ead3;
+      --paper-ink: #1e1810;
+      --slate-deep: #060d18;
+      --panel-bg: rgba(11, 18, 30, 0.96);
+    }
+    *, *::before, *::after { box-sizing: border-box; user-select: none; -webkit-user-select: none; border-width: 0; border-style: solid; border-color: rgba(212,163,89,0.2); }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: #060d18; color: #ece6d8;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font: inherit; color: inherit; background: transparent; margin: 0; }
+    input[type="text"], select { user-select: text; -webkit-user-select: text; }
+    button { cursor: pointer; }
+    table { border-collapse: collapse; }
+    h1, h2, h3, h4, p { margin: 0; }
+
+    .font-display {
+      font-family: Georgia, "Songti SC", "STSong", "Noto Serif SC", "SimSun", serif;
+      letter-spacing: 0.08em;
+    }
+
+    /* AAA War Room Brass & Obsidian Panels */
+    .brass-border {
+      border: 1px solid rgba(212, 163, 89, 0.45);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.52), inset 0 1px 0 rgba(255,244,214,0.12);
+    }
+    .panel-glass {
+      background: linear-gradient(180deg, rgba(16, 24, 39, 0.97) 0%, rgba(8, 13, 24, 0.99) 100%);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    }
+    .hud-header {
+      background: linear-gradient(180deg, rgba(18, 27, 43, 0.98) 0%, rgba(10, 16, 28, 0.99) 100%);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.42);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(255, 236, 190, 0.08);
+    }
+    .hud-pill {
+      background: linear-gradient(180deg, rgba(9, 15, 26, 0.92) 0%, rgba(14, 22, 36, 0.92) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.28);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.55);
+      border-radius: 6px;
+    }
+    .paper-sheet {
+      background: linear-gradient(180deg, #f6eed9 0%, #e7d9bc 100%);
+      color: #1f1912;
+      border: 2px solid #8c6b3b;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.82), inset 0 0 42px rgba(120,85,40,0.2);
+      font-family: Georgia, "Songti SC", "STSong", "SimSun", serif;
+    }
+    .btn-brass {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #e7bc6c 0%, #b88432 52%, #8e5f1b 100%);
+      color: #0b1120; font-weight: 800;
+      border: 1px solid rgba(255, 236, 185, 0.65);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,248,225,0.65);
+      transition: transform 0.14s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-brass:hover:not(:disabled) {
+      filter: brightness(1.09);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 16px rgba(212,163,89,0.35), inset 0 1px 0 rgba(255,250,235,0.8);
+    }
+    .btn-brass:active:not(:disabled) { transform: translateY(0); }
+    .btn-brass:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-tac {
+      background: linear-gradient(180deg, rgba(32, 44, 64, 0.92) 0%, rgba(19, 28, 43, 0.96) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.24);
+      color: #ece6d8;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: all 0.14s ease;
+    }
+    .btn-tac:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(46, 61, 86, 0.96) 0%, rgba(28, 39, 58, 0.98) 100%);
+      border-color: rgba(212, 163, 89, 0.72);
+      color: #fef3c7;
+    }
+    .btn-tac:disabled { opacity: 0.34; cursor: not-allowed; }
+
+    /* Map Viewport Cinematic Vignette */
+    .map-vignette {
+      pointer-events: none;
+      position: absolute; inset: 0; z-index: 5;
+      box-shadow: inset 0 0 65px rgba(3, 8, 18, 0.65);
+    }
+
+    /* System Menu Dropdown */
+    .sys-menu-pop {
+      position: fixed;
+      top: 46px; right: 12px;
+      width: 196px;
+      z-index: 55;
+      background: linear-gradient(180deg, rgba(16, 25, 41, 0.99) 0%, rgba(9, 15, 26, 0.99) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.55);
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78);
+      padding: 6px;
+    }
+    .sys-menu-item {
+      width: 100%; display: flex; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 600; color: #e2e8f0;
+      text-align: left; transition: background 0.12s ease, color 0.12s ease;
+    }
+    .sys-menu-item:hover { background: rgba(212, 163, 89, 0.2); color: #fef3c7; }
+
+    /* Title Screen Ornate Frame */
+    .title-divider {
+      display: flex; align-items: center; gap: 10px; justify-content: center;
+      margin: 6px 0;
+    }
+    .title-divider::before, .title-divider::after {
+      content: ""; flex: 1; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(212,163,89,0.65), transparent);
+    }
+    .title-card-aaa {
+      background: linear-gradient(180deg, rgba(13, 21, 36, 0.94) 0%, rgba(7, 12, 22, 0.98) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.6);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.85), inset 0 0 0 4px rgba(10, 16, 28, 0.9), inset 0 0 0 5px rgba(212, 163, 89, 0.25);
+    }
+    .dock-card {
+      background: linear-gradient(180deg, rgba(19, 29, 46, 0.92) 0%, rgba(12, 19, 32, 0.95) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.24);
+      border-radius: 10px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .stat-chip {
+      background: rgba(6, 12, 22, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 6px;
+      padding: 4px 6px;
+      text-align: center;
+    }
+
+    /* ===== AAA 全界面美术精修体系（开始界面 / 选国部署 / 结算档案 / 施政厅 / 总表） ===== */
+    .modal-warroom {
+      position: relative;
+      background:
+        radial-gradient(ellipse at top, rgba(212, 163, 89, 0.12) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(16, 25, 42, 0.98) 0%, rgba(7, 12, 22, 0.99) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.58);
+      box-shadow:
+        0 32px 90px rgba(0, 0, 0, 0.86),
+        inset 0 0 0 3px rgba(9, 14, 25, 0.85),
+        inset 0 0 0 4px rgba(212, 163, 89, 0.22);
+    }
+    .warroom-header {
+      background:
+        repeating-linear-gradient(-45deg, rgba(212,163,89,0.03) 0px, rgba(212,163,89,0.03) 6px, transparent 6px, transparent 14px),
+        linear-gradient(180deg, rgba(30, 41, 63, 0.92) 0%, rgba(13, 21, 36, 0.96) 100%);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.38);
+      position: relative;
+    }
+    .warroom-header::after {
+      content: ""; position: absolute; left: 16px; right: 16px; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.75), transparent);
+    }
+    .step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 20px; height: 20px; border-radius: 999px;
+      background: linear-gradient(180deg, #e7bc6c 0%, #986820 100%);
+      color: #0b1120; font-size: 10px; font-weight: 900;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      flex-shrink: 0;
+    }
+
+
+
+
+
+
+
+
+
+    .title-card-aaa {
+      position: relative;
+      background:
+        radial-gradient(ellipse at top, rgba(212, 163, 89, 0.16) 0%, transparent 56%),
+        linear-gradient(180deg, rgba(12, 18, 30, 0.84) 0%, rgba(6, 10, 19, 0.91) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(226, 178, 94, 0.78);
+      box-shadow:
+        0 38px 100px rgba(0, 0, 0, 0.88),
+        0 0 60px rgba(212, 163, 89, 0.16),
+        inset 0 0 0 5px rgba(9, 15, 27, 0.82),
+        inset 0 0 0 6px rgba(212, 163, 89, 0.30);
+    }
+    .hero-emblem-ring {
+      padding: 4px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #f6dc9b 0%, #9e6c20 50%, #f4d284 100%);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7), 0 0 28px rgba(212,163,89,0.34);
+    }
+    .victory-hero-banner {
+      background:
+        radial-gradient(ellipse at center top, rgba(245, 158, 11, 0.28) 0%, rgba(120, 53, 15, 0.14) 48%, transparent 78%),
+        linear-gradient(180deg, rgba(24, 31, 48, 0.95) 0%, rgba(11, 17, 30, 0.98) 100%);
+      border-bottom: 1px solid rgba(212, 163, 89, 0.4);
+    }
+    .defeat-hero-banner {
+      background:
+        radial-gradient(ellipse at center top, rgba(225, 29, 72, 0.28) 0%, rgba(127, 29, 29, 0.14) 48%, transparent 78%),
+        linear-gradient(180deg, rgba(28, 19, 28, 0.95) 0%, rgba(11, 15, 26, 0.98) 100%);
+      border-bottom: 1px solid rgba(244, 63, 94, 0.42);
+    }
+    .marshal-stat-card {
+      background: linear-gradient(180deg, rgba(20, 30, 48, 0.92) 0%, rgba(10, 17, 30, 0.96) 100%);
+      border: 1px solid rgba(212, 163, 89, 0.32);
+      border-radius: 10px;
+      padding: 8px 10px;
+      box-shadow: inset 0 1px 0 rgba(255,244,210,0.06);
+    }
+    .scenario-opt {
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .scenario-opt:hover { transform: translateY(-1px); border-color: rgba(251, 191, 36, 0.7); }
+    .nation-btn-aaa {
+      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .nation-btn-aaa:hover { transform: translateY(-1px); }
+    .scrollbar-thin::-webkit-scrollbar { width: 5px; height: 5px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: rgba(15,23,42,0.5); }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(212,163,89,0.48); border-radius: 3px; }
+    .tab-btn-active { background: rgba(212,163,89,0.24); color: #fde68a; border-bottom: 2px solid #d4a359; }
+    .map-mode-active { background: rgba(212,163,89,0.3); border-color: rgba(251,191,36,0.9); color: #fef3c7; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212,163,89,0.5); }
+      50% { box-shadow: 0 0 12px 2px rgba(212,163,89,0.78); }
+    }
+    @keyframes pulseDanger {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244,63,94,0.65); }
+      50% { box-shadow: 0 0 12px 3px rgba(244,63,94,0.9); }
+    }
+    @keyframes pingAnim { 75%, 100% { transform: scale(2); opacity: 0; } }
+    .pulse-end-turn { animation: pulseGlow 1.7s infinite; }
+    .pulse-danger { animation: pulseDanger 1.1s infinite; }
+    .tut-spotlight {
+      outline: 3px solid #fde047 !important;
+      box-shadow: 0 0 0 6px rgba(251,191,36,0.32), 0 0 28px rgba(251,191,36,0.75) !important;
+      border-radius: 10px;
+      position: relative;
+      z-index: 55 !important;
+    }
+    .tut-card {
+      pointer-events: auto !important;
+      background: linear-gradient(180deg, rgba(14,22,38,0.97) 0%, rgba(7,12,24,0.98) 100%);
+      border: 1.5px solid rgba(212,163,89,0.75);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,242,204,0.22);
+    }
+    .pointer-events-auto { pointer-events: auto; }
+    .animate-ping { animation: pingAnim 1.2s cubic-bezier(0,0,0.2,1) infinite; }
+    .flag-frame { display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.28); border-radius: 2px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.5); flex-shrink: 0; }
+    .grid-cols-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .text-orange-300 { color: #fdba74; }
+    .bg-orange-950\/50 { background-color: rgba(67,20,7,0.5); }
+    .border-orange-500\/40 { border-color: rgba(249,115,22,0.4); }
+    .text-purple-300 { color: #d8b4fe; }
+    .border-purple-500\/40 { border-color: rgba(168,85,247,0.4); }
+    .bg-purple-950\/50 { background-color: rgba(59,7,100,0.5); }
+
+    /* ===== 军事扑克牌政策卡片 & 名将选将台专属样式 ===== */
+    .poker-card {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 228px;
+      padding: 10px 10px 9px;
+      border-radius: 12px;
+      background: linear-gradient(165deg, rgba(22, 33, 54, 0.98) 0%, rgba(9, 15, 28, 0.99) 100%);
+      border: 1.5px solid rgba(212, 163, 89, 0.45);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 245, 215, 0.14);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .poker-card:hover {
+      transform: translateY(-6px) scale(1.015);
+      border-color: rgba(251, 191, 36, 0.92);
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.78), 0 0 18px rgba(251, 191, 36, 0.25);
+      z-index: 5;
+    }
+    .poker-card.tier-rare { border-color: rgba(56, 189, 248, 0.65); background: linear-gradient(165deg, rgba(14, 42, 71, 0.97) 0%, rgba(7, 16, 32, 0.99) 100%); }
+    .poker-card.tier-epic { border-color: rgba(192, 132, 252, 0.72); background: linear-gradient(165deg, rgba(46, 16, 78, 0.96) 0%, rgba(12, 13, 30, 0.99) 100%); }
+    .poker-card.tier-legend { border-color: rgba(251, 191, 36, 0.88); background: linear-gradient(165deg, rgba(69, 34, 8, 0.96) 0%, rgba(15, 16, 28, 0.99) 100%); }
+    .poker-corner { font-family: Georgia, serif; font-weight: 900; line-height: 1; }
+    .gen-stamina-track { width: 100%; height: 5px; border-radius: 999px; background: rgba(15, 23, 42, 0.92); overflow: hidden; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .gen-stamina-fill { height: 100%; transition: width 0.25s ease; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    /* Layout & Display Utilities */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-row { flex-direction: row; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
+    .divide-slate-800\/80 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(30,41,59,0.8); }
+
+    /* Position & Z-Index */
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-0 { top: 0; }
+    .top-2\.5 { top: 0.625rem; }
+    .top-11 { top: 2.75rem; }
+    .bottom-2\.5 { bottom: 0.625rem; }
+    .left-2\.5 { left: 0.625rem; }
+    .left-1\/2 { left: 50%; }
+    .right-2\.5 { right: 0.625rem; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .-translate-y-2 { transform: translateY(-0.5rem); }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+    .z-60 { z-index: 60; }
+
+    /* Sizing */
+    .w-screen { width: 100vw; }
+    .h-screen { height: 100vh; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .w-2 { width: 0.5rem; }
+    .h-2 { height: 0.5rem; }
+    .w-4 { width: 1rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
+    .h-6 { height: 1.5rem; }
+    .h-1 { height: 0.25rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .w-10 { width: 2.5rem; }
+    .h-10 { height: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .h-\[230px\] { height: 230px; }
+    .min-h-0 { min-height: 0; }
+    .min-w-0 { min-width: 0; }
+    .min-w-\[145px\] { min-width: 145px; }
+    .min-w-\[180px\] { min-width: 180px; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 34rem; }
+    .max-w-xl { max-width: 38rem; }
+    .p-7 { padding: 1.75rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .mb-3\.5 { margin-bottom: 0.875rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-\[340px\] { max-width: 340px; }
+    .max-w-\[75\%\] { max-width: 75%; }
+    .max-h-\[90vh\] { max-height: 90vh; }
+    .max-h-\[92vh\] { max-height: 92vh; }
+
+    /* Spacing */
+    .p-0\.5 { padding: 0.125rem; }
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-1\.5 { padding-top: 0.375rem; }
+    .ml-0\.5 { margin-left: 0.125rem; }
+    .mr-1 { margin-right: 0.25rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+
+    /* Overflow & Interaction */
+    .overflow-hidden { overflow: hidden; }
+    .overflow-auto { overflow: auto; }
+    .overflow-x-auto { overflow-x: auto; overflow-y: hidden; }
+    .overflow-y-auto { overflow-y: auto; }
+    .pointer-events-none { pointer-events: none; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-grab { cursor: grab; }
+    .active\:cursor-grabbing:active { cursor: grabbing; }
+    .opacity-0 { opacity: 0; }
+    .opacity-45 { opacity: 0.45; }
+    .opacity-70 { opacity: 0.7; }
+    .opacity-80 { opacity: 0.8; }
+    .bg-emerald-950\/55 { background-color: rgba(2,44,34,0.55); }
+    .bg-rose-950\/55 { background-color: rgba(76,5,25,0.55); }
+    .bg-amber-950\/55 { background-color: rgba(69,26,3,0.55); }
+    .bg-slate-900\/75 { background-color: rgba(15,23,42,0.75); }
+    .bg-slate-950\/50 { background-color: rgba(2,6,23,0.5); }
+    .border-amber-400\/70 { border-color: rgba(251,191,36,0.7); }
+    .border-emerald-400\/50 { border-color: rgba(52,211,153,0.5); }
+    .border-rose-500\/35 { border-color: rgba(244,63,94,0.35); }
+    .border-slate-800\/80 { border-color: rgba(30,41,59,0.8); }
+    .hover\:bg-rose-900\/80:hover { background-color: rgba(136,19,55,0.8); }
+    .transition-all { transition: all 0.2s ease; }
+    .transition-colors { transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+    /* Typography */
+    .text-\[9px\] { font-size: 9px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-4xl { font-size: 2.25rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.6; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Colors */
+    .text-white { color: #ffffff; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-amber-100 { color: #fef3c7; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-sky-200 { color: #bae6fd; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-blue-200 { color: #bfdbfe; }
+    .text-cyan-200 { color: #a5f3fc; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-teal-200 { color: #99f6e4; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-emerald-400 { color: #34d399; }
+    .text-rose-300 { color: #fda4af; }
+    .text-rose-400 { color: #fb7185; }
+    .text-red-200 { color: #fecaca; }
+
+    .bg-\[\#061428\] { background-color: #061428; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/50 { background-color: rgba(15,23,42,0.5); }
+    .bg-slate-900\/60 { background-color: rgba(15,23,42,0.6); }
+    .bg-slate-900\/80 { background-color: rgba(15,23,42,0.8); }
+    .bg-slate-900\/90 { background-color: rgba(15,23,42,0.9); }
+    .bg-slate-900\/95 { background-color: rgba(15,23,42,0.95); }
+    .bg-slate-950 { background-color: #020617; }
+    .bg-slate-950\/60 { background-color: rgba(2,6,23,0.6); }
+    .bg-slate-950\/75 { background-color: rgba(2,6,23,0.75); }
+    .bg-slate-950\/80 { background-color: rgba(2,6,23,0.8); }
+    .bg-slate-950\/82 { background-color: rgba(2,6,23,0.82); }
+    .bg-slate-950\/85 { background-color: rgba(2,6,23,0.85); }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500\/20 { background-color: rgba(245,158,11,0.2); }
+    .bg-blue-600\/30 { background-color: rgba(37,99,235,0.3); }
+    .bg-sky-400 { background-color: #38bdf8; }
+    .bg-sky-900\/70 { background-color: rgba(12,74,110,0.7); }
+    .bg-sky-950\/80 { background-color: rgba(8,47,73,0.8); }
+    .bg-cyan-950\/95 { background-color: rgba(8,51,68,0.95); }
+    .bg-emerald-900\/50 { background-color: rgba(6,78,59,0.5); }
+    .bg-rose-900\/50 { background-color: rgba(136,19,55,0.5); }
+    .bg-gradient-to-r.from-amber-500.to-yellow-300 { background: linear-gradient(90deg, #f59e0b, #fde047); }
+    .bg-gradient-to-r.from-sky-500.to-cyan-300 { background: linear-gradient(90deg, #0ea5e9, #67e8f9); }
+    .accent-amber-400 { accent-color: #fbbf24; }
+
+    /* Borders & Radius & Shadows */
+    .border { border-width: 1px; }
+    .border-2 { border-width: 2px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-700\/60 { border-color: rgba(51,65,85,0.6); }
+    .border-slate-700\/70 { border-color: rgba(51,65,85,0.7); }
+    .border-slate-700\/80 { border-color: rgba(51,65,85,0.8); }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-400\/50 { border-color: rgba(251,191,36,0.5); }
+    .border-amber-500\/30 { border-color: rgba(245,158,11,0.3); }
+    .border-amber-500\/40 { border-color: rgba(245,158,11,0.4); }
+    .border-blue-400\/40 { border-color: rgba(96,165,250,0.4); }
+    .border-cyan-400 { border-color: #22d3ee; }
+    .border-cyan-500\/40 { border-color: rgba(6,182,212,0.4); }
+    .border-emerald-500\/40 { border-color: rgba(16,185,129,0.4); }
+    .border-rose-500\/40 { border-color: rgba(244,63,94,0.4); }
+    .border-sky-500\/30 { border-color: rgba(14,165,233,0.3); }
+    .border-sky-500\/40 { border-color: rgba(14,165,233,0.4); }
+    .border-sky-500\/35 { border-color: rgba(14,165,233,0.35); }
+    .border-sky-400\/60 { border-color: rgba(56,189,248,0.6); }
+    .border-amber-500\/35 { border-color: rgba(245,158,11,0.35); }
+    .border-emerald-500\/35 { border-color: rgba(16,185,129,0.35); }
+    .border-emerald-400\/60 { border-color: rgba(52,211,153,0.6); }
+    .border-purple-500\/40 { border-color: rgba(168,85,247,0.4); }
+    .border-purple-400\/60 { border-color: rgba(192,132,252,0.6); }
+    .border-orange-400\/50 { border-color: rgba(251,146,60,0.5); }
+    .bg-purple-950\/90 { background-color: rgba(59,7,100,0.9); }
+    .bg-emerald-950\/90 { background-color: rgba(2,44,34,0.9); }
+    .bg-sky-950\/90 { background-color: rgba(8,47,73,0.9); }
+    .bg-sky-950\/85 { background-color: rgba(8,47,73,0.85); }
+    .bg-sky-950\/80 { background-color: rgba(8,47,73,0.8); }
+    .bg-amber-950\/60 { background-color: rgba(69,26,3,0.6); }
+    .bg-emerald-950\/70 { background-color: rgba(2,44,34,0.7); }
+    .bg-rose-950\/90 { background-color: rgba(76,5,25,0.9); }
+    .inset-x-0 { left: 0; right: 0; }
+    .bottom-3 { bottom: 0.75rem; }
+    .gap-3\.5 { gap: 0.875rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .sm\:flex-row { }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+      .sm\:items-start { align-items: flex-start; }
+    }
+    .bg-orange-950\/90 { background-color: rgba(67,20,7,0.9); }
+    .bg-amber-950\/90 { background-color: rgba(69,26,3,0.9); }
+    .bg-blue-950\/90 { background-color: rgba(23,37,84,0.9); }
+    .bg-blue-950\/85 { background-color: rgba(23,37,84,0.85); }
+    .text-purple-200 { color: #e9d5ff; }
+    .text-purple-300 { color: #d8b4fe; }
+    .text-yellow-300 { color: #fde047; }
+    .text-orange-100 { color: #ffedd5; }
+    .w-32 { width: 8rem; }
+    .gap-x-2 { column-gap: 0.5rem; }
+    .gap-y-0\.5 { row-gap: 0.125rem; }
+    .max-w-\[74\%\] { max-width: 74%; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .shadow { box-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.45); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.5); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.65); }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:text-slate-200:hover { color: #e2e8f0; }
+    .hover\:text-white:hover { color: #ffffff; }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:inline-flex { display: inline-flex; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .sm\:h-\[240px\] { height: 240px; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:p-8 { padding: 2rem; }
+      .sm\:p-9 { padding: 2.25rem; }
+      .sm\:text-sm { font-size: 0.875rem; }
+      .sm\:text-base { font-size: 1rem; }
+      .sm\:text-lg { font-size: 1.125rem; }
+      .sm\:text-3xl { font-size: 1.875rem; }
+    }
+    @media (min-width: 768px) {
+      .md\:flex-row { flex-direction: row; }
+      .md\:border-t-0 { border-top-width: 0; }
+      .md\:border-l { border-left-width: 1px; }
+      .md\:h-auto { height: auto; }
+      .md\:w-72 { width: 18rem; }
+      .md\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .md\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .md\:inline { display: inline; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:inline { display: inline; }
+      .lg\:w-80 { width: 20rem; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:inline { display: inline; }
+    }
+
+    /* Title Screen & Interactive Select Overlays */
+    .title-vignette {
+      background: radial-gradient(ellipse at center, rgba(7,17,31,0.55) 0%, rgba(4,10,20,0.92) 78%);
+    }
+    .title-card {
+      background: linear-gradient(180deg, rgba(13,23,41,0.96) 0%, rgba(7,14,27,0.98) 100%);
+      border: 1px solid rgba(212,163,89,0.5);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.75), inset 0 1px 0 rgba(255,240,200,0.16);
+    }
+    .ai-progress-track {
+      width: 160px; height: 6px; background: rgba(30,41,59,0.9);
+      border-radius: 999px; overflow: hidden; border: 1px solid rgba(212,163,89,0.35);
+    }
+    .ai-progress-fill {
+      height: 100%; background: linear-gradient(90deg, #f59e0b, #fde047);
+      transition: width 0.08s linear;
+    }
+
+    /* ===== PC + 手机竖屏 + 手机横屏三态原生适配（严禁强制横屏 + safe-area + 100dvh） ===== */
+    html, body {
+      position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh;
+      overscroll-behavior: none; -webkit-overflow-scrolling: touch;
+    }
+    .h-screen { height: 100%; height: 100dvh; }
+    .w-screen { width: 100%; width: 100vw; }
+    #war-canvas { display: block; touch-action: none; }
+    #title-screen { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    #dock-toggle-btn { display: none; }
+    #landscape-dock-btn { display: none; }
+
+    /* Safe-area padding defaults */
+    header {
+      padding-top: max(4px, env(safe-area-inset-top));
+      padding-left: max(8px, env(safe-area-inset-left));
+      padding-right: max(8px, env(safe-area-inset-right));
+    }
+
+    /* 手机竖屏 Portrait (max-width: 767px) */
+    @media (max-width: 767px) and (orientation: portrait), (max-width: 559px) {
+      header {
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+        padding: max(3px, env(safe-area-inset-top)) 6px 3px 6px !important;
+        gap: 4px !important;
+        min-height: 36px;
+        max-height: 44px;
+      }
+      header::-webkit-scrollbar { display: none; }
+      header > div { flex-wrap: nowrap !important; flex-shrink: 0; }
+      #btn-end-turn { position: sticky; right: 0; z-index: 10; box-shadow: -8px 0 12px rgba(7,17,31,0.92); }
+      #dock-toggle-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0 9px; background: rgba(212,163,89,0.24); color: #fde68a;
+        border-left: 1px solid rgba(212,163,89,0.35); font-size: 11px; font-weight: 800;
+        flex-shrink: 0;
+      }
+      #command-dock {
+        height: calc(40px + env(safe-area-inset-bottom)) !important;
+        padding-bottom: env(safe-area-inset-bottom);
+        transition: height 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #command-dock.dock-open {
+        height: 48vh !important;
+        height: 48dvh !important;
+      }
+      #command-dock:not(.dock-open) > div:not(#dock-tab-bar) {
+        display: none !important;
+      }
+      #map-zoom-controls {
+        transform: scale(0.84);
+        transform-origin: top right;
+      }
+      #title-screen .title-card {
+        padding: 16px !important;
+        margin: auto 0;
+      }
+      #tile-hover-card { max-width: 220px !important; font-size: 10px !important; }
+    }
+
+    /* 手机横屏 Landscape (自动左右分栏: 左 70% 地图 + 右 30% 可折叠司令部侧栏, 顶栏 <= 36px) */
+    @media (max-height: 520px) and (min-width: 560px) {
+      header {
+        flex-wrap: nowrap !important;
+        overflow: hidden !important;
+        padding: 2px max(8px, env(safe-area-inset-right)) 2px max(8px, env(safe-area-inset-left)) !important;
+        gap: 4px !important;
+        min-height: 30px !important;
+        max-height: 36px !important;
+      }
+      header::-webkit-scrollbar { display: none; }
+      header > div { flex-wrap: nowrap !important; flex-shrink: 0; }
+      #btn-end-turn { position: sticky; right: 0; z-index: 10; box-shadow: -8px 0 12px rgba(7,17,31,0.92); }
+      header button { padding-top: 2px !important; padding-bottom: 2px !important; font-size: 10px !important; }
+      #workspace-main {
+        flex-direction: row !important;
+        padding-left: env(safe-area-inset-left);
+        padding-right: env(safe-area-inset-right);
+      }
+      #command-dock {
+        width: 30% !important;
+        min-width: 220px !important;
+        max-width: 300px !important;
+        height: auto !important;
+        border-top-width: 0 !important;
+        border-left-width: 1px !important;
+        transition: width 0.2s ease, min-width 0.2s ease;
+      }
+      #command-dock.landscape-collapsed {
+        width: 0 !important;
+        min-width: 0 !important;
+        overflow: hidden !important;
+        border-left-width: 0 !important;
+      }
+      #command-dock:not(.dock-open) > div:not(#dock-tab-bar) {
+        display: block;
+      }
+      #command-dock > div.hidden {
+        display: none !important;
+      }
+      #dock-toggle-btn { display: none !important; }
+      #landscape-dock-btn {
+        display: inline-flex !important;
+        align-items: center; justify-content: center;
+      }
+      #map-zoom-controls {
+        transform: scale(0.8);
+        transform-origin: top right;
+      }
+    }
+    @media (max-width: 639px) {
+      #map-legend-strip { display: none !important; }
+    }
+/* 战地纪事 */
+:root{--field:#101d21;--field2:#17292d;--gold:#edc98a;--ink:#f6ecd4;--edge:#c8b48055;--line:#ffffff1f;--mint:#a8e5d0;--paper:#f6e1bb;--war:#ff9983;--serif:Georgia,"STSong","Songti SC","SimSun",serif}
+.serif{font-family:var(--serif);font-weight:800}
+#title-screen{background:#0b181c;color:var(--paper);isolation:isolate;overflow:hidden;z-index:50}
+.front-art,.front-art:after,.front-frame,.front-scroll{position:absolute;inset:0}
+.front-art{background:#0f2024 url(front.png) center center/cover no-repeat;animation:revealFront 1.2s ease-out both}
+@keyframes revealFront{from{opacity:.25;transform:scale(1.035)}to{opacity:1;transform:none}}
+.front-art:after{content:"";background:linear-gradient(90deg,rgba(6,16,20,.88),rgba(8,21,24,.57) 26%,rgba(7,14,18,.05) 63%),linear-gradient(0deg,#060f14cc,transparent 25%,transparent 88%,#0a0d121f)}
+.front-frame{inset:clamp(9px,1.5vw,30px);border:1px solid #e5cb903d;pointer-events:none}
+.front-frame:after,.front-frame:before{content:"";position:absolute;inset:-1px auto auto -1px;width:38px;height:38px;border:solid #e5cb90b8;border-width:2px 0 0 2px}
+.front-frame:after{inset:auto -1px -1px auto;transform:rotate(180deg)}
+.front-scroll{display:flex;overflow:auto;scrollbar-width:none;padding:60px 0;align-items:flex-start}
+.front-content{width:clamp(310px,31vw,536px);margin:auto 0 auto 8.3vw;text-shadow:0 2px 6px #081217}
+.front-mark{display:flex;gap:13px;align-items:center;color:#ecd2a1;line-height:1.2}
+.front-mark span{font:600 clamp(14px,1.2vw,20px) Georgia,serif;letter-spacing:.21em}
+.front-mark small{display:block;font:600 10px/1.6 Arial;letter-spacing:.21em;color:#efddbfb8;margin-top:3px}
+.front-content h1{font-size:clamp(53px,5.59vw,95px);margin:.27em 0 .15em;color:#fff0cc;letter-spacing:.078em;white-space:nowrap;line-height:1.23;text-shadow:0 2px 0 #997448,0 8px 19px #041011b8}
+.front-sub{display:flex;align-items:center;justify-content:space-between;gap:.95em;color:var(--gold);letter-spacing:.5em;white-space:nowrap;font-size:clamp(17px,1.45vw,27px);font-weight:600}
+.front-sub i{background:linear-gradient(90deg,transparent,#edc98aba);flex:1;height:1px;position:relative}
+.front-sub i:after{content:"";position:absolute;top:-2px;right:0;width:5px;height:5px;background:#ead09b;transform:rotate(45deg)}
+.front-sub i:last-child{transform:rotate(180deg);margin-left:-.5em}
+.front-choices{display:grid;gap:11px;margin-top:clamp(32px,8vh,98px)}
+#title-screen button{cursor:pointer;font-family:inherit;text-shadow:none;transition:background .18s,border-color .18s,transform .18s,color .18s;letter-spacing:.14em;font-weight:600;color:#f4ead6;background:#0d1b1fbb;border:1px solid #d3bb885f;border-radius:2px;min-height:46px}
+#title-screen button:hover{background:#243836f5;border-color:#e1c28a;color:#ffe2a3;transform:translateY(-1px)}
+#title-screen button:active{transform:translateY(1px)}
+#title-screen button:focus-visible,button:focus-visible{outline:2px solid #ffda8c;outline-offset:3px}
+#title-screen .front-main{font-size:18px;min-height:56px;letter-spacing:.27em;position:relative}
+#title-screen #btn-title-continue,#title-screen #btn-title-continue.hidden+#btn-title-new,.btn-brass{background:linear-gradient(105deg,#d9ae6b,#f3d59a 55%,#dbb06c);color:#201b13;border:1px solid #f9dd9c;box-shadow:inset 0 0 0 3px #99744170,0 5px 16px #020a0d54;text-shadow:none}
+#title-screen #btn-title-continue:hover,#title-screen #btn-title-continue.hidden+#btn-title-new:hover,.btn-brass:hover{filter:brightness(1.1)}
+.front-main span{position:absolute;right:17px;font:28px/.86 Georgia}
+.front-second,.front-links{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.front-second button{display:flex;gap:10px;flex:1;align-items:center;justify-content:center;font-size:14px}
+.front-second svg{width:18px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linejoin:round}
+#title-screen .front-links{gap:0;margin-top:7px}
+#title-screen .front-links button{border:0;min-height:36px;letter-spacing:.05em;background:none;font-size:13px;color:#e6e1d4;padding:0;text-shadow:0 1px 4px #000}
+#title-screen .front-links button:hover{color:#ffd890}
+.front-links b{height:10px;width:1px;background:#cfb47869}
+.front-edition,.front-corner{position:absolute;bottom:4.3vh;display:flex;align-items:center;color:#ecd7adcc;font:600 12px Georgia,"Microsoft Yahei",sans-serif;letter-spacing:.22em;gap:16px;pointer-events:none}
+.front-edition{left:4vw}.front-corner{right:4vw}
+.front-edition i,.front-corner i{height:1px;width:43px;background:#e4c68e88}
+#title-autosave-box{background:#0a1519b8;padding:9px 12px;border-left:2px solid var(--gold);font-size:12px;color:#e6d5b6}
+#title-autosave-info{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;margin-top:5px}
+#title-autosave-info>div{flex-wrap:wrap}
+#title-screen:has(#btn-title-continue:not(.hidden)) .front-choices{margin-top:26px}
+@media(max-height:710px){.front-scroll{padding:25px 0}.front-edition,.front-corner{display:none}.front-choices{margin-top:24px;gap:7px}.front-content h1{font-size:clamp(44px,8vh,64px)}.front-mark svg{height:36px;width:36px}}
+@media(max-width:740px) and (orientation:portrait){
+.front-art{background-position:71% 0;background-size:auto 68%}
+.front-art:after{background:linear-gradient(0deg,#0b191d 32%,#0b191def 38%,transparent 70%)}
+.front-scroll{padding:33vh 6vw max(20px,env(safe-area-inset-bottom))}
+.front-content{width:min(100%,420px);margin:auto auto 0;text-align:center}
+.front-content h1{font-size:clamp(42px,11.2vw,58px);margin:.2em 0}
+.front-mark{justify-content:center}.front-mark svg{width:32px;height:32px}.front-mark small{display:none}
+.front-edition,.front-corner{display:none}.front-choices{margin-top:26px}.front-second button{gap:6px;font-size:13px}
+.front-sub{font-size:16px}#title-screen .front-main{min-height:49px}
+}
+@media(max-height:480px) and (orientation:landscape){.front-content{width:46vw;max-width:380px;margin-left:6vw}.front-mark,.front-edition,.front-corner{display:none}.front-scroll{padding:18px 0}.front-content h1{font-size:6vw}.front-sub{font-size:13px}.front-choices{margin-top:14px;gap:6px}#title-screen .front-main{min-height:40px;font-size:15px}#title-screen button{min-height:36px}#title-screen .front-links button{font-size:11px}}
+@media(prefers-reduced-motion:reduce){*,*:after,*:before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+#modal-scenario{background:linear-gradient(#09171bd9,#061116ef),url(front.png) center/cover;z-index:55}
+#modal-scenario .modal-warroom{border-radius:5px;max-width:1030px;height:min(94vh,885px);max-height:96dvh;border:1px solid var(--edge);background:linear-gradient(120deg,#142428,#0f1c21 60%,#182528);box-shadow:0 24px 80px #02090bba}
+#modal-scenario .warroom-header{background:#0d191da3;border-bottom:1px solid var(--edge);padding:12px 24px;gap:30px}
+.eyebrow{font:600 10px/1.5 Georgia,serif;color:var(--gold);letter-spacing:.21em}
+#modal-scenario h2{font-size:24px;line-height:1.2;letter-spacing:.1em;color:var(--ink)}
+.theatre-tabs{display:flex;gap:22px;margin-right:auto}
+.theatre-tabs button,.theatre-row button{color:#b9c7c7;font-size:14px;font-weight:bold;letter-spacing:.08em;background:transparent;padding:9px 4px;border:0;border-bottom:2px solid transparent;cursor:pointer}
+.theatre-tabs button.on,.theatre-row button.on{border-color:var(--gold);color:var(--gold)}
+#theatre-scroll{padding:20px 25px;scrollbar-color:#8b8069 #0e191d;scrollbar-width:thin;min-height:0}
+#theatre-scroll[data-stage="1"]>div:nth-child(n+4),#theatre-scroll[data-stage="2"]>div:nth-child(-n+3){display:none}
+#theatre-scroll[data-stage="2"]>div:nth-child(4){margin-top:0}
+#theatre-scroll :is(.scenario-opt,.bloc-mode-opt,.vgoal-opt,.hardcore-opt,[data-diff],.flag-list button){
+  border:1px solid #a3bbb733;border-radius:3px;position:relative;overflow:hidden;color:#efe5ce;cursor:pointer;text-align:left;box-shadow:none;background:#1b2b30;transition:background-color .15s,border-color .15s;line-height:1.5}
+#theatre-scroll button:is(.border-amber-400,.on):not([data-group]){background-color:#35403b;border-color:var(--gold);box-shadow:0 0 0 1px #e4b46e44 inset}
+#theatre-scroll button:not([data-group]):hover{border-color:#f3d69f88;background-color:#2d4144}
+#theatre-scroll button.border-amber-400:after,.flag-list button.on:after,#difficulty .on:after{content:'✓';position:absolute;top:0;right:0;padding:1px 5px;background:#ebc88d;color:#222825;font:700 12px/1.45 Arial;border-radius:0 0 0 4px}
+#scenario-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#scenario-cards .scenario-opt{display:flex;flex-direction:column;height:clamp(128px,20vh,180px);padding:13px;justify-content:flex-end;isolation:isolate;text-shadow:0 1px 4px #000}
+.scenario-opt:before,.campaign-print{background:url(campaigns.png);background-size:202% 202%;background-position:0 0}
+.scenario-opt:before{content:'';position:absolute;inset:0;z-index:-2;transition:transform .45s}
+.scenario-opt[data-scenario="1941"]:before,.campaign-print.s1941{background-position:100% 0}
+.scenario-opt[data-scenario="1942"]:before,.campaign-print.s1942{background-position:0 100%}
+.scenario-opt[data-scenario="1944"]:before,.campaign-print.s1944{background-position:100% 100%}
+#scenario-cards .scenario-opt:hover:before{transform:scale(1.045)}
+.scenario-opt>div:first-child:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 10%,#07141888 45%,#071418f5 100%)}
+#scenario-cards .scenario-opt>div:first-child{font:bold 14px/1.6 Georgia,"Microsoft Yahei";letter-spacing:.12em;color:#f9d396}
+#scenario-cards .scenario-opt>div:nth-child(2){font-size:18px;color:#fff5e6;letter-spacing:.04em}
+#scenario-cards .scenario-opt>div:last-child{font-size:12px;color:#e3e5e1}
+#scenario-cards .scenario-opt.border-amber-400{border-color:#ffd593;box-shadow:0 0 0 1px #ffd593}
+#scenario-cards .scenario-opt.border-amber-400:after{font-size:15px;padding:3px 9px;text-shadow:none}
+#difficulty,#bloc-mode-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#theatre-scroll :is(.bloc-mode-opt,.hardcore-opt,.vgoal-opt,[data-diff]){padding:10px 16px}
+#theatre-scroll button>div:first-child,#theatre-scroll [data-diff]{font-size:14px;font-weight:bold;color:#f4ddae}
+#theatre-scroll button>div:nth-child(2),#difficulty small,.flag-list small{display:block;color:#bacacc;font-size:12px;font-weight:400}
+.theatre-row{display:flex;align-items:center;gap:24px;margin:15px 0 8px}
+.theatre-row h3{font-size:19px;color:var(--ink)}
+#nation-filter{display:flex;gap:12px}
+#nation-filter button{font-size:13px;padding:5px}
+#find-nation{margin-left:auto;max-width:180px;border:1px solid var(--line);background:#07131788;padding:6px 12px;color:var(--ink);font-size:13px;border-radius:2px}
+#find-nation:focus{outline:1px solid var(--gold)}
+.flag-list h4{display:flex;align-items:center;color:#dec79e;letter-spacing:.08em;font-weight:500;gap:12px;font-size:12px;margin:12px 0 8px}
+.flag-list i{height:1px;background:var(--line);flex:1}
+.flag-list>div{display:grid;gap:7px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.flag-list button{padding:9px 11px}
+.flag-list button span,#deployment{display:flex;align-items:center;gap:9px;font-weight:bold;font-size:14px}
+.flag-list button small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.no-country{padding:35px;text-align:center;color:var(--ink)}
+#modal-scenario .modal-warroom>div:last-child{background:#0d1a1e;border-color:var(--edge)}
+#deployment{color:var(--ink);margin-right:auto;gap:12px;line-height:1.6}
+#deployment span{color:#b3c4c8;font-size:13px;font-weight:400}
+#modal-scenario .modal-warroom>div:last-child button{border-radius:3px;font-size:14px;min-height:41px}
+#btn-scenario-launch{min-width:158px}
+#theatre-scroll[data-stage="2"] :is(label,select,input){font-size:13px}
+#theatre-scroll[data-stage="2"]>div>div:first-child{font-size:15px;margin-bottom:12px;color:var(--ink)}
+@media(max-width:860px){.flag-list>div{grid-template-columns:repeat(4,minmax(0,1fr))}#scenario-cards .scenario-opt>div:nth-child(2){font-size:15px}#scenario-cards .scenario-opt>div:last-child{font-size:11px}}
+@media(max-width:680px){
+#modal-scenario{padding:0}#modal-scenario .modal-warroom{border:0;height:100dvh;max-height:100dvh}
+#modal-scenario .warroom-header{padding:9px 12px;gap:14px}
+#modal-scenario h2{font-size:17px}
+#modal-scenario .eyebrow,#deployment span{display:none}
+.theatre-tabs{gap:6px}.theatre-tabs button{font-size:12px}
+#theatre-scroll{padding:10px 12px}
+#scenario-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#scenario-cards .scenario-opt{height:104px;padding:8px}
+#scenario-cards .scenario-opt>div:first-child{font-size:12px}
+#scenario-cards .scenario-opt>div:last-child{display:none}
+#bloc-mode-cards{gap:4px}#theatre-scroll .bloc-mode-opt{padding:10px 1px;text-align:center}
+#theatre-scroll .bloc-mode-opt>div:first-child{font-size:11px}
+#theatre-scroll .bloc-mode-opt>div:last-child{display:none}
+#theatre-scroll .bloc-mode-opt:after{display:none}
+#difficulty{grid-template-columns:1fr;gap:6px}
+.theatre-row{gap:12px}.theatre-row h3{font-size:16px}#find-nation{width:31%}
+.flag-list>div{grid-template-columns:repeat(2,minmax(0,1fr))}.flag-list button{padding:7px 10px}
+#deployment{gap:5px;font-size:12px}
+#deployment svg{width:24px}#modal-scenario .modal-warroom>div:last-child{padding:9px 11px calc(9px + env(safe-area-inset-bottom));gap:5px}
+#modal-scenario .modal-warroom>div:last-child button{padding:6px 9px;font-size:12px}
+#btn-scenario-launch{min-width:91px}#btn-scenario-cancel{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){#modal-scenario{padding:0}#modal-scenario .modal-warroom{max-height:100dvh;height:100dvh}#modal-scenario .eyebrow{display:none}#modal-scenario .warroom-header,#modal-scenario .modal-warroom>div:last-child{padding:4px 12px}#scenario-cards .scenario-opt{height:110px}}
+
+#navigator{position:absolute;bottom:14px;left:14px;width:186px;z-index:9;padding:4px;background:#0b1b20eb;border:1px solid var(--edge);box-shadow:0 6px 16px #07151855;border-radius:3px}
+#nav-actions{display:flex;gap:2px;margin-bottom:4px}
+#nav-actions button{font-size:12px;cursor:pointer;height:27px;flex:1;background:#20353a;border:1px solid var(--line);color:#f5e5c3;border-radius:2px}
+#nav-actions button:hover{background:#37555b}
+#nav-actions #nav-fold{flex:0 0 27px;font-size:17px}
+#navigator.folded{width:139px}#navigator.folded #overview{display:none}#navigator.folded #nav-actions{margin-bottom:0}
+#overview{width:100%;height:auto;cursor:crosshair;display:block;touch-action:none}
+#map-legend-strip{left:212px;bottom:14px;max-width:calc(100% - 225px);background:#0b1b20e6;border:1px solid var(--edge);border-radius:3px;color:var(--ink)}
+.key-line{line-height:1.7;font-size:11px}.key-line i{display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%}.key-line i:nth-child(2){background:#ff8a7c}.key-line i:nth-child(3){background:#81decd}
+#map-zoom-controls{width:48px;min-width:48px;box-sizing:border-box;padding:5px;overflow:hidden}
+#map-zoom-controls button{width:100%;border-radius:2px;min-height:30px}
+#map-zoom-controls #zoom-slider{display:none}
+#map-zoom-controls #btn-toggle-zoom-box{padding:0 2px;white-space:normal}
+#map-mode-panel .map-mode-btn{font-size:12px;line-height:1.5;min-height:30px;min-width:46px;cursor:pointer;border:0;border-radius:2px;background:none;color:#ccd6d4;font-weight:600}
+#map-mode-panel .map-mode-btn:hover{background:#34484a;color:white}
+#map-mode-panel .map-mode-btn.map-mode-active{background:#d7b477;color:#172327;box-shadow:none}
+#map-mode-panel .panel-glass,#map-zoom-controls,#toast-text,#tile-hover-card{background:#0e2025ed;border:1px solid var(--edge);border-radius:3px;box-shadow:0 3px 13px #07151840}
+#cmd-ready-count,#btn-toggle-mapmode{min-height:35px;font-size:12px;align-items:center}
+#cmd-ready-count{display:flex;color:var(--mint)}
+#map-mode-body{align-items:center}
+#map-mode-body.hidden{display:none}
+#toast-box{top:59px;max-width:85%}
+#toast-text{white-space:normal;line-height:1.5;padding:10px 17px;color:#ffdfab;font-size:13px}
+main:has(#planned-order-bar:not(.hidden)) #map-legend-strip,main:has(#tile-hover-card:not(.hidden)) #map-legend-strip,main:has(#combat-preview:not(.hidden)) #map-legend-strip{display:none}
+@media(max-width:1150px){#map-legend-strip{display:none}}
+@media(max-width:860px),(max-height:500px){
+#navigator{left:8px;bottom:8px;width:155px}#navigator.folded{width:126px}
+#map-mode-panel .map-mode-btn{min-width:35px;min-height:29px;font-size:11px;padding:2px}
+#map-mode-panel{left:8px;top:8px;max-width:calc(100% - 69px)}
+#map-zoom-controls{right:7px;top:8px;width:40px;min-width:40px}
+#btn-toggle-mapmode{min-width:44px}
+#map-mode-body{gap:4px}#cmd-ready-count{display:none}
+main:has(#planned-order-bar:not(.hidden)) #navigator{display:none}
+}
+
+body{background:#0b161b;color:#e8e4d8}
+.hud-header{min-height:56px;padding:7px 13px;background:linear-gradient(180deg,#1d3034,#101e23);border-bottom:1px solid #9a845d78;box-shadow:0 2px 12px #06111989;gap:10px}
+.hud-header .hud-pill{border:0;box-shadow:none;background:transparent;font-size:14px;padding:2px 6px;gap:9px;font-weight:500;color:var(--ink)}
+.hud-pill i{font:500 12px "Microsoft Yahei",sans-serif;color:#bdd0d0;margin-right:5px}
+.hud-pill>span[class*="text-slate-700"]{font-weight:300;color:#7d8e8e73}
+#hud-flag-slot svg{width:30px;height:20px}
+#hud-faction-name{font-size:16px;color:var(--ink)}
+#hud-date{color:var(--ink);font:600 14px "Microsoft Yahei",sans-serif}
+#hud-sup,#hud-oil,#hud-prov{font:bold 16px Arial;color:#f7d594;font-variant-numeric:tabular-nums}
+#hud-sup-rate,#hud-oil-rate{font:600 12px Arial;color:var(--mint);margin-left:4px}
+#hud-season,#hud-weather,#hud-bloc-badge,#hud-hub-ratio{font-size:11px}
+#hud-timer{font-size:12px;color:#a0b3b5}
+#hud-toolbar{gap:6px}
+#hud-toolbar button{height:35px;min-width:48px;border-radius:3px;padding:5px 10px;letter-spacing:.06em;font-size:13px}
+#hud-toolbar #btn-end-turn{min-width:108px;justify-content:center;font-size:14px}
+#hud-toolbar #btn-policy{color:var(--gold);box-shadow:none;animation:none;border-color:var(--edge)}
+#hud-toolbar #btn-guide{color:#ccded9}
+#vp-bar-container{height:3px;opacity:.85}
+body .btn-tac{background:linear-gradient(#24383d,#1a2c30);border:1px solid #acbdaa40;color:#e5e6d8;border-radius:3px;box-shadow:0 2px 3px #06111922;cursor:pointer}
+body .btn-tac:hover:not(:disabled){background:#364b4b;border-color:#d4bd89a3;color:#fff2c9}
+body .btn-tac:disabled{opacity:.46;cursor:default}
+body .btn-brass{border-radius:3px}
+body .panel-glass,body .modal-warroom{background:linear-gradient(130deg,#15262b,#0e191e);border-color:var(--edge);color:#e0ded2}
+body .modal-warroom{border-radius:6px;box-shadow:0 22px 80px #061318ce}
+body .warroom-header{background:linear-gradient(115deg,#1b3134,#102227);border-color:var(--edge)}
+#command-dock{border-color:#b6a06c6b;box-shadow:-3px 0 15px #08141647;background:linear-gradient(150deg,#142428,#0e1c22);font-variant-numeric:tabular-nums}
+#command-dock .dock-card{border:1px solid #abbaae35;background:#172b30;border-radius:4px;box-shadow:none}
+#command-dock .stat-chip{border-radius:3px;background:#0e1c20;border-color:#a9bbae36;padding:5px}
+#command-dock .stat-chip>:last-child{font-size:14px}
+#command-dock [class*="text-[10px]"],#command-dock [class*="text-[9px]"]{font-size:11px;line-height:1.52}
+#command-dock [class*="text-[11px]"]{font-size:12px;line-height:1.5}
+#command-dock .text-slate-400{color:#b2c2c2}
+#command-dock .text-slate-500{color:#9aabad}
+#command-dock button:not(.dock-tab){min-height:29px}
+#command-dock select{max-width:100%}
+#command-dock>div[id^='tab-']{padding:12px 14px;scrollbar-width:thin;scrollbar-color:#736c59 #102126}
+#dock-tab-bar{background:#0c191d;border-color:var(--line);min-height:42px}
+#dock-tab-bar .dock-tab{font-size:13px;font-weight:bold;cursor:pointer;color:#c5d1ce;border:0;border-bottom:2px solid transparent;white-space:nowrap}
+#dock-tab-bar .dock-tab:hover{background:#23393d;color:#f7dfb0}
+#dock-tab-bar .tab-btn-active{color:#edcf91;background:#293434;border-color:var(--gold)}
+#dock-tab-bar #btn-dock-collapse{font-size:11px;color:#e8ce99;padding:0 5px;border:0;border-left:1px solid var(--line)}
+#action-rail{display:flex;gap:5px;position:sticky;top:-12px;padding:8px 0;z-index:2;background:#132428;margin:-8px 0 0}
+#action-rail button,.brief-buttons button,#sel-ops button,.finder-tabs button{border-radius:3px;border:1px solid #a9bdaa4a;background:#203438;color:#e5e6db;padding:6px;font-size:12px;font-weight:600;cursor:pointer;flex:1;line-height:1.4}
+#action-rail button:hover,.brief-buttons button:hover,#sel-ops button:hover,.finder-tabs button:hover{background:#35494a;color:#ffdf9d}
+#action-rail #cycle-ready{flex:1.6;color:var(--mint)}
+#action-rail #find-place{flex:0 0 34px;display:grid;place-items:center}
+#situation{border-radius:4px;overflow:hidden;background:#14252a;border:1px solid #b3c4b728}
+.brief-banner,#field-print{position:relative;isolation:isolate;height:clamp(104px,15vh,154px);padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:4px;text-shadow:0 2px 4px #0b1112;color:#ffedc4;overflow:hidden}
+.brief-banner:before,#field-print:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#08172105 12%,#0a171bd9 90%);z-index:-1}
+.brief-banner span{font-size:11px;letter-spacing:.14em;font-weight:bold;color:#f0ce91}
+.brief-banner h3{font-size:21px;color:#fff2dc;line-height:1.4}
+.brief-goal,.brief-section{padding:13px 15px;border-top:1px solid var(--line)}
+.brief-goal{background:linear-gradient(110deg,#353832,#1c3030)}
+.brief-goal strong,.brief-h strong{color:var(--gold);font-size:14px;font-weight:700;letter-spacing:.06em}
+#situation p{font-size:13px;line-height:1.65;color:#d7e0df;margin:5px 0}
+.goal-track{height:4px;border-radius:2px;margin-top:9px;background:#091719;overflow:hidden}
+.goal-track i{display:block;background:linear-gradient(90deg,#a78149,#ffdc92);height:100%}
+.brief-h,.mission-list button,.brief-buttons,.op-line,.battle-choices,.finder-tabs,.finder-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.brief-h span,.brief-h button{font-size:12px;color:#a7bcbf}
+.brief-h button{color:var(--gold);cursor:pointer}
+.brief-tools{display:flex;justify-content:space-between;margin:14px 0}
+.brief-tools button{flex:1;font-size:12px;color:#bdcccb;border-left:1px solid var(--line);cursor:pointer}
+.brief-tools button:first-child{border:0}
+.brief-tools button:hover,.mission-list button:hover{color:var(--gold);background:#253539}
+.brief-tools b{display:block;color:var(--ink);font:bold 22px Arial;margin:1px 0 3px}
+.brief-tools button:first-child b{color:#a8dec5}
+.mission-list{margin-top:7px}
+.mission-list button{width:100%;padding:8px 0;line-height:1.4;border-bottom:1px solid #bcd4c517;font-size:13px;color:#e7e8e0;cursor:pointer}
+.mission-list button:last-child{border:0;padding-bottom:2px}
+.mission-list i,.mission-list em{color:#f3d396;font:600 13px "Microsoft Yahei",sans-serif}
+.mission-list em{min-width:38px;text-align:right}
+.mission-list b{margin-left:auto;font-size:12px;color:#c1d2ce}
+.mission-list button.paid *{color:#86d9b7}
+.hotkeys,.finder-help{font-size:11px;line-height:1.8;color:#a9c1c1}
+.hotkeys{margin-top:10px}
+.hotkeys kbd{display:inline-block;text-align:center;min-width:20px;background:#22383c;border:1px solid var(--line);border-radius:2px;color:#f2ddb2}
+#field-print{background-image:url(units.png);background-size:304% 304%;border-radius:4px;height:clamp(82px,13vh,130px);padding:10px 14px;flex-direction:row;justify-content:space-between;align-items:flex-end}
+#field-print span{font-size:17px;color:var(--ink);font-weight:bold}
+#field-print b{font-size:14px;white-space:nowrap}
+#sel-ops:empty{display:none}
+#sel-ops{padding:11px;background:#1b3034;border:1px solid #b6ba9444;border-radius:3px}
+.op-line{color:#bccfcf;font-size:12px}
+.op-line strong{color:var(--mint)}
+.battle-choices{margin-top:8px;flex-wrap:wrap}
+#sel-ops .battle-choices button{background:#412c26;border-color:#ad654766;color:#ffc5ae;flex:1 1 43%;font-size:12px;line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sel-ops .battle-choices button:hover{background:#694839}
+#modal-finder{position:fixed;inset:0;background:#041015bb;backdrop-filter:blur(6px);display:grid;place-items:center;z-index:86;padding:14px}
+#modal-finder.hidden{display:none}
+.finder-box{background:#12262a;border:1px solid var(--edge);width:min(515px,100%);height:min(650px,90dvh);display:flex;flex-direction:column;padding:20px;border-radius:4px;box-shadow:0 20px 80px #06111996;min-width:0;gap:13px}
+.finder-head h2{font-size:22px;color:var(--ink)}
+.finder-head button{width:34px;height:34px}
+#finder-input{padding:12px;border:1px solid var(--edge);color:var(--ink);background:#0b181d;outline:none;font-size:15px;border-radius:3px;min-width:0}
+#finder-input:focus{border-color:var(--gold)}
+.finder-tabs button{flex:1;white-space:nowrap}
+.finder-tabs button.on{background:#d9bc82;color:#131e1e}
+#finder-list{flex:1;overflow:auto;scrollbar-width:thin}
+#finder-list button{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;padding:11px 6px;align-items:center;text-align:left;width:100%;cursor:pointer;border-bottom:1px solid #bcd4c51f;line-height:1.45}
+#finder-list button:hover{background:#20373a}
+#finder-list button span{display:flex;align-items:center;gap:9px;font-size:13px;color:#f6e6c7}
+#finder-list button svg{flex-shrink:0}
+#finder-list small,#finder-list p{font-size:12px;color:#aec7ca}
+#finder-list em{font:600 12px Arial;color:var(--mint)}
+@media(min-width:768px) and (min-height:521px){#command-dock{width:clamp(328px,27.3vw,424px);flex-shrink:0}}
+@media(max-width:1350px){#hud-timer,#hud-toolbar #btn-ledger,#hud-toolbar #btn-chronicle{display:none}.hud-header .hud-pill{gap:6px}}
+@media(max-width:1140px){#hud-weather,#hud-bloc-badge,#hud-surrender-pill{display:none}#hud-toolbar button{padding:4px 7px}#hud-toolbar #btn-guide{display:none}}
+@media(max-width:920px){#hud-season,.hud-pill i{display:none}.hud-header{padding:5px;min-height:46px}.hud-header .hud-pill{gap:4px}#hud-toolbar #btn-end-turn{min-width:88px}.hud-header #hud-oil-rate{display:none}}
+@media(max-width:767px),(max-height:520px){
+.hud-header{display:flex!important;flex-wrap:wrap!important;gap:2px;align-items:center;padding:4px 7px}
+.hud-header>div:first-child{flex:1 0 100%!important;gap:3px!important;justify-content:space-between}
+.hud-header .hud-pill{gap:4px;padding:2px 0;font-size:12px}
+.hud-header #hud-faction-name,.hud-header #hud-oil,.hud-header #hud-sup,.hud-header #hud-prov{font-size:13px}
+.hud-header #hud-sup-rate,.hud-header #hud-turn{font-size:11px}
+#hud-toolbar{width:100%;gap:5px;padding:0;justify-content:space-between}
+#hud-toolbar button{height:30px;flex:1;font-size:12px;min-width:0;padding:4px}
+#hud-toolbar #btn-end-turn{font-size:13px;flex:1.6;min-width:94px}
+#hud-toolbar #btn-guide{display:block}
+#hud-flag-slot svg{width:21px;height:14px}
+#hud-date{font:600 11px Arial}
+#dock-tab-bar{min-height:39px}#dock-tab-bar .dock-tab{font-size:12px}
+#dock-tab-bar #btn-dock-collapse{display:none}
+#command-dock>div[id^='tab-']{padding:9px}
+#action-rail{top:-9px;margin-top:-5px}
+.hotkeys{display:none}
+#field-print{height:75px}
+#navigator{bottom:10px}
+.finder-box{padding:12px;gap:7px;height:92dvh}.finder-tabs{gap:3px}.finder-tabs button{padding:6px 2px}.finder-help{display:none}
+}
+@media(max-height:520px) and (min-width:630px){.hud-header{flex-wrap:nowrap!important;min-height:39px}.hud-header>div:first-child{flex:1 1 auto!important;justify-content:flex-start}#hud-toolbar{width:auto;flex:0 0 276px}#hud-toolbar #btn-guide{display:none}#command-dock{max-width:300px!important}#dock-tab-bar .dock-tab{font-size:11px}#dock-tab-bar{min-height:32px}}
+@media(max-width:370px){#hud-sup-rate,#hud-turn{display:none}#dock-tab-bar .dock-tab{font-size:10px}#hud-toolbar button{font-size:11px}}
+
+
+#fire-result{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:22;padding:10px 17px;background:#142628ee;border:1px solid var(--gold);box-shadow:0 9px 25px #080f1587;pointer-events:none;border-radius:3px;font-size:14px;color:var(--ink);width:max-content;max-width:94%}
+#planned-order-bar{position:absolute;bottom:14px;width:max-content;max-width:calc(100% - 24px);border-radius:4px;justify-content:center;box-shadow:0 4px 28px #0813199c;background:#0c1a1ef7;border:1px solid var(--edge);padding:12px 15px;gap:10px}
+#po-route-title,#po-div-hint{white-space:normal;line-height:1.5}
+#po-route-title{font-size:14px;color:var(--gold)}
+#po-div-hint,#fuel-order{font-size:11px;color:#d5dcd9}
+#planned-order-bar button{font-size:13px;min-height:33px}
+#po-div-controls{border-radius:3px}
+#po-div-controls button{min-width:30px}
+#combat-preview{left:14px;bottom:14px;z-index:23;max-width:min(360px,92%);width:325px;overflow:hidden;background:#0b1b20f2;border-radius:4px;border:1px solid #e1c78c99;padding:12px 15px;box-shadow:0 6px 22px #0a14187a}
+#cp-title{font-size:14px;color:#f5d89e;margin-bottom:7px}
+#cp-body{font-size:12px}
+.odds{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.odds>div{text-align:center;flex:1}.odds small{font-size:11px;color:#c5c9c1}
+.odds b{display:block;color:#f0a390;font:700 20px/1.4 Arial}
+.odds>div:last-child b{color:#8fdcbf}
+.odds strong{font-size:13px;letter-spacing:.1em;color:var(--paper)}
+.fire-tags{margin-top:7px;line-height:1.6;font-size:12px;border-top:1px solid var(--line);padding-top:5px;color:#c3d1d1}
+main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:115px;left:50%;transform:translateX(-50%)}
+main:has(#combat-preview:not(.hidden)) :is(#navigator,#tile-hover-card),main:has(#planned-order-bar:not(.hidden)) :is(#tile-hover-card,#navigator){display:none}
+#btn-toggle-zoom-box{font-size:10px;letter-spacing:0}
+#tile-hover-card{pointer-events:none;max-width:280px}#tile-hover-card #btn-toggle-hovercard{pointer-events:auto}
+#tile-hover-card #thc-body{font-size:12px}
+#hud-toolbar #btn-ledger,#hud-toolbar #btn-chronicle{display:none}
+#field-print{height:clamp(100px,16vh,166px)}
+#map-zoom-controls #btn-toggle-zoom-box{white-space:nowrap;font-size:9px}
+#map-zoom-controls #btn-toggle-zoom-box:has(#zoom-pct-mini:not(.hidden))>span:first-child{display:none}
+#btn-zoom-reset{font-size:13px}
+#modal-scenario button{cursor:pointer}
+@media(max-width:1080px){main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:145px}}
+@media(max-width:767px){
+#planned-order-bar{padding:9px;bottom:8px;gap:5px;width:calc(100% - 14px);max-width:calc(100% - 14px)}
+#planned-order-bar>div:first-child{width:100%;text-align:center;max-width:none}
+#po-div-hint{display:none}#po-route-title,#fuel-order{font-size:12px}
+#po-div-controls button{padding:4px;min-width:28px}#po-div-controls{gap:3px}
+#planned-order-bar button{font-size:12px;padding:4px 6px}
+#combat-preview{padding:9px 12px}
+main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:115px}
+.odds b{font-size:17px}.fire-tags{font-size:11px}
+#field-print{height:90px}
+}
+@media(max-width:410px){main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:146px}}
+@media(max-height:520px) and (orientation:landscape){
+#planned-order-bar{bottom:3px;gap:3px;padding:4px}
+#po-div-hint,#fuel-order{display:none}
+#po-route-title{font-size:11px}#planned-order-bar button{min-height:24px;font-size:11px}
+#planned-order-bar>div:first-child{display:none}
+#combat-preview{padding:6px 9px;width:252px}
+#cp-title{font-size:12px;margin-bottom:1px}
+main:has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:52px}
+.odds b{font-size:14px}.fire-tags{font-size:10px;line-height:1.3;margin-top:2px;padding-top:2px}
+}
+
+#field-print:before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;aspect-ratio:1.55;background-image:url(units.png);background-size:304% 304%;background-position:inherit;z-index:-2}
+body #field-print{background-image:none}
+#modal-museum .museum-body .model-ring{top:58%;height:30%}
+@media(max-width:375px){body .front-links button{font-size:11px}}
+@media(max-width:780px){#toast{white-space:nowrap;max-width:91vw;font-size:11px}}
+
+#modal-museum:not(.hidden),#modal-quality:not(.hidden){position:fixed;display:grid;place-items:center;inset:0;background:#020b10dc;backdrop-filter:blur(8px);z-index:94;color:var(--ink)}
+#modal-ledger:not(.hidden){z-index:68}
+.museum-frame,.quality-box{background:linear-gradient(155deg,#1c3136,#0e1c21);border:1px solid var(--edge);box-shadow:0 20px 88px #000b;overflow:hidden}
+.museum-frame{display:flex;flex-direction:column;width:min(1240px,96vw);height:min(930px,94dvh)}
+#modal-museum .museum-frame>header{flex:none;max-height:none!important;height:auto!important;min-height:56px;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:19px;background:#14252ae6;border-bottom:1px solid var(--edge);flex-wrap:nowrap}
+.museum-frame h2,.quality-box h2{font-size:26px;line-height:1.26;color:var(--paper);letter-spacing:.13em}
+.museum-frame .eyebrow{font:10px Georgia;letter-spacing:.18em;margin-bottom:5px;color:var(--gold)}
+#museum-tabs,.arm-picker,#model-ops{display:flex;align-items:center;gap:4px}
+.arm-picker{margin-right:auto;border:1px solid var(--edge);border-radius:3px;background:#0a1b20}
+.arm-picker button{font:22px Georgia;min-height:36px;width:31px;color:var(--gold)}
+.arm-picker select,.quality-box select{background:#102126;color:var(--paper);border:0;border-radius:2px;font-size:14px;padding:7px 8px}
+#museum-tabs button,#model-ops button{font-size:14px;padding:8px 15px;min-width:64px;letter-spacing:.12em;border:1px solid transparent;border-radius:2px;color:#b1c5c8}
+#modal-museum button.on,#modal-museum button:hover{color:var(--paper);background:#cfb17020;border-color:#c3a47282}
+#modal-museum #museum-close{padding:6px;width:36px;height:36px}
+.museum-body{display:grid;grid-template-columns:203px 1fr;flex:1;min-height:0}
+#museum-list{overflow:auto;background:#0b161b82;padding:6px;border-right:1px solid var(--edge);scrollbar-width:thin;scrollbar-color:#7f826d #0b161b}
+#museum-list button{display:flex;align-items:center;width:100%;gap:6px;color:#c4d4d3;padding:4px 6px;margin:2px 0;border:1px solid transparent;font-size:14px;text-align:left}
+#museum-list canvas{width:69px;height:52px}
+#display-case{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
+#museum-surface{position:relative;flex:1;overflow:hidden;min-height:0;background:linear-gradient(90deg,#acbbaa0a 1px,transparent 1px) 50%/36px 36px,linear-gradient(0deg,#acbbaa0a 1px,transparent 1px) 50%/36px 36px,radial-gradient(ellipse at 52% 41%,#486163,#23393c 49%,#101e24 98%)}
+#museum-surface:before{content:'';position:absolute;left:26%;top:72%;width:50%;height:18%;border-radius:50%;background:radial-gradient(ellipse at center,#020b0e9c,transparent 68%);filter:blur(6px)}
+.model-ring{position:absolute;top:60%;left:17%;width:66%;height:33%;border:1px solid #edc98a35;border-radius:50%;outline:1px dashed #edc98a49;outline-offset:9px}
+#turntable,#turntable-flat{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#turntable:active{cursor:grabbing}
+#model-caption{position:absolute;left:23px;top:19px;display:flex;flex-direction:column;letter-spacing:.1em;font:14px Georgia;color:var(--gold);line-height:1.84;z-index:2;text-shadow:0 1px 4px #001;pointer-events:none}
+#model-caption small{font:12px "Microsoft YaHei";color:#c1d2ce}
+#model-ops{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:3px;white-space:nowrap;background:#0a191ee8;border:1px solid var(--edge);border-radius:3px}
+#model-ops button{font-size:13px;padding:7px 11px}
+#model-spec{padding:17px 28px 20px;border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1.38fr;align-items:center;gap:6px 20px;background:#12242a}
+.spec-title{display:flex;gap:12px;align-items:center;line-height:1.2}.spec-title h3{font-size:23px}.spec-title span{font-size:12px;color:var(--gold)}
+#model-spec p{font-size:13px;color:#b6c9c9;line-height:1.6}
+.spec-stats{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:repeat(6,1fr)}
+.spec-stats div{text-align:center;border-left:1px solid var(--line);display:grid;gap:5px}
+.spec-stats b{font:bold 23px Georgia;color:var(--paper)}.spec-stats small{font-size:12px;color:#adbfbd}
+.quality-box{width:min(436px,95vw);padding:24px;max-height:94dvh;overflow:auto}.quality-box h2{margin:6px 0 20px}
+.quality-line{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+.quality-box select{border:1px solid var(--edge);min-width:140px}.quality-line input{width:20px;height:20px;accent-color:#d4ab66}
+.quality-box button{width:100%;margin-top:10px;min-height:43px}
+#field-print.can-see{cursor:zoom-in}
+#sys-menu-pop{max-height:calc(100dvh - 82px);overflow:auto}
+#btn-style{border:1px solid var(--edge);color:var(--gold);padding:3px 7px;border-radius:3px;font-size:12px}
+#btn-style.active{background:#285552;color:#aeebd9}
+@media(max-width:1450px){#hud-toolbar #armory-open{display:none}}
+@media(max-width:767px) and (orientation:portrait),(max-width:629px){body>header.hud-header{max-height:none!important;min-height:66px!important;height:auto!important}}
+@media(max-width:850px),(max-height:540px){
+.museum-frame{width:100%;height:100dvh;border:0}
+#modal-museum .museum-frame>header{gap:6px;padding:5px 8px;min-height:44px}.museum-frame .eyebrow{display:none}.museum-frame h2{font-size:17px}
+.arm-picker select{font-size:12px;padding:5px 2px;max-width:166px}.arm-picker button{width:25px;min-height:30px}
+#museum-tabs button,#model-ops button{min-width:42px;font-size:12px;padding:6px;letter-spacing:.02em}
+.museum-body{grid-template-columns:133px 1fr}#museum-list{padding:3px}#museum-list button{padding:1px;gap:3px;font-size:12px}#museum-list canvas{width:47px;height:36px}
+#model-spec{padding:9px 12px;gap:3px 8px;grid-template-columns:1fr 1fr}
+.spec-title h3{font-size:16px}.spec-title span,#model-spec p{font-size:11px}.spec-stats b{font-size:17px}.spec-stats small{font-size:10px}
+#model-ops{bottom:4px;padding:1px}#model-caption{left:10px;top:10px;font-size:12px}#model-caption small{display:none}
+}
+@media(max-width:620px) and (orientation:portrait){
+#modal-museum .museum-frame>header{display:grid;grid-template-columns:auto 1fr auto;padding:7px 10px}
+#museum-tabs{grid-column:1/4;grid-row:2;justify-content:center}#museum-tabs button{width:28vw}
+.museum-body{display:flex;flex-direction:column-reverse}
+#museum-list{display:flex;flex:none;height:86px;overflow-x:auto;padding:2px;border-right:0}
+#museum-list button{width:84px;flex-shrink:0;flex-direction:column;justify-content:center}#museum-list canvas{width:62px;height:46px}
+#display-case{flex:1}#model-spec{display:flex;flex-direction:column;align-items:stretch;padding:10px 15px;gap:7px}
+#model-spec p{font-size:12px}.spec-stats{margin-top:3px}.spec-stats div:first-child{border:0}.spec-stats b{font-size:20px}
+.arm-picker{margin:auto}.arm-picker select{width:min(36vw,160px)}
+}
+@media(max-height:415px){#model-spec p{display:none}#model-spec{padding:6px 9px}#model-ops button{padding:3px 5px}}
+
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden">
+
+  
+  <header class="hud-header px-2 py-1 flex flex-nowrap items-center justify-between gap-1.5 z-20 shrink-0">
+    
+    <div class="flex items-center gap-1.5 min-w-0 flex-1 overflow-x-auto scrollbar-thin" style="scrollbar-width:none;">
+      <div class="hud-pill flex items-center gap-1.5 px-2 py-0.5 text-[11px] shrink-0">
+        <span id="hud-flag-slot" class="flag-frame"></span>
+        <span id="hud-faction-name" class="font-extrabold text-amber-100 whitespace-nowrap">德国</span>
+        <span id="hud-bloc-badge" class="px-1 py-0.5 rounded text-[9px] font-bold border bg-blue-600/30 text-blue-200 border-blue-400/40 whitespace-nowrap">轴心阵营</span>
+        <span id="scenario-subtitle" class="hidden"></span>
+        <span class="text-slate-700">|</span>
+        <span class="text-amber-300 font-bold whitespace-nowrap" title="军需物资"><i>物资</i><span id="hud-sup">260</span><span id="hud-sup-rate" class="text-[10px] text-emerald-400 ml-0.5">(+140)</span></span>
+        <span class="text-slate-700">|</span>
+        <span class="text-orange-300 font-bold whitespace-nowrap" title="石油燃料"><i>燃油</i><span id="hud-oil">220</span><span id="hud-oil-rate" class="text-[10px] text-amber-300 ml-0.5">(+25)</span></span>
+        <span class="text-slate-700">|</span>
+        <span class="text-sky-300 font-bold whitespace-nowrap" title="控制疆域与目标"><i>领土</i><span id="hud-prov">24/260</span></span>
+        <span class="text-slate-700">|</span>
+        <span id="hud-surrender-pill" class="inline-flex items-center gap-1 px-1 py-0.5 rounded bg-slate-950/80 border border-emerald-500/40 whitespace-nowrap" title="国家投降线：重点省份全部沦陷即触发投降">
+          <span class="text-[10px] text-emerald-300 font-bold">🏛</span>
+          <span class="w-8 h-1.5 rounded-full bg-slate-800 overflow-hidden inline-block"><span id="hud-surrender-bar" class="block h-full bg-emerald-400 transition-all" style="width:100%"></span></span>
+          <span id="hud-hub-ratio" class="text-[10px] font-bold text-emerald-300 tabular-nums">100%</span>
+        </span>
+      </div>
+
+      <div class="hud-pill flex items-center gap-1.5 px-2 py-0.5 text-[11px] shrink-0" title="战役时间线 · 每回合推进1个月">
+        <span id="hud-date" class="font-bold text-amber-100 whitespace-nowrap font-display">1933年1月30日</span>
+        <span id="hud-season" class="px-1 py-0.5 rounded text-[10px] font-bold bg-sky-900/70 text-sky-200 whitespace-nowrap">冬</span>
+        <span id="hud-weather" class="px-1 py-0.5 rounded text-[10px] font-semibold bg-slate-800 border border-slate-700 text-amber-200 whitespace-nowrap">☀️ 晴朗</span>
+        <span id="hud-month-step" class="hidden text-[10px] text-amber-300 font-bold tabular-nums whitespace-nowrap">1/1</span>
+        <span id="hud-month-dots" class="hidden inline-flex items-center gap-0.5"></span>
+        <span id="hud-turn" class="text-slate-400 font-bold tabular-nums whitespace-nowrap">T1</span>
+        <span class="text-slate-700">|</span>
+        <span id="hud-timer" class="text-cyan-300 font-bold tabular-nums whitespace-nowrap">⏱00:00:00</span>
+      </div>
+    </div>
+
+    
+    <div id="hud-toolbar" class="flex items-center gap-1 shrink-0 pl-1">
+      <button id="btn-policy" class="btn-tac rounded-lg px-2 py-1 text-[11px] font-bold text-cyan-200 border-cyan-500/40 whitespace-nowrap">🃏 政策</button>
+      <button id="btn-generals" class="btn-tac rounded-lg px-2 py-1 text-[11px] font-bold text-amber-200 border-amber-500/40 whitespace-nowrap">将领</button>
+      <button id="btn-ledger" class="btn-tac rounded-lg px-2 py-1 text-[11px] font-bold text-amber-200 border-amber-500/40 whitespace-nowrap hidden sm:inline-flex">列强</button>
+      <button id="btn-chronicle" class="btn-tac rounded-lg px-2 py-1 text-[11px] font-bold text-amber-100 whitespace-nowrap hidden sm:inline-flex">战史</button>
+      <button id="btn-sys-menu" class="btn-tac rounded-lg px-2 py-1 text-[11px] font-bold text-slate-200 whitespace-nowrap">菜单</button>
+<button id="btn-guide" class="btn-tac" title="快捷指令与战局查找 (F)">查找</button>
+<button class="btn-tac" id="armory-open">军械库</button>
+      <button id="btn-end-turn" class="btn-brass rounded-lg px-3 py-1 text-xs flex items-center gap-1 whitespace-nowrap">
+        <span>结束回合</span><span>▶</span>
+      </button>
+    </div>
+  </header>
+
+  
+  <div id="sys-menu-pop" class="hidden sys-menu-pop">
+    <button id="btn-save-modal" class="sys-menu-item"><span>💾</span><span>战役档案管理</span></button>
+    <button id="btn-menu-history" class="sys-menu-item text-amber-200"><span>📜</span><span>历史战绩档案</span></button>
+    <button id="btn-scenario" class="sys-menu-item"><span>🗺</span><span>更换剧本与国家</span></button>
+    <button id="btn-help" class="sys-menu-item"><span>📖</span><span>最高统帅部作战手册</span></button>
+<button id="btn-museum" class="sys-menu-item">◇　军械库 · 29 种模型</button><button class="sys-menu-item" id="btn-quality">画面设置</button>
+    <div style="height:1px;background:rgba(212,163,89,0.2);margin:4px 6px;"></div>
+    <button id="btn-mute" class="sys-menu-item"><span>🔊</span><span>战地音效：开启</span></button>
+    <button id="btn-fullscreen" class="sys-menu-item"><span>⛶</span><span>切换全屏视野</span></button>
+    <button id="btn-mobile-install-menu" class="sys-menu-item text-amber-200"><span>📱</span><span>安装到手机桌面</span></button>
+    <div style="height:1px;background:rgba(212,163,89,0.2);margin:4px 6px;"></div>
+    <button id="btn-cheat-modal" class="sys-menu-item text-amber-300 font-bold"><span>🎛</span><span>沙盒选项</span></button>
+    <button id="btn-menu-tutorial" class="sys-menu-item text-emerald-300 font-bold"><span>🎓</span><span>统帅部实战教程</span></button>
+    <div style="height:1px;background:rgba(212,163,89,0.2);margin:4px 6px;"></div>
+    <button id="btn-main-menu" class="sys-menu-item text-rose-300"><span>🏠</span><span>返回主界面</span></button>
+  </div>
+
+  
+  <div id="vp-bar-container" class="h-1.5 w-full bg-slate-900 flex shrink-0 z-10 overflow-hidden" title="各国控制省份占比"></div>
+
+  
+  <div id="workspace-main" class="flex-1 flex flex-col md:flex-row min-h-0 min-w-0 overflow-hidden">
+
+    
+    <main class="relative flex-1 min-w-0 min-h-0 overflow-hidden bg-[#061428]">
+      <canvas id="war-canvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+<div id="navigator">
+<div id="nav-actions">
+  <button id="world-view" title="总览全图 (0)">全图</button>
+  <button id="home-view" title="返回首都 (H)">首都</button>
+  <button id="nav-fold" title="开关小地图" aria-label="开关小地图">−</button>
+</div>
+<canvas id="overview" width="376" height="220" aria-label="点选小地图移动视野"></canvas>
+</div>
+
+      <div class="map-vignette"></div>
+
+      
+      <div id="phase-banner" class="hidden pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full panel-glass brass-border text-xs font-bold text-amber-200 shadow-xl flex items-center gap-2 whitespace-nowrap">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+        <span id="phase-banner-text">各国正在调动海陆空军...</span>
+        <div class="ai-progress-track"><div id="phase-progress-fill" class="ai-progress-fill" style="width:0%"></div></div>
+      </div>
+
+      
+      <div id="paradrop-banner" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-20 px-3.5 py-1 rounded-full bg-cyan-950/95 border border-cyan-400 text-xs font-bold text-cyan-200 shadow-xl flex items-center gap-2 whitespace-nowrap">
+        <span id="paradrop-banner-text">🪂 请点击地图上青色高亮的目标省份</span>
+        <button id="btn-cancel-paradrop" class="px-1.5 py-0.5 rounded bg-slate-800 text-[10px] text-white hover:bg-slate-700">取消</button>
+      </div>
+
+      
+      <div id="toast-box" class="pointer-events-none absolute top-11 left-1/2 -translate-x-1/2 z-30 transition-all duration-300 opacity-0 -translate-y-2">
+        <div id="toast-text" class="panel-glass brass-border rounded-lg px-3 py-1 text-xs font-medium text-amber-100 shadow-lg whitespace-nowrap"></div>
+      </div>
+
+      
+      <div id="map-zoom-controls" class="absolute top-2.5 right-2.5 z-10 panel-glass brass-border rounded-lg p-1.5 flex flex-col items-center gap-1 shadow-xl">
+        <button id="btn-toggle-zoom-box" class="btn-tac w-full px-1.5 py-0.5 rounded text-[10px] font-bold text-amber-300 flex items-center justify-center gap-1" title="收起或展开地图缩放框">
+<span>缩放</span><span id="zoom-pct-mini" class="hidden tabular-nums">100%</span><span id="zoom-toggle-arrow">▾</span>
+        </button>
+        <div id="zoom-box-body" class="flex flex-col items-center gap-1">
+          <button id="btn-zoom-in" class="btn-tac w-7 h-7 rounded text-sm font-bold flex items-center justify-center" title="放大">+</button>
+          <span id="zoom-pct" class="text-[10px] font-bold text-amber-200 tabular-nums">100%</span>
+          <input id="zoom-slider" type="range" min="45" max="1400" value="100" step="5"
+                 class="w-16 h-1.5 accent-amber-400 cursor-pointer" title="拖动自由缩放地图 (45% - 1400%)" />
+          <button id="btn-zoom-out" class="btn-tac w-7 h-7 rounded text-sm font-bold flex items-center justify-center" title="缩小">−</button>
+          <button id="btn-zoom-reset" class="btn-tac w-7 h-7 rounded text-xs font-bold flex items-center justify-center" title="重置视野">⌖</button>
+          <button id="landscape-dock-btn" class="btn-tac w-7 h-7 rounded text-[11px] font-bold text-amber-300" title="横屏收起/展开右侧司令部">◧</button>
+        </div>
+      </div>
+
+      
+      <button id="btn-dock-restore" class="hidden absolute top-1/2 right-2.5 z-20 btn-brass rounded-xl px-2.5 py-2 text-xs font-extrabold shadow-2xl flex items-center gap-1" style="transform:translateY(-50%);" title="展开右侧司令部面板">
+        <span>◧</span><span>展开司令部</span>
+      </button>
+
+      
+      <div id="map-mode-panel" class="absolute top-2.5 left-2.5 z-10 flex flex-wrap items-center gap-1.5 max-w-[75%]">
+        <button id="btn-toggle-mapmode" class="panel-glass border border-amber-500/40 rounded-lg px-2 py-0.5 text-[10px] font-bold text-amber-200 shadow cursor-pointer flex items-center gap-1" title="收起或展开地图视图模式框">
+<span>图层</span><span id="mapmode-toggle-lbl">▾</span>
+        </button>
+        <div id="map-mode-body" class="flex flex-wrap items-center gap-1.5">
+          <span id="cmd-ready-count" class="pointer-events-none panel-glass border border-emerald-500/40 rounded px-2 py-0.5 text-[11px] font-semibold text-emerald-300 shadow">可行动: 0</span>
+          <div class="panel-glass border border-amber-500/35 rounded-lg p-0.5 flex items-center gap-0.5 text-[10px] shadow-lg">
+            <button data-mapmode="political" class="map-mode-btn map-mode-active px-2 py-0.5 rounded border border-transparent font-semibold">政治</button>
+            <button data-mapmode="diplomacy" class="map-mode-btn px-2 py-0.5 rounded border border-transparent text-slate-300 hover:text-white font-semibold">外交</button>
+            <button data-mapmode="defense" class="map-mode-btn px-2 py-0.5 rounded border border-transparent text-slate-300 hover:text-white font-semibold">防线</button>
+            <button data-mapmode="supply" class="map-mode-btn px-2 py-0.5 rounded border border-transparent text-slate-300 hover:text-white font-semibold">补给</button>
+            <button data-mapmode="power" class="map-mode-btn px-2 py-0.5 rounded border border-transparent text-slate-300 hover:text-white font-semibold">军力</button>
+            <button data-mapmode="weather" class="map-mode-btn px-2 py-0.5 rounded border border-transparent text-slate-300 hover:text-white font-semibold">天气</button>
+<button id="btn-style" class="live-button" title="切换实景与军标 (V)">实景</button>
+          </div>
+        </div>
+        <span id="hud-grid-info" class="hidden"></span>
+      </div>
+
+      
+      <div id="tile-hover-card" class="hidden pointer-events-auto absolute bottom-2.5 right-2.5 z-20 panel-glass brass-border rounded-xl px-2.5 py-2 text-[11px] shadow-2xl max-w-[270px]">
+        <div class="flex items-center justify-between gap-1.5">
+          <div id="thc-title" class="font-bold text-amber-200 flex items-center justify-between gap-2 flex-1 min-w-0"></div>
+          <button id="btn-toggle-hovercard" class="btn-tac px-1.5 py-0.5 rounded text-[9px] font-bold text-slate-300 shrink-0" title="收起或展开省份详情框">▾</button>
+        </div>
+        <div id="thc-body" class="text-slate-300 mt-1 space-y-0.5 text-[10px]"></div>
+      </div>
+
+      
+      <div id="map-legend-strip" class="pointer-events-auto flex flex-wrap items-center gap-x-2 gap-y-0.5 absolute bottom-2.5 left-2.5 z-10 panel-glass border border-amber-500/35 rounded-lg px-2 py-1 text-[10px] text-slate-200 shadow-lg max-w-[74%]">
+        <button id="btn-toggle-legend" class="btn-tac px-1.5 py-0.5 rounded text-[9px] font-bold text-amber-300 shrink-0" title="收起或展开图例框">🗺 图例 ▾</button>
+        <div id="legend-body" class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+<span class="key-line">★ 首都　工 兵工厂　港 军港　油 油田　航 机场　研 科研　粮 粮仓　枢 物资</span><span class="key-line"><i></i> 我军待命　<i></i> 交战国　<i></i> 盟国　◇ 防线</span>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+
+      
+<div id="fire-result" class="hidden" role="status"></div>
+      <div id="planned-order-bar" class="hidden pointer-events-auto absolute bottom-3 left-1/2 -translate-x-1/2 z-30 panel-glass brass-border rounded-2xl px-3.5 py-2.5 shadow-2xl flex flex-wrap items-center gap-2.5 max-w-[92%]">
+        <div class="flex flex-col min-w-0">
+          <div id="po-route-title" class="text-xs font-extrabold text-amber-200 whitespace-nowrap">柏林 ➔ 华沙 · 突击进攻</div>
+          <div id="po-div-hint" class="text-[10px] text-slate-300 whitespace-nowrap">出动 1 / 1 师 · 确认前可点击其他省份改道</div>
+          <div id="fuel-order"></div>
+        </div>
+        <div id="po-div-controls" class="hidden flex items-center gap-1 bg-slate-950/80 border border-amber-500/35 rounded-lg px-2 py-1">
+          <button id="btn-po-minus" class="btn-tac px-1.5 py-0.5 rounded text-[11px] font-bold">−</button>
+          <span id="po-div-val" class="text-xs font-extrabold text-amber-300 tabular-nums px-1.5">1师</span>
+          <button id="btn-po-plus" class="btn-tac px-1.5 py-0.5 rounded text-[11px] font-bold">+</button>
+          <button id="btn-po-half" class="btn-tac px-1.5 py-0.5 rounded text-[10px] text-sky-200">半数</button>
+          <button id="btn-po-all" class="btn-tac px-1.5 py-0.5 rounded text-[10px] text-amber-200">全军</button>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-cancel-planned" class="btn-tac rounded-xl px-2.5 py-1.5 text-[11px] font-bold text-slate-300">取消 ✕</button>
+          <button id="btn-exec-planned" class="btn-brass rounded-xl px-3.5 py-1.5 text-xs font-extrabold flex items-center gap-1.5 shadow-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 20l6-6m0 0l9-9 2 2-9 9m-2-2l-2-2m4 4l-1.5 1.5"/>
+              <path d="M21 20l-6-6m0 0L6 5 4 7l9 9m2-2l2-2m-4 4l1.5 1.5"/>
+            </svg>
+            <span id="po-exec-label">执行行动</span>
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="combat-preview" class="hidden pointer-events-none absolute bottom-2.5 left-2.5 z-20 panel-glass brass-border rounded-xl px-3 py-2 text-[11px] shadow-2xl max-w-[340px]">
+        <div id="cp-title" class="font-bold text-amber-200 mb-1">⚔ 战术交战预测</div>
+        <div id="cp-body" class="text-slate-300 space-y-0.5"></div>
+      </div>
+    </main>
+
+    
+    <aside id="command-dock" class="panel-glass border-t md:border-t-0 md:border-l border-amber-500/30 w-full h-[230px] sm:h-[240px] md:h-auto md:w-72 lg:w-80 shrink-0 flex flex-col min-h-0 z-20">
+      <div id="dock-tab-bar" class="flex items-stretch border-b border-slate-700/80 text-[10px] font-bold shrink-0">
+        <div class="grid grid-cols-7 flex-1">
+          <button data-tab="orders" class="dock-tab tab-btn-active py-2 text-center transition-colors whitespace-nowrap">指挥</button>
+          <button data-tab="armies" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">军团</button>
+          <button data-tab="tech" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">科技</button>
+          <button data-tab="ledger" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">列强</button>
+          <button data-tab="diplomacy" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">外交</button>
+          <button data-tab="log" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">战报</button>
+          <button data-tab="spy" class="dock-tab py-2 text-center text-slate-400 hover:text-slate-200 transition-colors whitespace-nowrap">密探</button>
+        </div>
+        <button id="btn-dock-collapse" class="btn-tac px-2 text-[10px] font-bold text-amber-300 border-l border-slate-700/80 shrink-0" title="收起司令部信息框以全屏查看地图">⇥收起</button>
+        <button id="dock-toggle-btn" title="展开或收起底部指令面板">▲面板</button>
+      </div>
+
+      
+      <div id="tab-orders" class="flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-2">
+        <div id="action-rail">
+ <button id="report-view" title="指挥简报 (Esc)">简报</button>
+ <button id="cycle-front" title="下一支前线部队 (F)">前线</button>
+ <button id="cycle-ready" title="下一支待命部队 (N)">待命 <span id="rail-ready"></span> ›</button>
+ <button id="find-place" aria-label="查找省份或部队" title="搜索 (/)"><svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" fill="none" stroke-width="2"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg></button></div>
+        <div id="cmd-empty" class="text-xs text-slate-300 space-y-2.5">
+<div id="situation"></div>
+
+
+
+
+
+
+
+
+
+        </div>
+
+        <div id="cmd-selected" class="hidden space-y-2">
+<div id="field-print" aria-hidden="true"></div>
+          <div class="dock-card p-2.5">
+            <div class="flex items-center gap-2.5">
+              <div id="sel-faction-emblem" class="w-11 h-11 rounded-lg border-2 flex flex-col items-center justify-center shrink-0 overflow-hidden bg-slate-950 shadow"></div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span id="sel-tile-name" class="font-display font-bold text-sm text-amber-100">省份</span>
+                  <span id="sel-tile-owner" class="px-1.5 py-0.5 rounded text-[10px] font-bold">德国</span>
+                </div>
+                <div id="sel-tile-tags" class="text-[10px] text-slate-300 mt-0.5 leading-snug">📦+3 · 陆地省份</div>
+                <div id="sel-tile-weather" class="text-[10px] text-cyan-200 mt-1 px-1.5 py-0.5 rounded bg-slate-950/75 border border-slate-700/70 leading-snug">☀️ 当地天气：晴朗 — 能见度良好，各兵种正常发挥</div>
+              </div>
+            </div>
+            <div id="sel-unit-stats" class="mt-2 pt-2 border-t border-amber-500/20 text-[11px] text-slate-200 leading-snug"></div>
+          </div>
+<div id="sel-ops"></div>
+          <div id="sel-actions" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      
+      <div id="tab-armies" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] font-bold text-amber-200">🎖 名将统帅与集团军编制</span>
+          <div class="flex items-center gap-1">
+            <button id="btn-open-gen-recruit" class="btn-brass px-2 py-0.5 rounded text-[10px]">🎖 招募名将(388)</button>
+            <button id="btn-create-army" class="btn-tac px-2 py-0.5 rounded text-[10px] text-amber-200">+ 新建番号</button>
+          </div>
+        </div>
+        <div class="p-2 rounded-lg bg-slate-900/85 border border-amber-500/35 text-[10px] text-slate-300 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-300">⭐ 现役将领名册（可派往部队直接指挥）</span>
+            <span id="gen-roster-count" class="text-cyan-300 font-bold">0 名</span>
+          </div>
+          <div class="text-[9px] text-slate-400">• 进攻消耗体力，体力&lt;25疲惫无加成，停战休整自动恢复；调离冷却3回合；所在部队全灭未撤回将被敌方俘获，击败敌国可解救！</div>
+          <div id="general-roster-list" class="space-y-1.5 pt-1"></div>
+        </div>
+        <div class="p-2 rounded-lg bg-slate-900/80 border border-amber-500/30 text-[10px] text-slate-300 space-y-1">
+          <div>• 选中部队可在「⚔司令」将其编入任意集团军或派遣将领，也可点击下方<strong class="text-amber-200">一键自动整编</strong>。</div>
+          <div class="flex gap-1 pt-1">
+            <button id="btn-auto-army" class="btn-tac flex-1 py-1 rounded text-[10px] font-bold text-amber-200">⚡ 按史实编制整编</button>
+            <button id="btn-ghost-army" class="btn-tac flex-1 py-1 rounded text-[10px] font-bold text-purple-300 border-purple-500/40" title="消耗30物资部署幽灵部队/无线电欺骗诱骗AI调兵">👻 无线电欺骗(30)</button>
+          </div>
+        </div>
+        <div id="army-groups-list" class="space-y-2"></div>
+      </div>
+
+      
+      <div id="tab-tech" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-2">
+        <div class="flex items-center justify-between text-[11px]">
+          <span id="tech-nation-title" class="font-bold text-amber-200 flex items-center gap-1.5">🔬 专属科技树</span>
+          <span id="tech-progress" class="text-slate-400">0/4 (指数 0)</span>
+        </div>
+        <div id="tech-tree-list" class="space-y-2"></div>
+      </div>
+
+      
+      <div id="tab-ledger" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[10px] font-bold text-amber-200">31国旗帜·阵营·军力·科技</span>
+          <button id="btn-open-full-ledger" class="btn-tac px-2 py-0.5 rounded text-[10px] text-amber-300 font-bold">放大总表 ↗</button>
+        </div>
+        <div id="dock-ledger-list" class="space-y-1.5"></div>
+      </div>
+
+      
+      <div id="tab-diplomacy" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-1.5">
+        <div class="text-[10px] text-slate-400 mb-1">四大阵营 · 31 独立国家 · 随时宣战/结盟/停战</div>
+        <div id="diplomacy-list" class="space-y-1.5"></div>
+      </div>
+
+      
+      <div id="tab-log" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-1.5 text-[11px]">
+        <div id="battle-log-list" class="space-y-1.5"></div>
+      </div>
+
+      
+      <div id="tab-spy" class="hidden flex-1 overflow-y-auto scrollbar-thin p-2.5 space-y-1.5 text-[11px]">
+        <div class="px-2 py-1 rounded bg-slate-900/90 border border-amber-500/35 text-[10px] text-amber-200 font-bold">🕵 军情密探 · 各国事件、政策、选将与部队调度</div>
+        <div id="spy-intel-list" class="space-y-1.5"></div>
+      </div>
+    </aside>
+  </div>
+
+  
+  <div id="modal-ledger" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-5xl w-full shadow-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="warroom-header px-5 py-3.5 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.22em] text-amber-300/80 uppercase">INTELLIGENCE BUREAU · 31 NATIONS</div>
+          <h2 class="font-display text-base sm:text-lg font-extrabold text-amber-100">📊 欧非列强与阵营总览</h2>
+        </div>
+        <button id="btn-ledger-close" class="btn-tac w-8 h-8 rounded-lg text-xs font-bold">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 flex-1 flex flex-col min-h-0 overflow-hidden">
+
+      <div id="ledger-bloc-summary" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 mb-2 text-[11px] shrink-0"></div>
+      <div class="flex flex-wrap items-center gap-1.5 mb-2 text-[11px] shrink-0">
+        <span class="text-slate-400">阵营筛选：</span>
+        <button data-blocfilter="all" class="ledger-bloc-btn btn-tac map-mode-active px-2 py-0.5 rounded font-semibold">全部 31 国</button>
+        <button data-blocfilter="allies" class="ledger-bloc-btn btn-tac px-2 py-0.5 rounded font-semibold text-blue-200">同盟阵营</button>
+        <button data-blocfilter="axis" class="ledger-bloc-btn btn-tac px-2 py-0.5 rounded font-semibold text-amber-200">轴心阵营</button>
+        <button data-blocfilter="comintern" class="ledger-bloc-btn btn-tac px-2 py-0.5 rounded font-semibold text-red-200">共产国际</button>
+        <button data-blocfilter="neutral" class="ledger-bloc-btn btn-tac px-2 py-0.5 rounded font-semibold text-teal-200">中立/独立</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 mb-2.5 text-[11px] shrink-0">
+        <span class="text-slate-400">排序方式：</span>
+        <button data-sort="power" class="ledger-sort-btn btn-tac map-mode-active px-2.5 py-1 rounded font-semibold">⚔ 综合军力</button>
+        <button data-sort="tech" class="ledger-sort-btn btn-tac px-2.5 py-1 rounded font-semibold">🔬 科技树指数</button>
+        <button data-sort="provs" class="ledger-sort-btn btn-tac px-2.5 py-1 rounded font-semibold">🚩 领土省份</button>
+        <button data-sort="income" class="ledger-sort-btn btn-tac px-2.5 py-1 rounded font-semibold">📦 物资产能</button>
+      </div>
+
+      <div class="flex-1 overflow-auto scrollbar-thin rounded-xl border border-slate-700/80 bg-slate-950/60">
+        <table class="w-full text-left border-collapse text-xs">
+          <thead class="sticky top-0 bg-slate-900/95 text-[11px] text-amber-200 border-b border-slate-700 z-10">
+            <tr>
+              <th class="py-2 px-2.5 font-bold">#</th>
+              <th class="py-2 px-2.5 font-bold">历史国旗与国家</th>
+              <th class="py-2 px-2.5 font-bold">阵营</th>
+              <th class="py-2 px-2.5 font-bold">领土(省/城)</th>
+              <th class="py-2 px-2.5 font-bold">军力指数 (陆/空/海)</th>
+              <th class="py-2 px-2.5 font-bold">军事科技树发展指数</th>
+              <th class="py-2 px-2.5 font-bold">物资/回合</th>
+              <th class="py-2 px-2.5 font-bold">外交状态</th>
+            </tr>
+          </thead>
+          <tbody id="full-ledger-tbody" class="divide-y divide-slate-800/80"></tbody>
+        </table>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  
+<div id="modal-museum" class="hidden" role="dialog" aria-modal="true" aria-label="军械库">
+<section class="museum-frame">
+<header><div><div class="eyebrow">ARMOURY　/　31 × 29</div><h2 class="serif">军械库</h2></div>
+<div class="arm-picker"><button id="prev-nation" aria-label="上一国家">‹</button><select id="museum-nation" aria-label="切换国家"></select><button id="next-nation" aria-label="下一国家">›</button></div><nav id="museum-tabs"><button data-arm="land" class="on">陆军</button><button data-arm="air">空军</button><button data-arm="navy">海军</button></nav>
+<button id="museum-close" class="btn-tac" aria-label="关闭军械库">✕</button></header>
+<div class="museum-body">
+ <div id="museum-list"></div>
+ <section id="display-case">
+  <div id="museum-surface">
+   <div class="model-ring"></div>
+   <div id="model-caption"></div>
+   <canvas id="turntable" aria-label="拖动旋转模型"></canvas>
+   <canvas id="turntable-flat" class="hidden"></canvas>
+   <div id="model-ops">
+    <button data-demo="idle" class="on">驻防</button><button data-demo="move">机动</button><button data-demo="fire">攻击</button>
+    <button id="model-spin">自动旋转</button>
+   </div>
+  </div>
+  <div id="model-spec"></div>
+ </section>
+</div>
+</section></div>
+<div id="modal-quality" class="hidden" role="dialog" aria-modal="true" aria-label="画面设置">
+ <section class="quality-box">
+ <div class="eyebrow">DISPLAY　/　MOTION</div><h2 class="serif">战场画面</h2>
+ <div class="quality-line"><span>地图显示</span><select id="opt-style"><option value="terrain">实景沙盘</option><option value="symbol">传统军标</option></select></div>
+ <div class="quality-line"><span>动画质量</span><select id="opt-quality"><option value="full">完整动画</option><option value="lite">精简动画</option><option value="still">静态沙盘</option></select></div>
+ <div class="quality-line"><span>行动速度</span><select id="opt-speed"><option value="0.65">慢速 · 0.65×</option><option value="1">标准 · 1×</option><option value="1.75">快速 · 1.75×</option></select></div>
+ <label class="quality-line"><span>地块天气效果</span><input type="checkbox" id="opt-climate"></label>
+ <label class="quality-line"><span>战损飘字</span><input type="checkbox" id="opt-showNumbers"></label>
+ <button class="btn-brass" id="quality-close">保存并返回</button>
+ </section>
+</div>
+
+<div id="modal-finder" class="hidden" role="dialog" aria-modal="true" aria-label="战区查找">
+ <div class="finder-box">
+ <div class="finder-head"><div><div class="eyebrow">FIELD INDEX</div><h2 class="serif">战区查找</h2></div><button class="btn-tac" id="finder-close" aria-label="关闭">✕</button></div>
+ <input autocomplete="off" spellcheck="false" id="finder-input" placeholder="输入地名、国家、兵种或集团军番号…" aria-label="查找地名、国家、兵种或集团军番号">
+ <div class="finder-tabs"><button data-kind="ready" class="on">待命</button><button data-kind="front">前线</button><button data-kind="base">征兵</button><button data-kind="wound">伤兵</button><button data-kind="hub">城市</button><button data-kind="all">全部</button></div>
+ <div id="finder-list"></div>
+ <div class="finder-help">N　下一支待命部队　 ·　F　前线　 ·　H　首都　 ·　0　全图<br>1–6　切换图层　 ·　Enter　执行指令　 ·　空格　结束回合　 ·　Esc　取消</div>
+ </div>
+</div>
+
+  <div id="modal-scenario" class="hidden fixed inset-0 z-40 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-4xl w-full shadow-2xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="warroom-header px-5 py-3.5 flex items-center justify-between shrink-0">
+        <div>
+<div class="eyebrow">OPERATIONS &nbsp; / &nbsp; 01</div><h2 class="serif">战役部署</h2>
+
+        </div>
+<nav class="theatre-tabs"><button data-stage="1" class="on">战区与国家</button><button data-stage="2">目标与规则</button></nav>
+        <button id="btn-scenario-close" class="btn-tac w-8 h-8 rounded-lg text-xs font-bold">✕</button>
+      </div>
+
+      <div id="theatre-scroll" class="p-4 sm:p-5 overflow-y-auto scrollbar-thin flex-1 space-y-4">
+      <div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="scenario-cards">
+          <button data-scenario="1939" class="scenario-opt text-left p-2.5 rounded-xl border bg-slate-900/75 border-slate-700">
+            <div class="text-[10px] font-extrabold text-amber-300 tracking-wider">1939年9月</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">欧战爆发</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">闪击波兰 · 大战序幕</div>
+          </button>
+          <button data-scenario="1941" class="scenario-opt text-left p-2.5 rounded-xl border bg-slate-900/75 border-slate-700">
+            <div class="text-[10px] font-extrabold text-rose-300 tracking-wider">1941年6月</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">巴巴罗萨与北非</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">苏德激战 · 沙漠军团</div>
+          </button>
+          <button data-scenario="1942" class="scenario-opt text-left p-2.5 rounded-xl border bg-slate-900/95 border-amber-400">
+            <div class="text-[10px] font-extrabold text-emerald-300 tracking-wider">1942年11月</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">火炬与阿拉曼</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">双线反攻 · 战略转折</div>
+          </button>
+          <button data-scenario="1944" class="scenario-opt text-left p-2.5 rounded-xl border bg-slate-900/75 border-slate-700">
+            <div class="text-[10px] font-extrabold text-sky-300 tracking-wider">1944年6月</div>
+            <div class="text-xs font-extrabold text-white mt-0.5">霸王行动 D-Day</div>
+            <div class="text-[10px] text-slate-400 mt-0.5">诺曼底登陆 · 决战欧陆</div>
+          </button>
+        </div>
+      </div>
+
+      <div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="bloc-mode-cards">
+          <button data-blocmode="historical" data-noblocs="0" class="bloc-mode-opt text-left p-2.5 rounded-xl border bg-slate-900/95 border-amber-400">
+<div>历史阵营</div>
+<div>按剧本开战，盟国分阶段介入</div>
+          </button>
+          <button data-blocmode="faction_war" data-noblocs="0" class="bloc-mode-opt text-left p-2.5 rounded-xl border bg-slate-900/60 border-slate-700">
+<div>阵营全面战</div><div>相同阵营结盟，其余势力直接交战</div>
+
+          </button>
+          <button data-blocmode="ffa" data-noblocs="1" class="bloc-mode-opt text-left p-2.5 rounded-xl border bg-slate-900/60 border-slate-700">
+<div>各自为战</div><div>独立开局，自由宣战或结盟</div>
+
+          </button>
+        </div>
+      </div>
+
+      <div>
+<div class="theatre-row"><h3 class="serif">选择国家</h3><div id="nation-filter"><button data-group="all" class="on">全部</button><button data-group="major">推荐</button></div><input type="search" id="find-nation" placeholder="搜索国家" aria-label="搜索国家"></div>
+        <div id="faction-cards" class="space-y-2.5"></div>
+      </div>
+
+
+<div>
+<div class="flex items-center gap-2 text-xs font-extrabold text-amber-200 tracking-wider mb-2"><span class="step-badge">01</span>战役难度</div>
+<div id="difficulty">
+<button data-diff="easy">参谋 <small>人类玩家物资收入 +25%，本土防御 +10%</small></button>
+<button data-diff="normal" class="on">指挥官 <small>标准资源与作战规则</small></button>
+<button data-diff="hard">元帅 <small>电脑物资收入 +18%，人类玩家收入 −8%</small></button>
+</div></div>
+
+      <div>
+        <div class="flex items-center gap-2 text-xs font-extrabold text-amber-200 tracking-wider mb-2"><span class="step-badge">02</span><span>战略获胜目标</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="victory-goal-cards">
+          <button data-vgoal="conquer_target" class="vgoal-opt text-left p-2.5 rounded-xl border bg-slate-900/95 border-amber-400">
+            <div class="text-xs font-extrabold text-amber-200">🚩 区域霸权（默认自适应）</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">占领指定省份数（小国45/中小国75/大国140）或攻克多国首都</div>
+          </button>
+          <button data-vgoal="total_annihilation" class="vgoal-opt text-left p-2.5 rounded-xl border bg-slate-900/60 border-slate-700">
+            <div class="text-xs font-extrabold text-rose-300">💀 彻底歼灭所有敌国</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">将所有与你交战的敌对国家彻底从地图抹除（至少灭1国）</div>
+          </button>
+          <button data-vgoal="eliminate_specific" class="vgoal-opt text-left p-2.5 rounded-xl border bg-slate-900/60 border-slate-700">
+            <div class="text-xs font-extrabold text-sky-300">🎯 斩首行动（消灭指定国家）</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">在下方勾选 1–3 个宿敌国家，将其领土全部消灭即刻获胜</div>
+          </button>
+          <button data-vgoal="domination_all" class="vgoal-opt text-left p-2.5 rounded-xl border bg-slate-900/60 border-slate-700">
+            <div class="text-xs font-extrabold text-emerald-300">👑 统一全欧非（终极征服）</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">控制 85% 以上欧非陆地或成为地图上唯一存活的霸主</div>
+          </button>
+        </div>
+        <div id="specific-targets-box" class="hidden mt-2 p-2.5 rounded-xl bg-slate-900/80 border border-sky-500/40">
+          <div class="text-[10px] font-bold text-sky-300 mb-1.5">请勾选 1–3 个必须消灭的宿敌国家（已选：<span id="specific-targets-count">0</span>/3）：</div>
+          <div id="specific-targets-grid" class="grid grid-cols-3 sm:grid-cols-5 gap-1 max-h-[120px] overflow-y-auto scrollbar-thin"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center gap-2 text-xs font-extrabold text-amber-200 tracking-wider mb-2"><span class="step-badge">03</span><span>战争拟真度、迷雾、投降线与热座规则</span></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-2">
+          <button data-hardcore="0" class="hardcore-opt text-left p-2 rounded-xl border bg-slate-900/95 border-amber-400">
+            <div class="text-xs font-extrabold text-emerald-300">⚔ 标准战略模式</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">保留燃料/集团军/要塞全机制，断油惩罚温和，默认关闭战争迷雾</div>
+          </button>
+          <button data-hardcore="1" class="hardcore-opt text-left p-2 rounded-xl border bg-slate-900/60 border-slate-700">
+            <div class="text-xs font-extrabold text-rose-300">🔥 硬核拟真模式</div>
+            <div class="text-[10px] text-slate-300 mt-0.5">开启战争迷雾、严格石油消耗与全套投降线/全军覆没硬核判负</div>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-2 rounded-xl bg-slate-900/75 border border-slate-700/80 text-[10px]">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="opt-fow" type="checkbox" class="accent-amber-400" /><span>🌫 战争迷雾</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="opt-surrender-hubs" type="checkbox" checked class="accent-amber-400" /><span>🏛 重点全失投降</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="opt-defeat-wipe" type="checkbox" checked class="accent-amber-400" /><span>💀 全军覆没判负</span></label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="opt-exile" type="checkbox" checked class="accent-amber-400" /><span>🚩 本土失守流亡</span></label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-2 text-[11px]">
+          <div class="p-2 rounded-xl bg-slate-900/75 border border-slate-700/80 flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">⏳ 历史期限</span>
+            <select id="opt-deadline" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-amber-200">
+              <option value="0">无期限</option>
+              <option value="1940">1940年12月</option>
+              <option value="1945">1945年12月</option>
+              <option value="1948">1948年12月</option>
+            </select>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-900/75 border border-slate-700/80 flex items-center justify-between gap-2">
+            <span class="text-slate-300 font-semibold">👥 热座模式</span>
+            <select id="opt-hotseat" class="bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-sky-200">
+              <option value="1">单人指挥</option>
+              <option value="2">2人同机热座</option>
+              <option value="3">3人同机热座</option>
+              <option value="4">4人同机热座</option>
+            </select>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-900/75 border border-slate-700/80 flex items-center justify-between gap-1.5">
+            <span class="text-slate-300 font-semibold shrink-0">🎲 种子码</span>
+            <input id="opt-seed" type="text" value="19330130" maxlength="14" class="w-24 bg-slate-950 border border-slate-700 rounded px-1.5 py-0.5 text-[11px] text-emerald-300 font-bold" />
+            <button id="btn-rand-seed" type="button" class="btn-tac px-1.5 py-0.5 rounded text-[10px]">随机</button>
+          </div>
+        </div>
+        <div id="hotseat-nations-box" class="hidden mt-2 p-2 rounded-xl bg-slate-900/80 border border-sky-500/40 text-[10px]">
+          <div class="text-sky-300 font-bold mb-1">👥 本地热座参战国家配置（玩家1为上方已选国家，选择其余玩家国家）：</div>
+          <div id="hotseat-slots" class="grid grid-cols-1 sm:grid-cols-3 gap-1.5"></div>
+        </div>
+      </div>
+      </div>
+
+      
+      <div class="px-5 py-3 border-t border-amber-500/35 bg-slate-950/90 flex flex-wrap items-center justify-between gap-2 shrink-0">
+<div id="deployment"></div>
+        <button id="btn-pick-on-map" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-bold text-sky-200 border-sky-500/40">地图选国</button>
+        <div class="flex items-center gap-2">
+          <button id="btn-scenario-cancel" class="btn-tac px-4 py-2 rounded-xl text-xs font-semibold">返回</button>
+          <button id="btn-scenario-launch" class="btn-brass px-6 py-2 rounded-xl text-xs sm:text-sm tracking-wider">开始战役　›</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-help" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">SUPREME COMMAND FIELD MANUAL</div>
+          <h2 class="font-display text-base font-extrabold text-amber-100">📖 《战争与策略之二战重制版》作战手册</h2>
+        </div>
+        <button id="btn-help-close" class="btn-tac w-8 h-8 rounded-lg text-xs font-bold">✕</button>
+      </div>
+      <div class="p-4 overflow-y-auto scrollbar-thin text-xs text-slate-200 space-y-3 leading-relaxed flex-1">
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-amber-500/30">
+          <div class="font-extrabold text-amber-300 mb-1">1. 开局设置、历史历法与获胜任务</div>
+<div>• 按所选剧本的日期开战，每回合推进一个月。按 N 轮换部队，空格结束回合。旧档沿用原历法。</div>
+          <div>• 点击顶部「🗺 选国/剧本」可自由切换 31 个国家、选择<strong class="text-rose-300">「不启用阵营（各自为战）」</strong>，并自选 4 种获胜任务（区域霸权 / 彻底灭敌 / 斩首指定国 / 统一欧非）。获胜后将弹出完整存档战绩总结。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-sky-500/30">
+          <div class="font-extrabold text-sky-300 mb-1">2. 大地图操作、补给线与“包饺子”合围</div>
+          <div>• 手机端单指拖拽地图、双指捏合缩放，点底部 <strong class="text-amber-200">▲面板</strong> 展开/收起指令抽屉；电脑端滚轮自由缩放 45%–700%。</div>
+          <div>• <strong class="text-rose-300">⚠ 补给线与合围系统</strong>：陆军必须通过己方或盟友省份连通至任意重点城市(★)或首都。一旦被敌军切断后路，部队会显示红色 <strong class="text-rose-400">⚠断补</strong>，每回合自动损血 -15% 且攻防 -20%！善用机械化与装甲师穿插断补能以弱胜强。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-emerald-500/30">
+          <div class="font-extrabold text-emerald-300 mb-1">3. 21种海陆空兵种、战术指令与天气</div>
+          <div>• <strong class="text-amber-200">重点省份(★)</strong>可征召 8 种常备陆军、5 种空军并发起 3 种伞兵空降；<strong class="text-sky-300">重要军港(⚓)</strong>可建造 5 种海军（潜艇破交+22物资且克主力舰、驱逐舰反潜、战列/航母提供2格友军光环与岸轰）。</div>
+          <div>• 选中部队可执行 <strong class="text-amber-200">⚡强行军(-20物资, 行动+1)</strong>、<strong class="text-emerald-300">✚补兵</strong>、<strong class="text-slate-200">🛡修工事</strong> 或 <strong class="text-sky-300">🔧抢修受损设施</strong>。注意顶部 6 种实时天气（如暴雪削弱空军但强化山地师）。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-cyan-500/30">
+          <div class="font-extrabold text-cyan-300 mb-1">4. 每6个月专属国家政策（10选1）与4阶科技树</div>
+          <div>• 每个国家拥有 <strong class="text-white">10 项专属政策</strong>。开局赠送 1 次施政机会，此后每满 <strong class="text-amber-200">6 个月（30回合）</strong>自动解锁 1 次，点击顶部「📜 政策」即可从 10 项中任选 1 项颁布，获得永久经济/军力/折扣或强力爆发效果。</div>
+          <div>• 「🔬科技」解锁本国 4 阶科技树，同时解锁火箭炮(科1)、战列舰(科1)、重坦/航母(科2)、喷气战机(科3)。</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-rose-500/30">
+          <div class="font-extrabold text-rose-300 mb-1">5. 随机事件、占领区起义与小国逆袭</div>
+          <div>• 征服别国省份后可能触发<strong class="text-amber-200">小规模游击起义</strong>，可选择镇压、怀柔归顺(+工事)或放任爆发；选择极小国/中小国会自动获得「小国逆袭光环」（高保底物资、征兵/科技折扣与本土防加成）。</div>
+          <div>• 点击「⚙ 菜单 → 战役档案管理」可随时保存至 5 个战役档案槽，或导出/导入战役档案续战。</div>
+        </div>
+      </div>
+      <div class="px-4 py-2.5 border-t border-slate-800 flex justify-end shrink-0">
+        <button id="btn-help-ok" class="btn-brass px-5 py-1.5 rounded-lg text-xs">明白了，开始指挥 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-gameover" class="hidden fixed inset-0 z-60 bg-slate-950/92 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-3xl w-full shadow-2xl max-h-[94vh] flex flex-col overflow-hidden">
+      <div id="go-hero-banner" class="victory-hero-banner px-5 py-4 text-center shrink-0">
+        <div class="flex flex-col items-center">
+          
+          <div class="relative w-24 h-24 flex items-center justify-center mb-1">
+            <svg width="96" height="96" viewBox="0 0 96 96" class="absolute inset-0" aria-hidden="true">
+              <defs>
+                <linearGradient id="medalGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fef08a"/>
+                  <stop offset="50%" stop-color="#d4a359"/>
+                  <stop offset="100%" stop-color="#854d0e"/>
+                </linearGradient>
+              </defs>
+              <circle cx="48" cy="48" r="42" fill="none" stroke="url(#medalGold)" stroke-width="2" stroke-dasharray="5 3" opacity="0.7"/>
+              <circle cx="48" cy="48" r="33" fill="rgba(15,23,42,0.92)" stroke="url(#medalGold)" stroke-width="3.5"/>
+              <path d="M16 58 Q10 42 20 26 M20 68 Q12 52 24 34 M80 58 Q86 42 76 26 M76 68 Q84 52 72 34" fill="none" stroke="url(#medalGold)" stroke-width="2.6" stroke-linecap="round"/>
+              <polygon points="48,6 50.5,13 58,13 52,17.5 54,24.5 48,20 42,24.5 44,17.5 38,13 45.5,13" fill="#fde047"/>
+            </svg>
+            <span id="go-icon" class="hidden">🏆</span>
+            <span id="go-medal-rank" class="font-display text-3xl font-extrabold text-amber-200 relative z-10" style="text-shadow:0 2px 10px rgba(251,191,36,0.5);">S</span>
+          </div>
+          <div id="go-rank-badge" class="inline-flex items-center px-3.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-200 text-xs font-extrabold mb-1 tracking-wider">统帅评级：S</div>
+          <h2 id="go-title" class="font-display text-xl sm:text-2xl font-extrabold text-amber-100">《战争与策略之二战重制版》战役档案</h2>
+          <p id="go-desc" class="text-xs text-slate-300 mt-1.5 leading-relaxed max-w-xl"></p>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto scrollbar-thin flex-1">
+      <div id="go-stats" class="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-3 text-xs"></div>
+
+      
+      <div class="dock-card p-3 mb-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="text-xs font-extrabold text-amber-200">🎬 战局版图演变延时摄影 (开战 → 终局)</div>
+          <div class="flex items-center gap-1.5 text-[10px]">
+            <button id="btn-replay-play" class="btn-brass px-2.5 py-0.5 rounded">▶ 播放</button>
+            <button id="btn-replay-speed" class="btn-tac px-2 py-0.5 rounded font-bold text-amber-200">2x</button>
+            <span id="replay-frame-lbl" class="text-cyan-300 font-bold tabular-nums">T1 · 1933年1月</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <canvas id="replay-canvas" width="420" height="260" class="w-full rounded-lg border border-amber-500/30 bg-[#061428]"></canvas>
+          <canvas id="replay-chart-canvas" width="420" height="260" class="w-full rounded-lg border border-amber-500/30 bg-slate-950"></canvas>
+        </div>
+        <input id="replay-scrubber" type="range" min="0" max="0" value="0" class="w-full mt-2 accent-amber-400 cursor-pointer" />
+      </div>
+
+      <div id="go-extra-summary" class="dock-card p-3 text-[11px] text-slate-300 space-y-1.5 mb-3"></div>
+      <div class="flex flex-wrap justify-center gap-2 pt-1">
+        <button id="btn-go-poster" class="btn-brass px-4 py-2 rounded-xl text-xs">🖼 生成《指挥官战绩长图》PNG</button>
+        <button id="btn-go-history" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-bold text-amber-200 border-amber-500/40">📜 查看历史战绩</button>
+        <button id="btn-go-continue" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-bold text-emerald-300 border-emerald-500/40">继续沙盒游玩</button>
+        <button id="btn-go-export" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-bold text-sky-300 border-sky-500/40">⬇ 导出纪念档案</button>
+        <button id="btn-go-scenario" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-semibold">重选国家/剧本</button>
+        <button id="btn-go-restart" class="btn-tac px-3.5 py-2 rounded-xl text-xs font-bold text-amber-200 border-amber-500/40">再战一局</button>
+      </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-newspaper" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="paper-sheet rounded-xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 border-b-2 border-slate-800/40 text-center shrink-0">
+        <div class="flex items-center justify-between text-[10px] font-bold tracking-wider opacity-75 mb-1">
+          <span id="news-issue">号外 · 战地电讯</span>
+          <span id="news-date">1933年1月30日</span>
+          <button id="btn-close-news" class="px-2 py-0.5 rounded bg-slate-900 text-amber-200 font-sans font-bold">✕ 关闭</button>
+        </div>
+        <h2 id="news-masthead" class="text-2xl font-extrabold tracking-widest border-y border-slate-900/50 py-1">《 战 地 号 外 》</h2>
+      </div>
+      <div id="news-body" class="p-5 overflow-y-auto scrollbar-thin flex-1 space-y-3 text-sm leading-relaxed"></div>
+      <div class="px-5 py-2.5 border-t border-slate-900/30 flex justify-between items-center text-xs shrink-0">
+        <button id="btn-news-chronicle" class="px-3 py-1 rounded bg-slate-900/15 hover:bg-slate-900/25 font-bold">📚 切换《战史编年史》</button>
+        <button id="btn-news-ok" class="px-4 py-1.5 rounded bg-slate-900 text-amber-200 font-sans font-bold">阅毕归档 ▶</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-exile" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="panel-glass brass-border rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="text-center">
+        <div class="text-4xl mb-1">🚨</div>
+        <h3 class="text-lg font-extrabold text-rose-300">本土全境沦陷 · 国家危亡时刻</h3>
+        <p id="exile-desc" class="text-xs text-slate-300 mt-1.5 leading-relaxed"></p>
+      </div>
+      <div class="space-y-2 pt-1">
+        <button id="btn-exile-fight" class="w-full btn-brass rounded-xl py-2.5 px-4 text-xs">🚩 成立流亡政府 · 依托海外据点极限翻盘</button>
+        <button id="btn-exile-surrender" class="w-full btn-tac rounded-xl py-2.5 px-4 text-xs text-rose-300 border-rose-500/40">🏳️ 宣布投降 · 结束本局并生成战役档案</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-hotseat" class="hidden fixed inset-0 z-60 bg-slate-950/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="panel-glass brass-border rounded-2xl max-w-md w-full p-6 text-center space-y-3 shadow-2xl">
+      <div class="text-3xl">👥</div>
+      <div class="text-xs text-amber-300 font-bold tracking-wider uppercase">本地热座 · 指挥权交接</div>
+      <h3 id="hotseat-title" class="text-xl font-extrabold text-white">请玩家 2 接管指挥</h3>
+      <p id="hotseat-desc" class="text-xs text-slate-300"></p>
+      <button id="btn-hotseat-ready" class="w-full btn-brass rounded-xl py-2.5 text-sm">我已就位，开始指挥 ▶</button>
+    </div>
+  </div>
+
+  
+  <div id="modal-army-edit" class="hidden fixed inset-0 z-60 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="panel-glass brass-border rounded-2xl max-w-sm w-full p-4 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="army-edit-title" class="text-sm font-extrabold text-amber-200">🎖 新建 / 编辑集团军番号</h3>
+        <button id="btn-army-edit-close" class="btn-tac w-7 h-7 rounded text-xs">✕</button>
+      </div>
+      <div class="space-y-2 text-xs">
+        <div>
+          <label class="text-[10px] text-slate-400 block mb-1">集团军 / 方面军 / 舰队番号名称</label>
+          <input id="army-edit-name" type="text" maxlength="24" class="w-full bg-slate-950 border border-amber-500/40 rounded-lg px-2.5 py-1.5 text-xs text-white" placeholder="例：德国第7集团军" />
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-400 block mb-1">任命史实名将司令官</label>
+          <select id="army-edit-general" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-amber-200"></select>
+        </div>
+        <div>
+          <label class="text-[10px] text-slate-400 block mb-1">军团专属色带</label>
+          <div id="army-color-swatches" class="flex items-center gap-1.5 flex-wrap"></div>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="btn-army-edit-cancel" class="btn-tac px-3 py-1.5 rounded-lg text-xs">取消</button>
+        <button id="btn-army-edit-save" class="btn-brass px-4 py-1.5 rounded-lg text-xs">确认保存</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-policy" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-6xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">SUPREME MILITARY POLICY DECK · 200 TACTICAL CARDS</div>
+          <h2 id="policy-modal-title" class="font-display text-base font-extrabold text-amber-100">🃏 国家最高施政厅（200张军事卡牌 · 随机发牌 5 选 1）</h2>
+          <p id="policy-modal-sub" class="text-[11px] text-slate-400 mt-0.5">每满 6 个月（12回合）获得 1 次施政机会，开局赠送首次施政，每次从 200 项军事政策库随机发 5 张手牌</p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-policy-reroll" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold text-cyan-200 border-cyan-500/40">🔀 重抽手牌 (40物资)</button>
+          <button id="btn-close-policy" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+        </div>
+      </div>
+      <div id="policy-status-bar" class="px-4 py-2 bg-slate-900/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"></div>
+      <div class="p-3.5 overflow-y-auto scrollbar-thin flex-1 space-y-3">
+        <div id="policy-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 lg:grid-cols-5 gap-2.5"></div>
+        <div id="policy-enacted-box" class="rounded-xl bg-slate-900/75 border border-slate-800 p-2.5 text-[11px]"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-general" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="modal-warroom rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">HIGH COMMAND OFFICER ACADEMY · 3-PICK-1</div>
+          <h2 id="gen-modal-title" class="font-display text-base font-extrabold text-amber-100">🎖 最高统帅部 · 军事学院选将台</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">消耗 180 高价值物资征召 3 名候选名将任选 1 位入列；派遣至前线部队指挥，切记及时撤防避免全军覆没被敌俘获！</p>
+        </div>
+        <button id="btn-close-general" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+      </div>
+      <div id="gen-modal-status" class="px-4 py-2 bg-slate-900/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"></div>
+      <div id="gen-modal-body" class="p-4 overflow-y-auto scrollbar-thin flex-1 space-y-3"></div>
+    </div>
+  </div>
+
+
+<div id="title-screen" class="fixed inset-0 z-50">
+  <div class="front-art"></div>
+  <div class="front-frame" aria-hidden="true"></div>
+  <div class="front-scroll">
+    <section class="front-content">
+      <div class="front-mark">
+        <svg viewBox="-50 -50 100 100" width="52" height="52" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle r="35"/><circle r="30" stroke-dasharray="1 3"/>
+          <path d="M-24 -24L24 24M24 -24L-24 24"/><path fill="currentColor" d="M0 -47L8 -8L45 0L8 8L0 47L-8 8L-45 0L-8 -8Z"/>
+          <path fill="#1a292b" stroke="none" d="M0 0V-40L7 -7ZM0 0H40L7 7ZM0 0V40L-7 7ZM0 0H-40L-7 -7Z"/><circle r="4" fill="#f8deb0"/>
+        </svg>
+        <div><span>WAR &amp; STRATEGY</span><small>EUROPE　/　NORTH AFRICA</small></div>
+      </div>
+      <h1 class="serif">战争与策略</h1>
+      <div class="front-sub"><i></i>二战重制版<i></i></div>
+      <div class="front-choices">
+        <div id="title-autosave-box" class="hidden"><div></div><div id="title-autosave-info"></div></div>
+        <button id="btn-title-continue" class="hidden front-main">继续战役 <span>›</span></button>
+        <button id="btn-title-new" class="front-main">新建战役 <span>›</span></button>
+        <div class="front-second">
+          <button id="btn-title-load"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v12H3zM3 11h18"/></svg>战役档案</button>
+          <button id="btn-title-tutorial"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>新兵训练</button>
+        </div>
+        <button id="btn-title-resume-tut" class="hidden">继续训练</button>
+        <div class="front-links">
+          <button id="btn-title-history">历史战绩</button><b></b><button id="home-armory">军械库</button><b></b><button id="btn-title-ledger">列强总览</button><b></b><button id="btn-title-import">导入存档</button><b></b><button id="btn-title-mobile">安装游戏</button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="front-edition"><span>战地纪事</span><i></i>VOL. II</div>
+  <div class="front-corner">1939　—　1944 <i></i> 四大战役</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  
+  <div id="modal-tech-forest" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
+    <div class="modal-warroom rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3 shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="tf-flag-slot" class="flag-frame"></span>
+          <div class="min-w-0">
+            <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">STRATEGIC RESEARCH FOREST · 5 TREES × DEPTH 16</div>
+            <h2 id="tf-title" class="font-display text-base font-extrabold text-amber-100 truncate">🌳 国家战略科技森林图谱（16层深度）</h2>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="tf-stats-pill" class="text-[11px] font-bold text-amber-300 bg-slate-950/85 border border-amber-500/40 rounded-lg px-2.5 py-1">已研发 0/80</span>
+          <button id="btn-tf-close" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+        </div>
+      </div>
+
+      <div class="px-4 py-2 border-b border-slate-800 bg-slate-900/75 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+        <div id="tf-tree-tabs" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="tf-cost-hint" class="text-[10px] text-slate-300">非线性费用系数：<strong class="text-amber-300">1.00x</strong> · 后期阶梯陡增，分支形态二选一</div>
+      </div>
+
+      <div id="tf-canvas-body" class="p-4 overflow-y-auto scrollbar-thin flex-1 space-y-4"></div>
+    </div>
+  </div>
+
+  
+  <div id="tutorial-overlay" class="hidden fixed inset-x-0 bottom-3 flex justify-center px-3 pointer-events-none" style="z-index:55;">
+    <div class="tut-card pointer-events-auto rounded-2xl w-full max-w-2xl overflow-hidden">
+      <div id="tut-header" class="px-4 py-2 border-b border-amber-500/35 flex items-center justify-between gap-2 bg-slate-950/90">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="tut-phase-badge" class="px-2 py-0.5 rounded text-[10px] font-extrabold bg-rose-950/90 border border-rose-500/50 text-rose-200 shrink-0">★ 苏联最高统帅部</span>
+          <span id="tut-step-title" class="font-display font-extrabold text-xs sm:text-sm text-amber-100 truncate">欢迎来到欧非二战沙盘</span>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <span id="tut-step-num" class="text-[11px] font-bold text-amber-300 tabular-nums">1 / 16</span>
+          <button id="btn-tut-skip" class="btn-tac rounded px-2 py-0.5 text-[10px] text-slate-300">跳过教程 ✕</button>
+        </div>
+      </div>
+
+      <div class="p-3.5 sm:p-4 flex flex-col sm:flex-row items-center sm:items-start gap-3.5">
+        <div id="tut-portraits" class="flex items-center justify-center gap-2 shrink-0"></div>
+        <div class="flex-1 min-w-0 space-y-2">
+          <div id="tut-speaker-name" class="text-xs font-extrabold text-amber-300 tracking-wide">★ 约瑟夫·斯大林（苏联最高统帅）</div>
+          <div id="tut-body" class="text-xs sm:text-[13px] text-slate-100 leading-relaxed space-y-1.5"></div>
+          <div id="tut-task-bar" class="hidden rounded-lg px-2.5 py-1.5 border text-[11px] font-bold flex items-center justify-between gap-2"></div>
+          <div id="tut-actions" class="flex flex-wrap items-center gap-1.5 pt-1"></div>
+        </div>
+      </div>
+
+      <div class="px-4 py-2.5 border-t border-slate-800 bg-slate-950/85 flex items-center justify-between gap-2">
+        <button id="btn-tut-prev" class="btn-tac rounded-lg px-3 py-1.5 text-xs font-bold text-slate-200">◀ 上一步</button>
+        <div id="tut-dots" class="flex items-center gap-1 flex-wrap justify-center"></div>
+        <button id="btn-tut-next" class="btn-brass rounded-lg px-4 py-1.5 text-xs flex items-center gap-1 shrink-0">
+          <span>下一步</span><span>▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-cheat" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="modal-warroom rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">COMMANDER SANDBOX &amp; MODIFIER</div>
+          <h2 class="font-display text-base font-extrabold text-amber-100">🎛 沙盒选项</h2>
+        </div>
+        <button id="btn-cheat-close" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto scrollbar-thin space-y-3 text-xs flex-1">
+        
+        <div class="rounded-xl bg-slate-900/85 border border-amber-500/35 p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-amber-200">📦 国家资源数值修改</span>
+            <span id="cheat-nation-tag" class="text-[10px] px-2 py-0.5 rounded bg-slate-950 border border-amber-500/40 text-amber-300 font-bold">当前指挥国</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div class="bg-slate-950/75 border border-slate-700/80 rounded-lg p-2 space-y-1.5">
+              <div class="text-[11px] font-semibold text-amber-300">📦 军需物资数量</div>
+              <div class="flex gap-1.5">
+                <input id="cheat-sup-val" type="number" min="0" max="999999" value="2000" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-amber-100 font-bold" />
+                <button id="cheat-btn-set-sup" class="btn-brass rounded px-2.5 py-1 text-[11px] shrink-0">设定</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button data-cheat-addsup="500" class="btn-tac rounded py-1 text-[10px] text-emerald-300 font-bold">+500</button>
+                <button data-cheat-addsup="2000" class="btn-tac rounded py-1 text-[10px] text-emerald-300 font-bold">+2000</button>
+                <button data-cheat-setsup="9999" class="btn-tac rounded py-1 text-[10px] text-amber-300 font-bold">设为 9999</button>
+              </div>
+            </div>
+            <div class="bg-slate-950/75 border border-slate-700/80 rounded-lg p-2 space-y-1.5">
+              <div class="text-[11px] font-semibold text-orange-300">⛽ 石油燃料数量</div>
+              <div class="flex gap-1.5">
+                <input id="cheat-oil-val" type="number" min="0" max="99999" value="2000" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded px-2 py-1 text-xs text-orange-100 font-bold" />
+                <button id="cheat-btn-set-oil" class="btn-brass rounded px-2.5 py-1 text-[11px] shrink-0">设定</button>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button data-cheat-addoil="500" class="btn-tac rounded py-1 text-[10px] text-emerald-300 font-bold">+500</button>
+                <button data-cheat-addoil="2000" class="btn-tac rounded py-1 text-[10px] text-emerald-300 font-bold">+2000</button>
+                <button data-cheat-setoil="9999" class="btn-tac rounded py-1 text-[10px] text-amber-300 font-bold">设为 9999</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800">
+            <span class="text-[11px] text-slate-300">每回合额外补给加成（实时生效）：</span>
+            <div class="flex items-center gap-1.5">
+              <input id="cheat-inc-val" type="number" min="0" max="99999" value="0" class="w-24 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-xs text-emerald-300 font-bold" />
+              <button id="cheat-btn-set-inc" class="btn-tac rounded px-2.5 py-1 text-[11px] font-bold text-emerald-200 border-emerald-500/40">应用加成</button>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="rounded-xl bg-slate-900/85 border border-sky-500/35 p-3 space-y-2.5">
+          <div class="font-bold text-sky-300">⚔ 全局战力倍率与特权开关</div>
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950/75 border border-slate-700/80 rounded-lg px-2.5 py-2">
+            <span class="text-[11px] font-semibold text-rose-300">🔥 我军攻击伤害倍率：<strong id="cheat-atk-lbl" class="text-amber-200">1.0x</strong></span>
+            <div class="flex items-center gap-2">
+              <input id="cheat-atk-mult" type="range" min="1" max="10" step="0.5" value="1" class="w-32 accent-amber-400 cursor-pointer" />
+              <button id="cheat-atk-10x" class="btn-tac rounded px-2 py-0.5 text-[10px] text-rose-300 font-bold">10x 秒杀</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="cheat-tog-god" class="btn-tac rounded-lg px-2.5 py-2 text-left text-[11px] font-bold flex items-center justify-between">
+              <span>🛡 上帝模式(我军不掉血)</span><span class="cheat-state text-slate-400">关</span>
+            </button>
+            <button id="cheat-tog-moves" class="btn-tac rounded-lg px-2.5 py-2 text-left text-[11px] font-bold flex items-center justify-between">
+              <span>⚡ 无限行动力(不耗行动)</span><span class="cheat-state text-slate-400">关</span>
+            </button>
+            <button id="cheat-tog-free" class="btn-tac rounded-lg px-2.5 py-2 text-left text-[11px] font-bold flex items-center justify-between">
+              <span>🏭 免费造兵与研发(无锁)</span><span class="cheat-state text-slate-400">关</span>
+            </button>
+            <button id="cheat-tog-reveal" class="btn-tac rounded-lg px-2.5 py-2 text-left text-[11px] font-bold flex items-center justify-between">
+              <span>👁 全图视野(驱散迷雾)</span><span class="cheat-state text-slate-400">关</span>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5 pt-0.5">
+            <button id="cheat-btn-refresh-moves" class="btn-tac rounded-lg py-1.5 px-2 text-[11px] font-bold text-emerald-300 border-emerald-500/40">⚡ 一键刷新全军行动</button>
+            <button id="cheat-btn-heal-vet" class="btn-tac rounded-lg py-1.5 px-2 text-[11px] font-bold text-amber-300 border-amber-500/40">★ 全军满血 + 三星王牌</button>
+            <button id="cheat-btn-all-tech" class="btn-tac rounded-lg py-1.5 px-2 text-[11px] font-bold text-purple-300 border-purple-500/40">🔬 解锁全科技 + 秘密武器</button>
+          </div>
+        </div>
+
+        
+        <div class="rounded-xl bg-slate-900/85 border border-emerald-500/35 p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-bold text-emerald-300">📍 当前选中省份 / 部队定点改值</span>
+            <span id="cheat-sel-info" class="text-[10px] text-slate-300 truncate">未选中地图省份（请先在地图点击任意省份）</span>
+          </div>
+          <div id="cheat-unit-edit-row" class="hidden grid grid-cols-4 gap-1.5 items-end bg-slate-950/75 border border-slate-700/80 rounded-lg p-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block">兵力 HP</label>
+              <input id="cheat-u-hp" type="number" min="1" max="100" value="100" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-emerald-300 font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block">行动力</label>
+              <input id="cheat-u-moves" type="number" min="0" max="20" value="5" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-amber-300 font-bold" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block">星级(0-3)</label>
+              <input id="cheat-u-vet" type="number" min="0" max="3" value="3" class="w-full bg-slate-900 border border-slate-700 rounded px-1.5 py-1 text-xs text-yellow-300 font-bold" />
+            </div>
+            <button id="cheat-btn-unit-apply" class="btn-brass rounded py-1.5 text-[11px]">应用改值</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+            <button id="cheat-btn-capture" class="btn-tac rounded py-1.5 px-1.5 text-[10px] font-bold text-emerald-300">🚩 立刻占领该省</button>
+            <button id="cheat-btn-kill" class="btn-tac rounded py-1.5 px-1.5 text-[10px] font-bold text-rose-300">💥 秒杀该省驻军</button>
+            <button id="cheat-btn-fort" class="btn-tac rounded py-1.5 px-1.5 text-[10px] font-bold text-amber-200">🏰 满级要塞 Lv.3</button>
+            <button id="cheat-btn-arsenal" class="btn-tac rounded py-1.5 px-1.5 text-[10px] font-bold text-orange-300">🏭 改为兵工厂</button>
+            <button id="cheat-btn-annex" class="btn-tac rounded py-1.5 px-1.5 text-[10px] font-bold text-rose-200 border-rose-500/40">🏳 吞并该国全境</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-4 py-2.5 border-t border-slate-800 bg-slate-950/90 flex items-center justify-between gap-2 shrink-0">
+        <button id="cheat-btn-reset" class="btn-tac rounded-lg px-3 py-1.5 text-xs text-rose-300 border-rose-500/40 font-semibold">↺ 重置所有作弊项</button>
+        <button id="btn-cheat-ok" class="btn-brass rounded-lg px-5 py-1.5 text-xs">完成并返回战场</button>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-history" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="modal-warroom rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">CAMPAIGN RECORD HALL OF FAME</div>
+          <h2 class="font-display text-base font-extrabold text-amber-100">📜 最高统帅部 · 历史战绩档案馆</h2>
+        </div>
+        <button id="btn-history-close" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+      </div>
+
+      <div id="history-summary-bar" class="px-4 py-2.5 border-b border-slate-800 bg-slate-900/75 grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-[11px] shrink-0"></div>
+
+      <div class="px-4 py-2 border-b border-slate-800 bg-slate-950/70 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
+        <div class="flex items-center gap-1.5">
+          <button data-hist-filter="all" class="hist-filter-btn px-2.5 py-1 rounded border text-[11px] font-bold bg-amber-950/90 border-amber-400 text-amber-200">全部战绩</button>
+          <button data-hist-filter="win" class="hist-filter-btn px-2.5 py-1 rounded border text-[11px] font-bold bg-slate-900 border-slate-700 text-slate-300">🏆 仅看胜场</button>
+          <button data-hist-filter="loss" class="hist-filter-btn px-2.5 py-1 rounded border text-[11px] font-bold bg-slate-900 border-slate-700 text-slate-300">🏳 仅看败场</button>
+        </div>
+        <button id="btn-history-clear-all" class="btn-tac rounded px-2.5 py-1 text-[10px] font-bold text-rose-300 border-rose-500/40">🗑 清空全部历史战绩</button>
+      </div>
+
+      <div id="history-records-list" class="p-4 overflow-y-auto scrollbar-thin space-y-2.5 flex-1"></div>
+    </div>
+  </div>
+
+  
+  <div id="modal-save" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="modal-warroom rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="warroom-header flex items-center justify-between px-5 py-3.5 shrink-0">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">CAMPAIGN ARCHIVE VAULT</div>
+          <h2 class="font-display text-base font-extrabold text-amber-100">💾 战役档案库</h2>
+        </div>
+        <button id="btn-close-save" class="btn-tac rounded-lg px-2.5 py-1 text-xs font-bold">关闭 ✕</button>
+      </div>
+
+      <div class="px-4 py-2.5 border-b border-slate-800 bg-slate-900/60 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div class="flex items-center gap-2">
+          <button id="btn-export-json" class="btn-brass rounded-lg px-3 py-1.5 text-xs">⬇ 导出战役档案</button>
+          <button id="btn-import-json" class="btn-tac rounded-lg px-3 py-1.5 text-xs font-bold text-sky-300 border-sky-500/40">⬆ 导入战役档案</button>
+        </div>
+        <span id="save-storage-note" class="text-[10px] text-emerald-300">● 档案库就绪</span>
+      </div>
+
+      <div id="save-slots-list" class="p-4 overflow-y-auto scrollbar-thin space-y-2 flex-1"></div>
+    </div>
+  </div>
+
+  
+  <div id="modal-mobile-install" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="modal-warroom rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="warroom-header px-5 py-3.5 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">MOBILE STANDALONE APP</div>
+          <h2 class="font-display text-base font-extrabold text-amber-100">📱 安装至手机主屏幕</h2>
+        </div>
+        <button id="btn-close-mobile-install" class="btn-tac w-7 h-7 rounded-lg text-xs">✕</button>
+      </div>
+      <div class="p-5 space-y-3.5 text-xs text-slate-200">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/90 border border-amber-500/35">
+          <img id="mobile-preview-icon" src="icon-192.png" alt="应用图标" width="56" height="56" class="rounded-2xl border border-amber-400/60 shrink-0" style="width:56px;height:56px;" />
+          <div>
+            <div class="font-display font-extrabold text-sm text-amber-100">战争与策略之二战重制版</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">添加至桌面后呈独立软件全屏运行，无浏览器地址栏，离线秒开</div>
+          </div>
+        </div>
+        <button id="btn-pwa-direct-install" class="hidden w-full btn-brass rounded-xl py-2.5 text-sm">⚡ 一键安装到手机桌面</button>
+        <div class="dock-card p-3 space-y-1.5 text-[11px]">
+          <div class="font-bold text-amber-300">🍎 苹果 iPhone / iPad（Safari 浏览器）</div>
+          <div>1. 使用 Safari 打开游戏，点击底部 <strong class="text-white">分享按钮（方框向上箭头）</strong></div>
+          <div>2. 向下滑动并点击 <strong class="text-amber-200">「添加到主屏幕」</strong> → 点击右上角 <strong class="text-emerald-300">「添加」</strong> 即可生成桌面图标！</div>
+        </div>
+        <div class="dock-card p-3 space-y-1.5 text-[11px]">
+          <div class="font-bold text-sky-300">🤖 安卓手机（Chrome / Edge / 系统浏览器）</div>
+          <div>1. 点击浏览器右上角或底部 <strong class="text-white">菜单（⋮ / ≡）</strong></div>
+          <div>2. 点击 <strong class="text-sky-200">「安装应用」或「添加到主屏幕」</strong>，即可在手机桌面生成德苏对拼图标！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="modal-event" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="modal-warroom rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
+      <div class="warroom-header px-4 py-3 flex items-center gap-2.5">
+        <span id="ev-icon" class="text-2xl">⚡</span>
+        <div class="min-w-0">
+          <div id="ev-tag" class="text-[10px] font-bold text-amber-300 uppercase tracking-wider">战区突发军情</div>
+          <h3 id="ev-title" class="font-display text-base font-extrabold text-white truncate">事件标题</h3>
+        </div>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="ev-desc" class="text-xs text-slate-200 leading-relaxed"></p>
+        <div id="ev-meta" class="hidden rounded-lg bg-slate-900/80 border border-slate-700/80 px-2.5 py-1.5 text-[11px] text-amber-200"></div>
+        <div id="ev-choices" class="space-y-2 pt-1"></div>
+      </div>
+    </div>
+  </div>
+
+  <input id="save-file-input" type="file" accept=".json,application/json" class="hidden" />
+
+  
+  <div id="map-pick-banner" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-40 panel-glass border border-amber-400 rounded-xl px-4 py-2 shadow-2xl flex items-center gap-3 text-xs">
+    <span class="text-amber-200 font-bold">🗺 地图选国模式：直接点击地图上任意国家地块即可选中该国！</span>
+    <span id="map-pick-selected" class="font-extrabold text-white"></span>
+    <button id="btn-map-pick-launch" class="btn-brass rounded-lg px-3 py-1 text-xs">立即开战 ▶</button>
+    <button id="btn-map-pick-back" class="btn-tac rounded-lg px-2.5 py-1 text-xs">返回列表</button>
+  </div>
+
+<script src="three.min.js"></script><script src="models.js"></script>
+  <script src="battle.js"></script>
+</body>
+</html>
