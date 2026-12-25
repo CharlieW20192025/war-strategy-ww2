@@ -2224,6 +2224,63 @@ addEventListener('appinstalled',()=>{
  body #phone-tools button{white-space:nowrap;padding-inline:5px}
  body #phone-tools:has(#quick-cancel:not(.hidden):not([style*="display: none"])) #quick-ready{display:none}
 }
+</style><style>/* The map remains playable beneath the caption. No transparent input shield. */
+#live20[hidden],#live20 [hidden]{display:none!important}
+#live20{
+ --ink20:#e8f1eb;--accent20:#ffdf99;display:block;flex:none;box-sizing:border-box;position:relative;color:var(--ink20);
+ background:linear-gradient(115deg,#173436fa,#102429fa);border:1px solid #b49961;border-left:3px solid var(--accent20);
+ padding:5px 9px 7px;border-radius:6px;box-shadow:0 4px 11px #03101644;font:14px/1.4 system-ui;text-align:left;letter-spacing:0;text-shadow:none;isolation:isolate
+}
+#live20[data-where=map]{position:fixed;z-index:990;top:var(--y20);left:var(--x20);width:var(--w20);max-height:var(--room20);pointer-events:none}
+#live20[data-where=book]{margin:5px 10px 1px}
+#live20[data-where=hq],#live20[data-where=seat]{margin:5px 0}
+#live20 .ribbon20{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;color:var(--accent20)}
+#live20 .ribbon20 span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:700 12px/1.3 system-ui}
+#live20 button{flex:none;appearance:none;position:static;width:auto;height:auto;display:block;padding:3px 9px;min-height:33px;white-space:nowrap;color:#dcebe6;background:#203c40;border:1px solid #567271;border-radius:4px;text-shadow:none;box-shadow:none;pointer-events:auto;cursor:pointer;touch-action:manipulation;font:600 13px/1.4 system-ui}
+#live20 #find20,#live20 #on20{color:#ffe3a6;border-color:#a68b57;background:#3d3929}
+#live20 :is(button:hover,button:focus-visible){border-color:#fff2bb;filter:brightness(1.2)}
+#live20 .body20{display:block;max-height:104px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#live20[data-where=map] .body20{max-height:calc(var(--room20) - 51px)}
+#live20 .body20 strong{display:block;font:700 16px/1.4 system-ui;color:var(--accent20);margin:2px 0}
+#live20 .body20 p{display:block;margin:0;color:var(--ink20);font:14px/1.5 system-ui;white-space:normal;overflow-wrap:anywhere}
+#live20.danger20{background:linear-gradient(120deg,#472722fa,#2b2424fa);--accent20:#ffbb80;border-color:#d78d5a}
+#live20.closed20,#live20.mini20{width:max-content;max-width:98%;padding:3px}
+#live20.mini20 .ribbon20 span{padding:0 7px}
+#live20.closed20{border:0;background:transparent;box-shadow:none;padding:0}
+#live20[data-where=book].closed20{margin:3px 10px 0}
+#live20.closed20 #on20{min-height:34px;padding-inline:10px}
+.suggest20{outline:2px solid #ffe390!important;outline-offset:-2px!important;box-shadow:inset 0 0 0 3px #49351c,0 0 7px #ffd27288!important}
+.suggest20:focus-visible{outline:3px solid #fff6d8!important}
+@media(max-height:510px),(max-width:520px){
+ #live20{padding:3px 6px 5px}
+ #live20 .ribbon20{gap:4px}
+ #live20 button{padding:2px 7px;min-height:31px}
+ #live20 .body20 p{font:13px/1.4 system-ui}
+ #live20 .body20 strong{font-size:14px;margin:1px 0}
+ #live20[data-where=book]{margin:3px 5px}
+ #live20[data-where=map] .body20{max-height:calc(var(--room20) - 43px)}
+ #live20.short20 .body20,#live20[data-where=book] .body20{pointer-events:auto}
+}
+@media(max-height:510px){
+ #live20[data-where=book] .body20{max-height:56px}
+ #live20[data-where=book]:not(.closed20):not(.mini20){display:grid;grid-template-columns:1fr 163px;gap:8px;align-items:center}
+ #live20[data-where=book] .ribbon20{grid-column:2;grid-row:1;flex-wrap:wrap;justify-content:flex-end}
+ #live20[data-where=book] .ribbon20 span{flex:0 0 100%;text-align:right}
+ #live20[data-where=book] .body20{grid-column:1;grid-row:1}
+}
+@media(prefers-reduced-motion:no-preference){.ping20{animation:point20 .39s ease-in-out 3 alternate!important}@keyframes point20{to{filter:brightness(1.55);outline:3px solid #fff7c6}}}
+#live20 .ribbon20 select{flex:none;appearance:none;cursor:pointer;background:#1d4141;color:#bce2da;min-width:0;max-width:62px;padding:2px 5px;border:1px solid #607c77;pointer-events:auto;border-radius:4px;height:33px;text-align:center;font:650 13px/1.4 system-ui}
+#live20 .ribbon20 option{background:#193136;color:#f2e0ad}
+#live20[data-where=map].lower20{top:auto;bottom:var(--floor20)}
+#live20[data-where=map] .body20.scroll20{pointer-events:auto}
+@media(max-width:465px){#live20 .ribbon20{gap:3px}#live20 .ribbon20 span{font-size:12px}#live20 button,#live20 .ribbon20 select{font-size:12px;padding:2px 6px;height:32px;min-height:32px}#live20 .ribbon20 select{width:54px}}
+@media(max-width:370px){#live20 button,#live20 .ribbon20 select{padding-inline:4px}}
+@media(max-height:510px){#live20[data-where=book] .body20{max-height:61px}}
+
+#modal-event:has(#live20)>.modal-warroom{max-height:94dvh;overflow:auto}
+#live20[data-where^="modal-"]{flex:none;margin:5px 10px}
+@media(max-height:520px){#live20[data-where^="modal-"] .body20{max-height:60px}}
+
 </style></head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
@@ -3361,7 +3418,7 @@ addEventListener('appinstalled',()=>{
    <button id="btn-close-mobile-install" class="btn-tac" aria-label="关闭安装窗口">✕</button>
   </div>
   <div class="mobile-body15">
-   <div id="native15" hidden><strong>安卓离线版　1.2.0</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
+   <div id="native15" hidden><strong>安卓离线版　1.2.1</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
    <div id="not-native15">
     <p id="embedded15" hidden>应用内浏览器可能拦截下载。请点右上角菜单，选择「在浏览器中打开」，或复制本页链接。</p>
     <div class="pocket-row" id="qr15">
@@ -3389,7 +3446,7 @@ addEventListener('appinstalled',()=>{
     <section id="apk-card15">
      <strong>安卓离线版</strong>
      <p>Android 8 及以上，已包含全部模型。点开下载好的 APK，按系统提示安装。</p>
-     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.2.0/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 168 MB</a>
+     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.2.1/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 168 MB</a>
     </section>
     <button id="copy15" class="btn-tac">复制手机安装页链接</button>
     <input id="address15" readonly aria-label="手机安装页网址" hidden value="https://charliew20192025.github.io/war-strategy-ww2/chrome.html">
