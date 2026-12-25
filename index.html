@@ -3284,8 +3284,8 @@ addEventListener('appinstalled',()=>{
   const done=standalone()||window.installed15,ready=!!window.installTicket15;
   const useAPI=!manual&&typeof navigator.install==='function';
   const title=ios?'iPhone / iPad · 添加到主屏幕':android?'Google Chrome · 安装游戏':'浏览器安装 · 战地纪事';
-  $('platform15').textContent=done?'已安装到此设备':title;
-  $('how15').textContent=done?'从应用图标进入游戏。需要断网游玩时，请下载下方离线资源。':
+  $('platform15').textContent=standalone()?'正在使用独立应用':done?'浏览器已接受安装请求':title;
+  $('how15').textContent=done?(android&&!standalone()?'如果系统接着询问「添加到主屏幕」，请再点「添加」。完成后从「二战重制版」图标启动。':'需要断网游玩时，请下载下方离线资源。'):
    ios?'用 Safari 打开游戏，点「分享」→「添加到主屏幕」。':
    embedded?'请复制链接，再粘贴到 Google Chrome 的地址栏。':
    !secure?'请先在 Google Chrome 打开线上安装页。':
@@ -3317,7 +3317,7 @@ addEventListener('appinstalled',()=>{
     const result=await ticket.prompt();
     const answer=result?.outcome?result:await ticket.userChoice;
     if(answer?.outcome==='accepted'){
-     status.textContent='已提交安装请求，等待浏览器完成安装。';guide.open=false
+     status.textContent=android?'已提交安装请求。如系统提示「添加到主屏幕」，请再点「添加」。':'已提交安装请求，等待浏览器完成安装。';guide.open=false
     }else help('已取消安装。可从浏览器菜单重新安装。')
    }else{
     await navigator.install();
