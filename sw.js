@@ -1,4 +1,4 @@
-const prefix='war-strategy-ww2-live-',version=prefix+'101a9bf9ae10';
+const prefix='war-strategy-ww2-live-',version=prefix+'741d83a90f0e';
 const base=self.registration.scope;
 const core=['front17.png','chrome.html','install.html','index.html','field-art-0.png','field-art-1.png','field-art-2.png','field-art-3.png','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
 const essentials=['index.html','battle.js','models.js','three.min.js','chrome.html','install.html','manifest.json','icon-192.png','icon-512.png'];
@@ -57,7 +57,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
  const req=event.request;
  if(req.method!=='GET'||!req.url.startsWith(base))return;
- const path=req.url.slice(base.length).split('?')[0]||'index.html';
+ const path=req.url.slice(base.length).split(/[?#]/,1)[0]||'index.html';
  const army=/^regiments\/[a-z0-9_-]+\.webp$/.test(path);
  if(!army&&!core.includes(path))return;
  event.respondWith((async()=>{
