@@ -29,7 +29,7 @@ classes.mkdir(exist_ok=True)
 call(jdk/('javac'+suffix),'--release','8','-encoding','UTF-8','-classpath',platform,'-d',classes,root/'CommandActivity.java')
 call(java,'-cp',bt/'lib'/'d8.jar','com.android.tools.r8.D8','--release','--min-api','26','--lib',platform,'--output',scratch,*classes.rglob('*.class'))
 shutil.copyfile(scratch/'base.apk',scratch/'raw.apk')
-assets=[p for p in web.iterdir() if p.is_file() and p.suffix in ['.png','.webp','.ico','.json','.js','.html','.txt'] and p.name not in ['sw.js','install.html']]
+assets=[p for p in web.iterdir() if p.is_file() and p.suffix in ['.png','.webp','.ico','.json','.js','.html','.txt'] and p.name not in ['sw.js','install.html','chrome.html']]
 models=list((web/'regiments').glob('*.webp'))
 assert len(models)==899
 with zipfile.ZipFile(scratch/'raw.apk','a') as z:

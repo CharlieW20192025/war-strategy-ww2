@@ -2065,7 +2065,102 @@ addEventListener('appinstalled',()=>{
  dispatchEvent(new Event('install-ready'));
 });
 </script>
-</head>
+<style>/* Forward services, historical awards and relay desk */
+#open17{cursor:pointer;align-self:flex-start;display:flex;align-items:center;justify-content:center;gap:6px;height:39px;padding:0 12px;font:700 14px/1 system-ui;color:#f6dfae;text-shadow:0 1px #000;background:linear-gradient(155deg,#3d4640,#192b2c 88%);border:1px solid #b19c73;border-radius:5px;box-shadow:0 2px 5px #0716207a;touch-action:manipulation}
+#open17:before{content:"";width:13px;height:13px;border-radius:50%;border:1px solid #fae0aa;background:radial-gradient(circle,#fee3a9 0 16%,transparent 20%),linear-gradient(90deg,transparent 44%,#ffe7b488 45% 54%,transparent 55%),linear-gradient(transparent 44%,#ffe7b488 45% 54%,transparent 55%)}
+#open17.lit17,#open17:hover{color:#aef7e3;border-color:#80ddc1;background:#123938}
+#open17:disabled{opacity:.65}
+#modal-archive .operations17{width:min(840px,96vw);height:auto;max-height:94dvh;background:linear-gradient(145deg,#243733,#13231f 49%,#0f1c1b);border-color:#b0986c}
+.field17-banner{overflow:hidden;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;min-height:clamp(122px,18vh,170px);color:#f7e6bf;padding:17px 19px;border:1px solid #b9a17388;border-radius:3px;background:#172428;box-shadow:0 5px 16px #070e1038}
+.field17-banner:before,.field17-banner:after{position:absolute;content:"";inset:0;z-index:-1}
+.field17-banner:before{background-image:url("front17.png");background-size:100% 400%;background-position:center var(--slice);filter:saturate(.86);transform:scale(1.015)}
+.field17-banner:after{background:linear-gradient(90deg,#091416ee,#0816188c 45%,transparent 80%),linear-gradient(0deg,#0c171bbb,transparent 61%)}
+.field17-banner small{font:700 11px/1.35 Georgia,serif;letter-spacing:.16em;color:#edc279;text-shadow:1px 1px 4px #000}
+.field17-banner strong{font:800 clamp(22px,4.1vw,29px)/1.25 'SimSun','Songti SC',serif;letter-spacing:.04em;color:#fff1d1;text-shadow:0 2px 4px #000}
+.field17-banner p{font-size:13px;line-height:1.55;text-shadow:0 2px 4px #000;max-width:75%;color:#eef5ec}
+.field17-grid{display:grid;grid-template-columns:repeat(4,1fr);padding:7px 0;background:#0b1b19b0;border-block:1px solid #d1bc8833;text-align:center}
+.field17-grid div+div{border-left:1px solid #928c6547}
+.field17-grid small{display:block;color:#bacfc8;letter-spacing:.025em;line-height:1.65;font-size:12px}
+.field17-grid b{display:block;color:#f8d79d;line-height:1.3;font-size:19px;font-variant-numeric:tabular-nums}
+.field17-row{display:flex;gap:8px;flex-wrap:wrap}
+.codex-pane button.field17-act{font-size:14px;min-height:44px;white-space:normal;flex:1 0 auto;background:linear-gradient(145deg,#29433e,#1b312f);color:#ebedde;border:1px solid #9ba5908c;border-radius:4px;touch-action:manipulation}
+.codex-pane .codex-body>button.field17-act,.field17-col button.field17-act{width:100%;flex:none}
+.codex-pane button.field17-act.primary17,.shadow-board #relay17{background:linear-gradient(#f5d89b,#cda464);color:#201b0e;border-color:#ffe1a4;text-shadow:none}
+.codex-pane button.field17-act:hover{border-color:#ffdea3;filter:brightness(1.1)}
+.field17-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.field17-col,.field17-list{display:flex;flex-flow:column;gap:8px;min-width:0}
+.field17-col input{width:100%;min-width:0;margin:0;font-size:16px}
+.field17-list{overflow-y:auto;max-height:336px;gap:5px;scrollbar-width:thin}
+.codex-pane button.field17-link{display:grid;grid-template-columns:1fr auto auto;gap:7px;align-items:center;min-height:45px;padding:8px 10px;line-height:1.4;font-size:13px;text-align:left;flex:none;background:#182e29;border:1px solid #7d947c4a;color:#d6e3d9;border-radius:3px}
+.field17-link span{color:#a0d9c2;font-size:12px}
+.field17-link span.hot17{color:#ffaf8f}
+.field17-link small{color:#d9c59d;font-weight:500;font-size:12px}
+.codex-pane button.field17-link.selected{background:#4a412b;border-color:#ceae6f}
+#modal-archive .field17-sub,.objectives17 h3{color:#efcb89;line-height:1.6;font-size:14px;font-weight:700}
+#modal-archive button.deploy17{display:grid;width:100%;gap:4px;grid-template-columns:auto 1fr;padding:11px 12px;min-height:66px;line-height:1.4;background:linear-gradient(120deg,#263d36,#16282a);border:1px solid #a3916555;border-radius:3px;touch-action:manipulation}
+#modal-archive button.deploy17 strong{grid-column:1;grid-row:1;color:#fae3b8;font-size:15px}
+#modal-archive button.deploy17 small{grid-column:2;grid-row:1;color:#cfbb92;text-align:right;align-self:center;font-size:12px}
+#modal-archive button.deploy17 span{grid-column:1/-1;font-size:13px;color:#c5d5cc;line-height:1.6}
+#modal-archive button.deploy17:enabled:hover{border-color:#dfb770}
+.objectives17{padding:11px 14px;background:#09191788;border-left:3px solid #c9aa70}
+.objectives17 div{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.6;margin-top:4px;color:#dcd7c7}
+.objectives17 .met17{color:#a6dfbd}.objectives17 b{font-size:16px}
+.kits17 summary{padding:12px;cursor:pointer;color:#e9d5a6;list-style:revert;display:list-item;font-size:14px;line-height:1.45;background:#363525;border:1px solid #a3916566}
+.kits17 button{margin-top:6px}.codex-body p.field17-tiny{font-size:13px;color:#e3cfaa;line-height:1.65}
+.shadow-board #relay17{position:sticky;left:0;z-index:1;box-shadow:5px 0 8px #111b1c}
+#modal-archive .codex-nav:has(select) .code-select{min-width:0}
+@media(max-width:650px){
+ #map-mode-panel #open17{padding:0 8px;min-height:38px;font-size:13px}
+ #map-mode-panel #open17:before{display:none}
+ .field17-cols{grid-template-columns:minmax(0,1fr)}
+ .field17-banner{min-height:122px;padding:12px;gap:5px}
+ .field17-banner:before{background-size:cover;background-size:max(100%,345px) 400%;background-position:right var(--slice)}
+ .field17-banner p{max-width:96%}
+ .field17-row{gap:5px}
+ .field17-row button.field17-act{font-size:13px;padding:8px 7px}
+ .field17-grid small{font-size:11px;letter-spacing:0}
+ #modal-archive .codex-nav:has(select) .code-select{flex:1 1 auto}
+ #modal-archive .codex-nav:has(select) select{max-width:106px}
+ .field17-grid b{font-size:17px}
+}
+@media(max-height:490px){.field17-banner{min-height:82px;padding:9px 13px;gap:2px}.field17-banner small{display:none}.field17-banner strong{font-size:19px}.field17-banner:before{background-size:100% auto}.field17-grid{padding:3px 0}.field17-grid b{font-size:15px}.field17-grid small{line-height:1.2}}
+@media(prefers-reduced-motion:reduce){.field17-banner,.field17-grid,.field17-link{transition:none!important}}
+.road-list17{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.operations17 .field17-row .book-input{flex:1;width:145px;min-width:130px}
+.operations17 .field17-row .code-select{display:flex;flex:1;align-items:center;min-width:155px}
+.operations17 .field17-row select{flex:1;min-width:0;max-width:fit-content;width:135px}
+.operations17 .field17-row .book-input,.operations17 .field17-row select{font-size:16px}
+#tech-tree-list :is(#plan17,#combo17){display:block;width:100%;min-height:41px;border:1px solid #b6ab835c;background:#213832;color:#f2d99e;padding:7px;font-weight:600;font-size:13px;border-radius:5px;margin-top:4px}
+@media(max-width:620px){.road-list17{grid-template-columns:1fr}}
+.journal17{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:8px}
+.journal17 article{display:flex;flex-direction:column;gap:8px;border-left-width:2px}
+.journal17 footer{margin-top:auto}
+.journal17 .duel17{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;--stripe:#ef9a71}
+.journal17 .duel17.ally17{--stripe:#77dcb5}
+.journal17 .duel17 b{font-size:14px;color:var(--stripe)}
+.duel17 i{grid-column:1/-1;display:block;height:5px;background:linear-gradient(to right,var(--stripe) var(--remain),#7d6250 var(--remain) var(--start),#37413f var(--start))}
+.journal17 .field17-tiny{line-height:1.5}
+#title-screen #bulletin17{position:absolute;right:max(4vw,env(safe-area-inset-right));top:max(3.7vh,calc(12px + env(safe-area-inset-top)));min-height:40px;border:1px solid #c0a97999;background:linear-gradient(125deg,#132426ec,#162224d4);font-weight:700;color:#f3cd87;padding:6px 12px;border-radius:3px;z-index:3;letter-spacing:.06em;font-size:14px;box-shadow:0 3px 18px #25180033}
+#bulletin17 span{font-size:12px;color:#f5e5c6;font-weight:500}
+#title-screen #bulletin17:hover{border-color:#f6d49b}
+.dispatches17{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dispatch17{display:flex;flex-direction:column;gap:12px;padding-bottom:10px;background:#0c1f1d}
+.dispatch17>p{font-size:14px;line-height:1.65;color:#d4ded1;padding:0 13px}
+.dispatch17 .field17-banner{min-height:128px;gap:2px;padding:12px}
+.dispatch17>.field17-act{margin:auto 10px 0;flex:none!important}
+.dispatch17 .field17-banner strong{font-size:21px}
+.field17-banner{container-type:inline-size}
+.field17-banner:before{top:50%;bottom:auto;height:max(100%,39cqw);transform:translateY(-50%) scale(1.02);background-size:100% 400%;background-position:50% var(--slice)}
+@media(max-width:650px){.dispatches17{grid-template-columns:1fr}}
+@media(max-height:500px){#title-screen #bulletin17{right:3vw;top:5vh;padding:5px 9px}}
+@media(max-width:900px),(max-height:520px){
+ .field-mode #stage-widget{left:calc(max(6px,env(safe-area-inset-left)) + 174px);max-width:calc(100vw - 248px - env(safe-area-inset-left) - env(safe-area-inset-right));transform:none}
+ .field-mode #stage-widget .stage-now{display:block;max-width:100%;text-overflow:ellipsis;overflow:hidden;min-height:39px}
+}
+@media(max-width:650px){
+ .field-mode #stage-widget{left:calc(max(6px,env(safe-area-inset-left)) + 143px);max-width:calc(100vw - 207px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+}
+</style></head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
   
@@ -2909,7 +3004,7 @@ addEventListener('appinstalled',()=>{
       </div>
     </section>
   </div>
-  <div class="front-edition"><span>战地纪事</span><i></i>VOL. II</div>
+  <button id="bulletin17" type="button">前线调度　<span>更新一览 ›</span></button>
   <div class="front-corner">1939　—　1944 <i></i> 四大战役</div>
 </div>
 
@@ -3202,7 +3297,7 @@ addEventListener('appinstalled',()=>{
    <button id="btn-close-mobile-install" class="btn-tac" aria-label="关闭安装窗口">✕</button>
   </div>
   <div class="mobile-body15">
-   <div id="native15" hidden><strong>安卓离线版　1.0.0</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
+   <div id="native15" hidden><strong>安卓离线版　1.1.0</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
    <div id="not-native15">
     <p id="embedded15" hidden>应用内浏览器可能拦截下载。请点右上角菜单，选择「在浏览器中打开」，或复制本页链接。</p>
     <div class="pocket-row" id="qr15">
@@ -3221,7 +3316,7 @@ addEventListener('appinstalled',()=>{
 </section>
 <section id="download-armies" hidden>
   <strong>下载到浏览器 · 离线游玩</strong>
-  <p id="cache-progress" aria-live="polite">地图、战役和 899 份军队动画，完整下载约 165 MB。可暂停续传。</p>
+  <p id="cache-progress" aria-live="polite">地图、战役和 899 份军队动画，完整下载约 168 MB。可暂停续传。</p>
   <progress id="meter16" aria-label="离线资源下载进度" hidden max="1" value="0"></progress>
   <button id="cache-army" type="button">下载全部离线资源</button>
   <p id="offline-hint16" hidden>请保持本页打开。清除网站数据会移除存档与离线资源。</p>
@@ -3230,7 +3325,7 @@ addEventListener('appinstalled',()=>{
     <section id="apk-card15">
      <strong>安卓离线版</strong>
      <p>Android 8 及以上，已包含全部模型。点开下载好的 APK，按系统提示安装。</p>
-     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 165 MB</a>
+     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.1.0/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 168 MB</a>
     </section>
     <button id="copy15" class="btn-tac">复制手机安装页链接</button>
     <input id="address15" readonly aria-label="手机安装页网址" hidden value="https://charliew20192025.github.io/war-strategy-ww2/chrome.html">
