@@ -21,5 +21,12 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "id": "/war-strategy-ww2/index.html",
+  "lang": "zh-CN",
+  "prefer_related_applications": false,
+  "categories": [
+    "games",
+    "strategy"
   ]
 }

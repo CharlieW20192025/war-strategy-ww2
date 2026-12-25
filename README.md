@@ -2,7 +2,10 @@
 
 [开始战役](https://charliew20192025.github.io/war-strategy-ww2/)
 
-[手机安装页](https://charliew20192025.github.io/war-strategy-ww2/install.html) · [下载 Android 离线版 1.0.0](https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk)
+[用 Google Chrome 安装游戏](https://charliew20192025.github.io/war-strategy-ww2/chrome.html) · [下载 Android 离线版 1.0.0](https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk)
+
+- 在安卓手机的 Google Chrome 中打开上方安装页，点「安装游戏应用」，在浏览器弹窗里确认。若弹窗没有出现，点地址栏旁的 ⋮，选择「添加到主屏幕」或「安装并创建快捷方式」，再选「安装」。
+- 从 Chrome 安装会沿用该浏览器的游戏进度。想断网游玩时，在安装页或游戏首页的「安装游戏」中点「下载全部离线资源」。下载期间请保持页面打开。下载支持暂停、刷新后继续，完成后会显示「可以断网游玩」。
 
 - 安卓 8 及以上版本可直接下载 APK，约 165 MB。请使用已更新的 Android System WebView。游戏内置地图、事件和 899 份军队动画，无需联网。微信等内置浏览器可能拦截下载，请从右上角菜单用系统浏览器打开安装页。
 - iPhone 和 iPad 请用 Safari 打开游戏，点「分享」→「添加到主屏幕」，如有「作为网页 App 打开」请开启，再点「添加」。首次使用请联网加载，可在「安装游戏」窗口继续缓存模型。
@@ -119,6 +122,6 @@
 
 三面合围且敌军没有可支援的邻军时可再增伤 14%。历史阵营剧本中，德国预备队列车受枢纽、空地和燃油限制。按 **R** 可回看最近一次己方交火。战斗回看不改变结算。
 
-手机竖屏可直接点地图下方的「前线」「待命」「作战令」。单指拖动地图，双指缩放，上下滑动页签栏展开或收起面板。横屏使用右侧面板。在安装游戏窗口内可选择缓存全部模型动画，约需 132 MB 流量。浏览器可能根据剩余空间清理离线缓存。重要战役请定期导出 JSON。
+手机竖屏可直接点地图下方的「前线」「待命」「作战令」。单指拖动地图，双指缩放，上下滑动页签栏展开或收起面板。横屏使用右侧面板。下载完整离线资源约需 165 MB 流量，已保存的文件会跳过。浏览器可能根据剩余空间清理离线缓存。重要战役请定期导出 JSON。
 
 ![手机扫码开战](mobile.png)

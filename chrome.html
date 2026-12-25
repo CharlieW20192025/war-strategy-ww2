@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132320"><title>安装游戏 · 战争与策略之二战重制版</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script data-install>// Chrome may dispatch this before the rest of the game has loaded.
+addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault();window.installTicket15=e;
+ dispatchEvent(new Event('install-ready'));
+});
+addEventListener('appinstalled',()=>{
+ window.installTicket15=null;window.installed15=true;
+ dispatchEvent(new Event('install-ready'));
+});
+</script>
+<style>
+
+*{box-sizing:border-box}html{color-scheme:dark;background:#101917}body{min-height:100dvh;margin:0;padding:clamp(15px,4vw,40px);display:grid;align-items:center;justify-items:center;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#ebe4d2;background:linear-gradient(120deg,#12292966,#132520ee),repeating-linear-gradient(90deg,#d5bc7f0a 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,#d5bc7f0a 0 1px,transparent 1px 40px)}
+main{width:min(100%,548px);padding:clamp(17px,4.6vw,31px);border:1px solid #9b8359;box-shadow:inset 0 0 0 5px #111c1b,0 18px 66px #0006;background:linear-gradient(145deg,#283d37,#111d1b 72%)}
+header{display:flex;gap:16px;align-items:center}img{border-radius:18%;width:clamp(61px,16vw,85px);height:auto;box-shadow:0 2px 11px #0007}
+h1{margin:0;font:bold clamp(23px,6vw,34px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.055em;color:#ffe7b2}header b{font-size:14px;letter-spacing:.24em;color:#d9bc85}
+small{font:600 11px/1.6 Georgia,serif;letter-spacing:.2em;color:#bb9d6b}section{margin:18px 0 0;padding-top:15px;border-top:1px solid #b7a57255}h2{margin:0;font-size:16px;color:#eed6a3}p{margin:7px 0 12px;color:#c4d2c7;font-size:14px}a,button{display:block;width:100%;text-align:center;text-decoration:none;padding:13px 8px;font:600 16px/1.4 system-ui;color:#f9e8c6;background:#23413c;border:1px solid #879383;border-radius:5px;cursor:pointer}
+
+footer{border-top:1px solid #cdb68144;margin-top:18px;padding-top:10px;color:#c1c9bc;font-size:13px}
+footer p{margin-bottom:5px;font-size:13px}details{margin-top:11px}summary{cursor:pointer;padding:8px 0;color:#e6c68c}#copy{font-size:14px;padding:10px}aside{border-left:3px solid #dabc7c;color:#ffe2a7;margin:16px 0 0;padding:7px 12px;background:#121d1b;font-size:14px}
+#addr{width:100%;font-size:15px;padding:11px;margin-bottom:8px}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:2px}
+
+
+.install16 main{margin:auto}
+.install16 header{margin-bottom:12px}
+.install16 main section{margin:12px 0 0;padding-top:12px}
+.install16 main strong{font-size:16px;color:#ffe3af}
+.install16 main a,#copy15{display:block;background:#172f2b;border:1px solid #7c907e;color:#e7d4b0}
+.install16 #web{margin-top:15px}
+.install16 #address15{margin-top:9px;width:100%;padding:12px;font-size:16px}
+#copy15{margin-top:9px;font-size:14px;padding:10px 8px}
+#more16 summary{margin:0;padding:9px 0}
+#more16 p{font-size:13px}
+#more16 a{font-size:15px}
+#more16{margin:12px 0 0;border-top:1px solid #c9b48055}
+#embedded15{border-left:3px solid #dabc7c;padding:8px 10px;background:#111f1a;color:#f0d7aa}
+@media(max-height:690px){.install16{padding:9px}.install16 main{padding:13px 16px}.install16 header img{width:54px}.install16 h1{font-size:22px}.install16 main p{margin:5px 0 9px}}
+#pwa-card15 #pwa-state15:not(:empty){font-size:14px;color:#ffdfa3;margin:9px 0 3px;line-height:1.55}
+#pwa-card15 #pwa-state15:empty{display:none}
+#pwa-card15 #guide16{margin:4px 0 0;padding:0;font-size:14px}
+#guide16 summary{list-style:revert;display:list-item;color:#dfc494;cursor:pointer;padding:10px 0 5px;line-height:1.55}
+#guide16 ol{list-style:decimal;margin:8px 0 0;padding:9px 10px 8px 34px;background:#0917128c;border-left:2px solid #bf9455;font-size:14px;text-align:left;line-height:1.5;color:#e0e9df}
+#guide16 li{list-style:decimal;margin:5px 0}
+#guide16 li::marker{color:#e2bd82}
+#pwa-card15 button,#download-armies button{border-radius:5px;cursor:pointer;font-size:16px;line-height:1.45;min-height:48px;padding:10px;touch-action:manipulation;font-weight:700}
+#pwa-card15 button{background:linear-gradient(#f8dda3,#d7ad6f);color:#271d0d;box-shadow:inset 0 0 0 3px #4529141f;border:1px solid #ffe5af}
+#pwa-card15 button:disabled,#download-armies button:disabled{opacity:.65}
+#download-armies #cache-army{background:#20413b;color:#f3e5ca;border:1px solid #a1ac90}
+#download-armies #offline-hint16{font-size:12px;color:#aabeb3;margin-top:6px}
+#meter16:not([hidden]){display:block;width:100%;height:8px;accent-color:#e5c075;margin-bottom:10px;border-radius:6px;overflow:hidden}
+#meter16::-webkit-progress-bar{background:#061b17}
+#meter16::-webkit-progress-value{background:#e5c075}
+#not-native15 #apk15{background:#20312c;border:1px solid #99845f;color:#f1d7a5}
+#modal-mobile-install #apk-card15{border-top:1px solid #b9b28b44}
+#modal-mobile-install #download-armies:not([hidden]){border-top:0;margin-top:0}
+#modal-mobile-install [hidden],body.install16 [hidden]{display:none!important}
+
+</style>
+</head>
+<body class="install16"><main>
+<header><img src="icon-192.png" width="80" height="80" alt=""><div><small>WAR &amp; STRATEGY</small><h1>战争与策略</h1><b>二战重制版</b></div></header>
+<p id="embedded15" hidden>当前窗口可能拦截安装，请用右上角菜单在浏览器中打开。</p>
+<section id="pwa-card15">
+  <strong id="platform15">Google Chrome · 安装游戏</strong>
+  <p id="how15">安装后从主屏幕打开，沿用当前 Chrome 中的战役进度。</p>
+  <button id="btn-pwa-direct-install" type="button" class="btn-brass">安装到主屏幕</button>
+  <p id="pwa-state15" role="status"></p>
+  <details id="guide16">
+    <summary>没有看到安装提示？</summary>
+    <ol id="steps16"></ol>
+  </details>
+</section>
+<section id="download-armies" hidden>
+  <strong>下载到浏览器 · 离线游玩</strong>
+  <p id="cache-progress" aria-live="polite">地图、战役和 899 份军队动画，完整下载约 165 MB。可暂停续传。</p>
+  <progress id="meter16" aria-label="离线资源下载进度" hidden max="1" value="0"></progress>
+  <button id="cache-army" type="button">下载全部离线资源</button>
+  <p id="offline-hint16" hidden>请保持本页打开。清除网站数据会移除存档与离线资源。</p>
+</section>
+
+<a id="web" href="./index.html">进入游戏</a>
+<details id="more16">
+  <summary>其他安装方式与存档说明</summary>
+  <div id="apk-card15"><p>独立离线版适用于 Android 8 及以上。与 Chrome 分开保存进度，更换前请导出主战役存档。</p>
+  <a id="apk" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk">下载安卓 APK · 约 165 MB</a></div>
+  <p>在 iPhone 或 iPad 上，请用 Safari 打开游戏，点分享，选择「添加到主屏幕」。清除网站数据或卸载应用前，请备份重要战役。</p>
+</details>
+<button id="copy15">复制安装页链接</button>
+<input id="address15" readonly aria-label="手机安装页网址" hidden value="https://charliew20192025.github.io/war-strategy-ww2/chrome.html">
+</main>
+<script data-mobile-ui>
+(()=>{
+ const $=id=>document.getElementById(id),dlg=$('modal-mobile-install'),landing=!dlg;
+ const native=location.hostname==='appassets.androidplatform.net',ua=navigator.userAgent;
+ const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const android=/Android/i.test(ua), embedded=/MicroMessenger|QQ\/|Weibo|FBAN|FBAV|Instagram|; wv\)/i.test(ua);
+ const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ const secure=isSecureContext&&/^https?:$/.test(location.protocol);
+ const btn=$('btn-pwa-direct-install'),status=$('pwa-state15'),guide=$('guide16');
+ let prompting=false,opener,seenHint=false,manual=false;
+ const chromeURL=$('address15').value;
+ if(landing&&standalone()){location.replace('./index.html');return}
+ if(dlg){
+  $('native15').hidden=!native;$('not-native15').hidden=native;
+  $('qr15').hidden=ios||android||matchMedia('(max-width:640px)').matches;
+  $('btn-title-mobile').textContent=native?'离线版':'安装游戏';
+  if(native)$('btn-mobile-install-menu').lastElementChild.textContent='关于安卓离线版';
+  const close=()=>{dlg.classList.add('hidden');opener?.focus({preventScroll:true})};
+  for(const key of ['btn-title-mobile','btn-mobile-install-menu'])$(key).onclick=e=>{
+   opener=e.currentTarget;render();dlg.classList.remove('hidden');
+   dlg.querySelector('.mobile-body15').scrollTop=0;
+   $('btn-close-mobile-install').focus({preventScroll:true});
+  };
+  $('btn-close-mobile-install').onclick=close;
+  dlg.onclick=e=>{if(e.target===dlg)close()};
+  dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close()}});
+ }
+ if(native)return;
+ $('apk-card15').hidden=ios;
+ $('embedded15').hidden=!embedded;
+ const copy=async()=>{
+  const box=$('address15');
+  try{await navigator.clipboard.writeText(chromeURL);$('copy15').textContent='安装页链接已复制';return true}
+  catch{box.hidden=false;box.focus();box.select();box.setSelectionRange(0,box.value.length);$('copy15').textContent='请长按选中的网址复制';return false}
+ };
+ $('copy15').onclick=copy;
+ const instructions=ios?
+ ['用 Safari 打开游戏，点底部或顶部的「分享」。','选「添加到主屏幕」，如有「作为网页 App 打开」请开启。','点「添加」。找不到入口时，点分享菜单底部的「编辑操作」。']:
+ android?['用 Google Chrome 的普通标签页打开本页，点地址栏旁的 ⋮。','点「添加到主屏幕」或「安装并创建快捷方式」，选择「安装」。部分版本直接显示「安装应用」。','在确认框中点「安装」。如果只有「创建快捷方式」，该方式仍需用浏览器打开。']:
+ ['在 Chrome 的普通窗口打开本页。','点地址栏右侧的安装图标，或打开 ⋮ 菜单，选择「投放、保存和分享」下的安装选项。','在浏览器确认框中点「安装」。'];
+ for(const text of instructions){const li=document.createElement('li');li.textContent=text;$('steps16').append(li)}
+ function render(){
+  const done=standalone()||window.installed15,ready=!!window.installTicket15;
+  const useAPI=!manual&&typeof navigator.install==='function';
+  const title=ios?'iPhone / iPad · 添加到主屏幕':android?'Google Chrome · 安装游戏':'浏览器安装 · 战地纪事';
+  $('platform15').textContent=done?'已安装到此设备':title;
+  $('how15').textContent=done?'从应用图标进入游戏。需要断网游玩时，请下载下方离线资源。':
+   ios?'用 Safari 打开游戏，点「分享」→「添加到主屏幕」。':
+   embedded?'请复制链接，再粘贴到 Google Chrome 的地址栏。':
+   !secure?'请先在 Google Chrome 打开线上安装页。':
+   android?'从主屏幕直接开战，沿用此浏览器中的存档。':'安装后可从应用列表启动，沿用此浏览器中的存档。';
+  btn.hidden=!!done;guide.hidden=!!done||embedded||!secure;
+  if(done){guide.open=false;status.textContent='';return}
+  btn.disabled=prompting;
+  btn.textContent=prompting?'请在浏览器中确认…':embedded?'复制链接到浏览器':!secure?'打开 Chrome 安装页':ios?'查看添加步骤':
+   (ready||useAPI)?'安装游戏应用':(guide.open?'重新检查安装':'安装游戏应用');
+  if(ios){guide.querySelector('summary').textContent='查看 Safari 安装说明';btn.hidden=true;guide.open=true}
+  if(ready&&seenHint&&!prompting){status.textContent='Chrome 已准备好，点上方按钮确认安装。';seenHint=false;guide.open=false}
+ }
+ function help(text){
+  seenHint=true;status.textContent=text;
+  guide.open=true;render();
+ }
+ btn.onclick=async()=>{
+  if(prompting||window.installed15||standalone())return;
+  if(embedded){if(await copy())status.textContent='已复制。请打开浏览器，粘贴链接。';return}
+  if(!secure){location.assign(chromeURL);return}
+  const ticket=window.installTicket15;
+  if(!ticket&&(manual||typeof navigator.install!=='function')){
+   help('浏览器尚未提供安装弹窗。请按下面的步骤从菜单安装，或稍后重试。');return
+  }
+  prompting=true;status.textContent='';seenHint=false;render();
+  try{
+   if(ticket){
+    window.installTicket15=null;
+    const result=await ticket.prompt();
+    const answer=result?.outcome?result:await ticket.userChoice;
+    if(answer?.outcome==='accepted'){
+     status.textContent='已提交安装请求，等待浏览器完成安装。';guide.open=false
+    }else help('已取消安装。可从浏览器菜单重新安装。')
+   }else{
+    await navigator.install();
+    if(!window.installed15)status.textContent='浏览器已处理安装请求，请查看应用列表。'
+   }
+  }catch(err){
+   manual=true;
+   help(err.name==='AbortError'?'已取消安装。可从浏览器菜单重新安装。':'未能调出安装窗口，请按下方步骤从浏览器菜单安装。')
+  }finally{prompting=false;render()}
+ };
+ guide.addEventListener('toggle',render);
+ window.addEventListener('install-ready',render);
+ window.addEventListener('pageshow',render);
+ matchMedia('(display-mode: standalone)').addEventListener?.('change',render);
+ render();
+ if(!secure||!('serviceWorker' in navigator)||!('caches' in window))return;
+ const panel=$('download-armies'),loadBtn=$('cache-army'),meter=$('meter16'),line=$('cache-progress'),note=$('offline-hint16');
+ panel.hidden=false;
+ let working=false,paused=false,registration,pending,verified=false;
+ const sw=navigator.serviceWorker;
+ const delay=(ms)=>new Promise(resolve=>setTimeout(resolve,ms));
+ function bounded(promise,ms){
+  let id;
+  const fail=new Promise((_,reject)=>{id=setTimeout(()=>reject(Error('timeout')),ms)});
+  return Promise.race([promise,fail]).finally(()=>clearTimeout(id));
+ }
+ function register(){
+  if(!pending)pending=sw.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+   registration=reg;
+   return bounded(sw.ready,45000);
+  }).then(reg=>{reg.active?.postMessage('warm15');return reg})
+  .catch(e=>{pending=null;throw e});
+  return pending;
+ }
+ function getList(worker){
+  const channel=new MessageChannel();
+  const msg=new Promise((resolve,reject)=>{
+   channel.port1.onmessage=event=>resolve(event.data);
+   worker.postMessage('list16',[channel.port2]);
+  });
+  return bounded(msg,2300).finally(()=>channel.port1.close());
+ }
+ async function inventory(){
+  await register();
+  const scope=new URL('./',location.href).href;
+  if(registration.scope!==scope)throw Error('scope');
+  for(let i=0;i<80;i++){
+   const worker=registration.active;
+   if(worker&&worker.state==='activated'&&sw.controller===worker){
+    let info;
+    try{info=await getList(worker)}
+    catch(e){if(!registration.installing&&!registration.waiting)throw e}
+    if(info){
+     const groups=await Promise.all(info.map(async g=>{
+      const store=await caches.open(g.key),have=new Set((await store.keys()).map(x=>x.url));
+      return g.files.map(file=>{const url=new URL(file,scope).href;return {url,has:have.has(url),store}})
+     }));
+     return {worker,jobs:groups.flat()};
+    }
+   }
+   await delay(250);
+  }
+  throw Error('timeout')
+ }
+ let epoch=0;
+ function progress(total,count){
+  meter.hidden=false;meter.max=total;meter.value=count;
+  line.textContent='正在下载　'+count+' / '+total+'　·　'+Math.floor(100*count/total)+'%';
+ }
+ function done(total){
+  verified=true;meter.hidden=false;meter.max=meter.value=total;
+  line.textContent='已下载全部资源，含 899 份军队动画。可以断网游玩。';
+  loadBtn.textContent='检查离线资源';note.textContent='清除网站数据会移除存档与离线资源，请定期备份。';note.hidden=false
+ }
+ async function inspect(){
+  const id=++epoch;
+  try{
+   const {jobs}=await inventory();
+   if(working||id!==epoch)return;
+   const count=jobs.filter(j=>j.has).length;
+   if(count===jobs.length)done(count);
+   else if(count>40){
+    progress(jobs.length,count);line.textContent='已保存 '+count+' / '+jobs.length+' 份资源，可继续下载。';
+    loadBtn.textContent='继续下载离线资源'
+   }
+  }catch{}
+ }
+ sw.addEventListener('controllerchange',()=>{
+  sw.controller?.postMessage('warm15');
+  if(working)paused=true;
+  if(verified){verified=false;loadBtn.textContent='检查离线更新';line.textContent='新版本已就绪，请检查离线资源。'}
+ });
+ inspect();
+ loadBtn.onclick=async()=>{
+  if(working){paused=true;loadBtn.textContent='正在暂停…';return}
+  ++epoch;working=true;paused=false;
+  loadBtn.textContent='暂停下载';line.textContent='正在检查浏览器已保存的资源…';note.textContent='下载期间请保持本页打开。暂停后可在同一浏览器继续。';note.hidden=false;
+  let storage=false;
+  try{
+   const {worker,jobs}=await inventory();
+   const missing=jobs.filter(j=>!j.has),total=jobs.length;
+   let count=total-missing.length,cursor=0,failed=0;
+   progress(total,count);
+   async function download(){
+    while(!paused&&cursor<missing.length&&failed<4){
+     const {url,store}=missing[cursor++];
+     if(sw.controller!==worker){paused=true;return}
+     try{
+      const r=await bounded(fetch(url),30000);
+      if(!r.ok||r.status===206||(/\.webp$/.test(url)&&!r.headers.get('content-type')?.startsWith('image/')))throw Error('invalid');
+      if(!await store.match(url))await store.put(url,r);
+      progress(total,++count)
+     }catch(e){failed++;if(e.name==='QuotaExceededError'){storage=true;paused=true}}
+    }
+   }
+   await Promise.all([download(),download(),download(),download()]);
+   if(!paused&&!failed&&sw.controller===worker){
+    const fresh=await inventory();
+    if(fresh.worker===worker&&fresh.jobs.every(x=>x.has)){done(total);return}
+    failed++;
+   }
+   const message=storage?'存储空间不足':failed?'部分下载失败，请检查网络':'已暂停';
+   line.textContent=message+'。已保存 '+count+' / '+total+' 份资源。';
+   loadBtn.textContent='继续下载离线资源';note.hidden=true
+  }catch{
+   pending=null;line.textContent='离线服务尚未就绪，请联网重试。若刚更新过页面，请刷新后继续。';loadBtn.textContent='重试下载'
+  }finally{working=false}
+ };
+
+})();
+
+</script>
+</body>
+</html>
