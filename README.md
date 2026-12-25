@@ -2,6 +2,12 @@
 
 [开始战役](https://charliew20192025.github.io/war-strategy-ww2/)
 
+[手机安装页](https://charliew20192025.github.io/war-strategy-ww2/install.html) · [下载 Android 离线版 1.0.0](https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk)
+
+- 安卓 8 及以上版本可直接下载 APK，约 165 MB。请使用已更新的 Android System WebView。游戏内置地图、事件和 899 份军队动画，无需联网。微信等内置浏览器可能拦截下载，请从右上角菜单用系统浏览器打开安装页。
+- iPhone 和 iPad 请用 Safari 打开游戏，点「分享」→「添加到主屏幕」，如有「作为网页 App 打开」请开启，再点「添加」。首次使用请联网加载，可在「安装游戏」窗口继续缓存模型。
+- 应用与网页存档独立。切换前从存档菜单导出主战役 JSON，进入新版本后在首页导入。卸载应用或清除数据会移除本地存档。
+
 一款中文回合制战略游戏。战区横跨欧洲和北非，可从 1939、1941、1942 或 1944 年开局。每回合代表一个月。选择国家、阵营规则、胜利条件和难度，经营补给、调动三军，逐步控制战略枢纽。
 
 ## 间谍模式平衡调整

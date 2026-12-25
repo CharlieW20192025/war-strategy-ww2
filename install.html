@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#132320"><title>手机安装 · 战争与策略之二战重制版</title>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101917}body{min-height:100dvh;margin:0;padding:clamp(15px,4vw,40px);display:grid;align-items:center;justify-items:center;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#ebe4d2;background:linear-gradient(120deg,#12292966,#132520ee),repeating-linear-gradient(90deg,#d5bc7f0a 0 1px,transparent 1px 40px),repeating-linear-gradient(0deg,#d5bc7f0a 0 1px,transparent 1px 40px)}
+main{width:min(100%,548px);padding:clamp(17px,4.6vw,31px);border:1px solid #9b8359;box-shadow:inset 0 0 0 5px #111c1b,0 18px 66px #0006;background:linear-gradient(145deg,#283d37,#111d1b 72%)}
+header{display:flex;gap:16px;align-items:center}img{border-radius:18%;width:clamp(61px,16vw,85px);height:auto;box-shadow:0 2px 11px #0007}
+h1{margin:0;font:bold clamp(23px,6vw,34px)/1.25 "Songti SC","SimSun",serif;letter-spacing:.055em;color:#ffe7b2}header b{font-size:14px;letter-spacing:.24em;color:#d9bc85}
+small{font:600 11px/1.6 Georgia,serif;letter-spacing:.2em;color:#bb9d6b}section{margin:18px 0 0;padding-top:15px;border-top:1px solid #b7a57255}h2{margin:0;font-size:16px;color:#eed6a3}p{margin:7px 0 12px;color:#c4d2c7;font-size:14px}a,button{display:block;width:100%;text-align:center;text-decoration:none;padding:13px 8px;font:600 16px/1.4 system-ui;color:#f9e8c6;background:#23413c;border:1px solid #879383;border-radius:5px;cursor:pointer}
+#apk,.apple #web{background:linear-gradient(#f4d79a,#d5a866);color:#2c2013;box-shadow:inset 0 0 0 3px #5734152b;border-color:#ffdfaa}
+footer{border-top:1px solid #cdb68144;margin-top:18px;padding-top:10px;color:#c1c9bc;font-size:13px}
+footer p{margin-bottom:5px;font-size:13px}details{margin-top:11px}summary{cursor:pointer;padding:8px 0;color:#e6c68c}#copy{font-size:14px;padding:10px}aside{border-left:3px solid #dabc7c;color:#ffe2a7;margin:16px 0 0;padding:7px 12px;background:#121d1b;font-size:14px}
+#addr{width:100%;font-size:15px;padding:11px;margin-bottom:8px}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:2px}
+.apple #apk{background:#223833;color:#f4ddaf;border-color:#8c805e}
+</style></head>
+<body><main>
+<header><img src="icon-192.png" width="80" height="80" alt=""><div><small>WAR &amp; STRATEGY</small><h1>战争与策略</h1><b>二战重制版</b></div></header>
+<aside id="browser15" hidden>当前浏览器可能拦截安装。请点右上角菜单，选择「在浏览器中打开」。</aside>
+<section id="and"><h2>安卓　·　离线安装包</h2>
+<p>Android 8 及以上，建议更新系统 WebView。内含地图与全部模型。下载后点开 APK，按系统提示安装。</p>
+<a id="apk" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk">下载安卓 APK　约 165 MB</a>
+</section>
+<section id="ios"><h2>iPhone / iPad　·　添加到主屏幕</h2>
+<p>用 Safari 打开下方游戏。进入游戏后点「分享」→「添加到主屏幕」，如有「作为网页 App 打开」请打开，再点「添加」。</p>
+<a id="web" href="./index.html?mobile=15">打开游戏网页版</a></section>
+<footer><p>应用和浏览器的存档分开保存。换端前请先导出主战役存档，安装后可从首页导入。</p>
+<details id="help"><summary>下载没反应或找不到安装选项</summary>
+<p>在微信、QQ 等应用内打开时，请复制链接到系统浏览器。若无法访问 GitHub 下载服务，可用手机 Chrome 打开游戏，在菜单里选择安装应用或添加到主屏幕。iPhone 的分享菜单里如未出现该选项，可在底部点「编辑操作」。</p>
+<input id="addr" aria-label="安装页网址" readonly value="https://charliew20192025.github.io/war-strategy-ww2/install.html">
+<button id="copy">复制安装页链接</button></details></footer></main>
+<script>
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)location.replace('./index.html');
+if(ios){document.body.classList.add('apple');document.getElementById('and').before(document.getElementById('ios'))}
+if(/MicroMessenger|QQ\/|Weibo|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent)){
+ document.getElementById('browser15').hidden=false;document.getElementById('help').open=true
+}
+document.getElementById('copy').onclick=async function(){const a=document.getElementById('addr');try{await navigator.clipboard.writeText(a.value);this.textContent='链接已复制'}catch{a.select();a.setSelectionRange(0,a.value.length);this.textContent='长按已选中的网址复制'}};
+</script></body></html>

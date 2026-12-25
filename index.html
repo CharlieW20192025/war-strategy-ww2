@@ -2011,7 +2011,36 @@ body #command-dock.dock-open #sheet-handle+#dock-tab-bar{margin-top:0}
 body #planned-order-bar #btn-po-half{display:none}
 }
 @media(max-width:359px){body #dock-tab-bar #dock-toggle-btn{flex-basis:49px!important}}
-</style></head>
+</style><style>#modal-mobile-install{z-index:2147483000;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#071312cf}
+#modal-mobile-install [hidden]{display:none!important}
+#modal-mobile-install #download-armies:not(.hidden){display:block;border-top:1px solid #b9b28b44;margin-top:14px;padding-top:12px}
+#modal-mobile-install #cache-army{width:100%;white-space:normal}
+#modal-mobile-install>.modal-warroom{display:flex;flex-direction:column;width:min(100%,510px)!important;min-height:0;max-height:100%!important;overflow:hidden;background:linear-gradient(151deg,#263a33,#101c1b 67%);color:#efe1c1;border:1px solid #b49b6a;box-shadow:0 22px 80px #0009;border-radius:6px;text-align:left}
+#modal-mobile-install .warroom-header{display:flex;align-items:center;justify-content:space-between;flex:none;background:linear-gradient(120deg,#192a26,#23302b);padding:12px 18px;border-bottom:1px solid #bd9e6177}
+#modal-mobile-install small{font:600 10px/1.3 Georgia,serif;letter-spacing:.2em;color:#d1b782}
+#mobile-heading{font-size:22px;line-height:1.25;color:#ffdfa5;font-weight:700;letter-spacing:.09em}
+.mobile-body15{min-height:0;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:2px 19px 16px;font-size:15px;line-height:1.5}
+.mobile-body15 section,.mobile-body15 #download-armies,.pocket-row,#native15{padding:13px 0 10px}
+.mobile-body15 section,.pocket-row{border-bottom:1px solid #b9b28b44}
+.mobile-body15 strong{font-size:16px;color:#f6d79f;font-weight:700}
+.mobile-body15 p{font-size:14px;line-height:1.6;color:#c5d6cd;margin:5px 0 8px;white-space:normal}
+.mobile-body15 p:empty{display:none}
+.pocket-row{display:flex;align-items:center;gap:18px}.pocket-row img{flex:none;width:108px;height:108px}
+#modal-mobile-install :is(a,button){min-height:44px;text-decoration:none;cursor:pointer;touch-action:manipulation;border-radius:4px}
+#btn-close-mobile-install{min-width:44px}
+.mobile-body15 :is(a,button){display:flex;align-items:center;justify-content:center;width:100%;font-weight:bold;line-height:1.5;font-size:15px;padding:10px;text-align:center}
+.mobile-body15 .btn-brass{color:#30220e;background:linear-gradient(#f5d89d,#d6a863);border:1px solid #f6d494;text-shadow:none}
+#copy15,#address15{margin-top:12px;color:#ffe1ab;background:#172d29;border:1px solid #958461}
+#address15{width:100%;height:44px;font-size:16px;user-select:text;padding:6px}
+#embedded15{margin-top:10px;background:#181c18;color:#ffe2a7;padding:9px 12px;border-left:3px solid #dabc7c}
+.mobile-body15 .save-notice15{margin-top:11px;font-size:12px;color:#acbdb5}
+@media(max-height:480px){#modal-mobile-install small{display:none}#modal-mobile-install .warroom-header{padding:4px 13px}#mobile-heading{font-size:18px}}
+</style>
+<script data-install>
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.installTicket15=e;dispatchEvent(new Event('install-ready'))});
+addEventListener('appinstalled',function(){window.installTicket15=null;window.installed15=true;dispatchEvent(new Event('install-ready'))});
+</script>
+</head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
   
@@ -3141,47 +3170,102 @@ body #planned-order-bar #btn-po-half{display:none}
   </div>
 
   
-  <div id="modal-mobile-install" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3">
-    <div class="modal-warroom rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-      <div class="warroom-header px-5 py-3.5 flex items-center justify-between">
-        <div>
-          <div class="text-[10px] font-bold tracking-[0.2em] text-amber-300/80 uppercase">MOBILE STANDALONE APP</div>
-          <h2 class="font-display text-base font-extrabold text-amber-100">📱 安装至手机主屏幕</h2>
-        </div>
-        <button id="btn-close-mobile-install" class="btn-tac w-7 h-7 rounded-lg text-xs">✕</button>
-      </div>
-      <div class="p-5 space-y-3.5 text-xs text-slate-200">
-<div class="pocket-row">
- <img src="mobile.png" alt="手机版入口二维码" width="126" height="126">
- <div><strong>手机扫码开战</strong><p>用手机浏览器访问同一战场。电脑和手机存档独立，可导出 JSON 后在另一端导入。</p>
- <a target="_blank" rel="noopener" href="https://charliew20192025.github.io/war-strategy-ww2/">打开网页版 ↗</a></div>
-</div>
-<div id="download-armies" class="hidden">
- <button id="cache-army" class="btn-brass">缓存全部模型</button><span id="cache-progress">约 132 MB，建议使用 Wi-Fi。可暂停后继续。</span>
-</div>
-
-
-
-
-
-
-        <button id="btn-pwa-direct-install" class="hidden w-full btn-brass rounded-xl py-2.5 text-sm">⚡ 一键安装到手机桌面</button>
-        <div class="dock-card p-3 space-y-1.5 text-[11px]">
-          <div class="font-bold text-amber-300">🍎 苹果 iPhone / iPad（Safari 浏览器）</div>
-          <div>1. 在 Safari 中打开游戏，轻点分享按钮。</div>
-          <div>2. 选择「添加到主屏幕」，再点击「添加」。</div>
-        </div>
-        <div class="dock-card p-3 space-y-1.5 text-[11px]">
-          <div class="font-bold text-sky-300">🤖 安卓手机（Chrome / Edge / 系统浏览器）</div>
-          <div>1. 点击浏览器右上角或底部 <strong class="text-white">菜单（⋮ / ≡）</strong></div>
-          <div>2. 在菜单中选择「安装应用」或「添加到主屏幕」。</div>
-        </div>
-      </div>
-    </div>
+  <div id="modal-mobile-install" class="hidden fixed inset-0 z-60 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-3" role="dialog" aria-modal="true" aria-labelledby="mobile-heading">
+ <section class="modal-warroom">
+  <div class="warroom-header">
+   <div><small>WAR &amp; STRATEGY　 /　 MOBILE</small><h2 id="mobile-heading">安装游戏</h2></div>
+   <button id="btn-close-mobile-install" class="btn-tac" aria-label="关闭安装窗口">✕</button>
   </div>
+  <div class="mobile-body15">
+   <div id="native15" hidden><strong>安卓离线版　1.0.0</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
+   <div id="not-native15">
+    <p id="embedded15" hidden>应用内浏览器可能拦截下载。请点右上角菜单，选择「在浏览器中打开」，或复制本页链接。</p>
+    <div class="pocket-row" id="qr15">
+     <img src="mobile.png" alt="手机版入口二维码" width="106" height="106">
+     <div><strong>手机扫码开战</strong><p>扫码后在游戏首页点「安装游戏」。也可以把下方安装页链接发到手机。</p></div>
+    </div>
+    <section id="apk-card15">
+     <strong>安卓离线版</strong>
+     <p>Android 8 及以上，已包含全部模型。点开下载好的 APK，按系统提示安装。</p>
+     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.0.0/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 165 MB</a>
+    </section>
+    <section id="pwa-card15">
+     <strong id="platform15">添加到主屏幕</strong>
+     <p id="how15"></p>
+     <button id="btn-pwa-direct-install" class="hidden btn-brass">安装网页版应用</button>
+     <p id="pwa-state15" aria-live="polite"></p>
+    </section>
+    <button id="copy15" class="btn-tac">复制手机安装页链接</button>
+    <input id="address15" readonly aria-label="手机安装页网址" hidden value="https://charliew20192025.github.io/war-strategy-ww2/install.html">
+    <div id="download-armies" class="hidden">
+     <strong>网页版离线资源</strong>
+     <p id="cache-progress" aria-live="polite">模型动画约 132 MB。建议使用 Wi-Fi，可暂停后继续。</p>
+     <button id="cache-army" class="btn-brass">缓存全部模型</button>
+    </div>
+    <p class="save-notice15">手机应用与网页存档独立。换端前请导出主战役存档，安装后可从首页导入。</p>
+   </div>
+  </div>
+ </section>
+</div>
+<script data-mobile-ui>
+(()=>{
+const get15=id=>document.getElementById(id), dlg15=get15('modal-mobile-install');
+const native15=location.hostname==='appassets.androidplatform.net',ua15=navigator.userAgent;
+const ios15=/iPhone|iPad|iPod/.test(ua15)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const embedded15=/MicroMessenger|QQ\/|Weibo|FBAN|FBAV|Instagram|; wv\)/i.test(ua15);
+const pwa15=get15('btn-pwa-direct-install'), status15=get15('pwa-state15');
+let opener15;
+function show15(){
+ const installed=window.installed15||navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ get15('platform15').textContent=installed?'网页版已安装':ios15?'iPhone / iPad · 添加到主屏幕':'网页版 · 添加到主屏幕';
+ get15('how15').textContent=installed?'可从主屏幕启动游戏。建议先缓存离线资源。':ios15?'请用 Safari 打开游戏，点「分享」→「添加到主屏幕」。如有「作为网页 App 打开」请打开，再点「添加」。找不到入口时，可在分享菜单底部点「编辑操作」。':/Android/i.test(ua15)?'也可用 Chrome 打开游戏，点右上角 ⋮，选择「添加到主屏幕」或「安装应用」。':'可通过浏览器地址栏或菜单中的安装选项添加快捷方式。';
+ pwa15.classList.toggle('hidden',!window.installTicket15||!!installed||native15||ios15);
+ if(installed)status15.textContent='';
+}
+get15('native15').hidden=!native15;
+get15('not-native15').hidden=native15;
+get15('embedded15').hidden=!embedded15;
+get15('qr15').hidden=ios15||/Android|Mobile/i.test(ua15)||matchMedia('(max-width:640px)').matches;
+get15('apk-card15').hidden=ios15;
+get15('btn-title-mobile').textContent=native15?'离线版':'安装游戏';
+if(native15)get15('btn-mobile-install-menu').lastElementChild.textContent='关于安卓离线版';
+function open15(e){
+ opener15=e.currentTarget;
+ show15();dlg15.classList.remove('hidden');
+ dlg15.querySelector('.mobile-body15').scrollTop=0;
+ get15('btn-close-mobile-install').focus({preventScroll:true});
+}
+function close15(){dlg15.classList.add('hidden');opener15?.focus({preventScroll:true})}
+for(const id of ['btn-title-mobile','btn-mobile-install-menu'])get15(id).addEventListener('click',open15);
+get15('btn-close-mobile-install').onclick=close15;
+dlg15.onclick=e=>{if(e.target===dlg15)close15()};
+dlg15.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();close15()}});
+get15('copy15').onclick=async function(){
+ const box=get15('address15');
+ try{await navigator.clipboard.writeText(box.value);this.textContent='安装页链接已复制'}
+ catch{box.hidden=false;box.focus();box.select();box.setSelectionRange(0,box.value.length);this.textContent='请长按选中的网址复制'}
+};
+window.addEventListener('install-ready',show15);
+pwa15.onclick=async()=>{
+ const ticket=window.installTicket15;
+ if(!ticket)return show15();
+ window.installTicket15=null;show15();
+ try{
+   await ticket.prompt();const answer=await ticket.userChoice;
+   status15.textContent=answer.outcome==='accepted'?'浏览器已接受安装请求。':'已取消，可稍后从浏览器菜单安装。';
+ }catch{status15.textContent='当前浏览器未能打开安装窗口，请按上方步骤操作。'}
+ show15();
+};
+if(!native15&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&isSecureContext){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>navigator.serviceWorker.controller?.postMessage('warm15'));
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).then(reg=>{
+  reg.active?.postMessage('warm15');
+ }).catch(()=>{get15('cache-progress').textContent='当前浏览器无法启用离线缓存，请联网重试。'});
+}
 
-  
-  <div id="modal-event" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
+})();
+</script>
+<div id="modal-event" class="hidden fixed inset-0 z-60 bg-slate-950/88 backdrop-blur-sm flex items-center justify-center p-3">
     <div class="modal-warroom rounded-2xl w-full max-w-md shadow-2xl overflow-hidden">
       <div class="warroom-header px-4 py-3 flex items-center gap-2.5">
         <span id="ev-icon" class="text-2xl">⚡</span>
