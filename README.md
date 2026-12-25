@@ -2,7 +2,7 @@
 
 [开始战役](https://charliew20192025.github.io/war-strategy-ww2/)
 
-[用 Google Chrome 安装游戏](https://charliew20192025.github.io/war-strategy-ww2/chrome.html) · [下载 Android 离线版 1.1.0](https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.1.0/WarStrategy-WW2.apk)
+[用 Google Chrome 安装游戏](https://charliew20192025.github.io/war-strategy-ww2/chrome.html) · [下载 Android 离线版 1.1.1](https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.1.1/WarStrategy-WW2.apk)
 
 - 在安卓手机的 Google Chrome 中打开上方安装页，点「安装游戏应用」，在浏览器弹窗里确认。若系统接着询问「添加到主屏幕」，请再点「添加」。若没有弹窗，点地址栏旁的 ⋮，选择「添加到主屏幕」或「安装并创建快捷方式」，再选「安装」。
 - 从 Chrome 安装会沿用该浏览器的游戏进度。想断网游玩时，在安装页或游戏首页的「安装游戏」中点「下载全部离线资源」。下载期间请保持页面打开。下载支持暂停、刷新后继续，完成后会显示「可以断网游玩」。
@@ -12,6 +12,13 @@
 - 安卓 APK 与浏览器存档独立。切换前从存档菜单导出主战役 JSON，进入新版本后在首页导入。卸载应用或清除数据会移除本地存档。
 
 一款中文回合制战略游戏。战区横跨欧洲和北非，可从 1939、1941、1942 或 1944 年开局。每回合代表一个月。选择国家、阵营规则、胜利条件和难度，经营补给、调动三军，逐步控制战略枢纽。
+
+## 地图性能修复 · 1.1.1
+
+- 分开绘制地形、指令预览、光标高亮和部队。移动鼠标时复用原有地形，平移与连续缩放时临时复用周边画面，停手后自动补回细节。
+- 地块贴图缓存改为按内存大小管理。地图上只保留待机动画需要的图像，移动和交火使用原动画，各国模型与旗帜保留。
+- 电脑回合保留演算进度，在结算完成后统一刷新地图。地图、间谍模式和闯关共用这次优化。
+- 已经安装网页版的玩家请联网打开并刷新一次，离线资源可以继续使用。浏览器与 APK 存档仍彼此独立。
 
 ## 前线调度
 
