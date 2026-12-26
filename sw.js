@@ -1,6 +1,6 @@
-const prefix='war-strategy-ww2-live-',version=prefix+'bec44437bb9a';
+const prefix='war-strategy-ww2-live-',version=prefix+'19e63b06fe9d';
 const base=self.registration.scope;
-const core=['front17.png','chrome.html','install.html','index.html','field-art-0.png','field-art-1.png','field-art-2.png','field-art-3.png','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
+const core=['crew21.png','roads21.png','front17.png','chrome.html','install.html','index.html','field-art-0.png','field-art-1.png','field-art-2.png','field-art-3.png','horizons.png','mobile.png','battle.js','models.js','three.min.js','front.png','campaigns.png','terrain.png','units.png','manifest.json','icon-192.png','icon-512.png','idle0.webp','idle15.webp','move0.webp','move15.webp','fire0.webp','fire15.webp'];
 const essentials=['index.html','battle.js','models.js','three.min.js','chrome.html','install.html','manifest.json','icon-192.png','icon-512.png'];
 const armies='war-strategy-ww2-army-61478ac3270a';
 const optional=core.filter(f=>!essentials.includes(f));

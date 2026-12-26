@@ -2281,7 +2281,247 @@ addEventListener('appinstalled',()=>{
 #live20[data-where^="modal-"]{flex:none;margin:5px 10px}
 @media(max-height:520px){#live20[data-where^="modal-"] .body20{max-height:60px}}
 
-</style></head>
+</style><style>
+/* The post van and the staff portraits share a single nine-frame atlas. */
+.face21{display:block;flex:none;width:54px;aspect-ratio:1;background:#43382b url(crew21.png) 0 0/308% 308% no-repeat;box-sizing:border-box;border:1px solid #caa86c;border-radius:4px;box-shadow:inset 0 0 12px #21170066,0 1px 4px #060c0b55}
+.post21.codex-pane{width:min(670px,calc(100vw - 12px));background:linear-gradient(129deg,#22302cf7,#101b1bf5 70%);color:#efe6cc;border-color:#ab935f}
+.post21 .codex-body{padding:12px 15px 16px;gap:10px;display:flex;flex-direction:column;justify-content:flex-start}
+.post21 .codex-body>*{flex-shrink:0}
+.post21 .codex-body h3{color:#e5c88e;font-size:15px;letter-spacing:.07em;padding:8px 0 4px;border-bottom:1px solid #a58c5559}
+.codex-pane .papertext21{display:block;color:#e0decf;line-height:1.7;font-size:14px}
+.codex-pane .roadCard21{position:relative;padding:9px;display:flex;align-items:center;gap:12px;box-sizing:border-box;text-align:left;border:1px solid #91835b88;background:linear-gradient(119deg,#363e2d,#1c2928 88%);color:#d2dfd7;font:14px/1.5 system-ui;box-shadow:inset 0 0 0 2px #d4ab6209}
+.roadCard21 .face21{width:clamp(64px,18vw,110px)}
+.roadCard21>span>*{display:block}
+.roadCard21 small,.roadhead21 small{color:#bcb89c;letter-spacing:.04em;font-size:12px}
+.roadCard21 strong,.roadhead21 strong{color:#ffdf9d;font:700 18px/1.5 'Microsoft YaHei',system-ui}
+.roadCard21 em{font-style:normal;color:#a2cbbf;margin-top:5px;font-size:13px}
+button.roadCard21:hover,button.roadCard21:focus-visible{border-color:#ffe2a1;background:linear-gradient(110deg,#504d31,#24322c)}
+.codex-pane .chooseRoute21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.chooseRoute21>button{padding:9px 4px;display:grid;text-align:center;gap:4px;justify-items:center}
+.chooseRoute21 button.picked21,.codex-pane button.roadLink21:not(.dim21){color:#ffe3ac;border-color:#c39953;background:linear-gradient(146deg,#4a4533,#2b3126)}
+.chooseRoute21 button small{font-size:12px;font-weight:400}
+.codex-pane button.roadLink21.dim21{font-size:13px;background:#141e1d;color:#bbbcac;border:1px solid #565845}
+.codex-pane button.red21{font-size:14px;background:linear-gradient(#592f24,#321d1a);color:#ffd6ba;border-color:#b16a4d}
+.routeTable21{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.routeTable21>div{padding:6px;background:linear-gradient(90deg,#45604b52 var(--done),#151d19 var(--done));border-bottom:2px solid #9f8141;display:flex;justify-content:space-between;gap:4px;align-items:center;color:#efe9d4;font-size:14px}
+.routeTable21 b{color:#fbd394}
+.routeTable21 .done21{border-color:#5e9880;color:#b8ddcb}
+.routeTable21 .done21 b{color:#90ebc9}
+.roadhead21{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.roadhead21>div{display:grid;gap:2px}
+.roadhead21 span{font-size:14px;color:#e8e6d6}
+.roadJournal21{display:grid;gap:6px;font:13px/1.55 system-ui}
+.roadJournal21 .face21{width:58px}
+.roadJournal21 .roadCard21{padding:6px;gap:8px;font-size:13px}
+.roadJournal21 .roadCard21 strong{font-size:15px}
+.roadJournal21 p.miss21{color:#ffb995}
+#shadow [hidden],#quick21[hidden]{display:none!important}
+#shadow .status21{position:absolute;display:flex;gap:5px;top:calc(73px + env(safe-area-inset-top));left:10px;right:352px;pointer-events:none}
+#shadow .status21 :is(#civil-line,#shadow-raid){pointer-events:auto;position:static;max-width:63%;padding:5px 9px;min-height:36px;font:600 13px/1.35 system-ui;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#shadow .status21 #civil-line{max-width:36%}
+#shadow .quick21{position:absolute;right:352px;bottom:10px}
+#shadow .quick21 button{display:flex;align-items:center;gap:6px;color:#f3d79f;background:#192420f5;padding:4px 8px;border:1px solid #a59066}
+.quick21 .face21{width:32px}
+.quick21 .face21+.face21{margin-left:-11px}
+#shadow .control21{pointer-events:none}
+#shadow #post21{border-color:#98bc9c;color:#cbffe6;background:linear-gradient(#375446,#1a392f)}
+#shadow #post21.bright21{border-color:#e6ca88;color:#ffd484;background:linear-gradient(#69532e,#372619)}
+#shadow #cabtab21{position:relative}
+#shadow #cabtab21:not(.active){color:#8fe9cd;border-color:#5a947f}
+#shadow .ticker21{display:grid;gap:4px;margin:6px 0 0}
+#shadow .ticker21 button{border:0;border-left:2px solid #ab9767;text-align:left;line-height:1.45;font-size:13px;min-height:34px;background:#0c1716ad;color:#ece0ba;padding:5px 9px}
+#shadow .ticker21 button.chase21,#shadow .ticker21 button.hot21{color:#ffb997;border-color:#cd644b;background:#39241dd9}
+.night21 #s-act .muted{opacity:.72}
+.night21 #s-selected button:first-child{line-height:1.35;text-align:left}
+.night21 #s-act button.kit10{font-weight:600}
+#shadow.night21 #s-act .safe21{color:#96e8c6}
+.preview21{display:flex;gap:5px;margin:2px 0;max-width:100%;flex-wrap:wrap}
+.preview21>div{display:grid;flex:auto;min-width:58px;justify-items:center;align-items:center;color:#f6d698;background:#2c352d;border:1px solid #776140;padding:7px 4px}
+.preview21 small{font:12px/1.4 system-ui;color:inherit}
+.preview21 strong{font:700 16px/1.45 system-ui}
+.preview21 .warn21,.break21 .warn21{color:#ffb591;background:#4e2f25}
+.preview21 .safe21,.break21 .safe21{color:#a0efcd;background:#1a4235}
+.codex-pane p.odds21{padding:6px 10px;color:#ffcfaa;background:#3d271d;font-size:14px}
+.codex-pane p.odds21.doomed21{color:#fff0d9;background:#842f20;border-left:4px solid #fb9969}
+.break21{color:#eee3ce;background:#242820;border:1px solid #776140}
+.break21 summary,.break21 p{font-size:14px;padding:8px;cursor:pointer}
+.break21 p{display:flex;justify-content:space-between;padding:5px 10px;cursor:default}
+.break21 p b{padding:1px 7px}
+.codex-pane button.other21{color:#d5decf;border-color:#5b756c;font-size:14px;background:linear-gradient(#2b463e,#202e2a)}
+@media(min-width:1100px) and (min-height:600px){
+ body.night21 #workspace-main{right:374px}
+ .night21 #shadow aside{width:374px;padding:14px 16px}
+ .night21 #shadow header,#shadow .status21,#shadow .quick21{right:384px}
+ .night21 #s-act button.kit10{font-size:15px;gap:4px}
+ .night21 #s-act button.kit10 small{font-size:12px}
+ .night21 #s-selected p{font-size:13px}
+}
+@media(max-width:767px) and (orientation:portrait),(max-width:559px){
+ #shadow .quick21{display:none}
+ #shadow .status21{top:calc(58px + env(safe-area-inset-top));left:4px;right:4px}
+ #shadow .status21 :is(#civil-line,#shadow-raid){padding:4px 6px;min-height:30px;flex:1;text-align:left;font-size:11.5px}
+ #shadow .status21 #civil-line{max-width:36%}
+ .night21 #s-tools{gap:3px}
+ .night21 #s-tools button{padding:3px;min-height:37px}
+ .night21 #shadow aside{padding:4px 7px max(6px,env(safe-area-inset-bottom))}
+ .night21 #shadow nav,.night21 #s-near{gap:4px}
+ .night21 #shadow nav button{font-size:13px;min-height:38px}
+ .night21 #s-act button.kit10{min-height:53px;gap:2px}
+ .night21 #s-selected p{line-height:1.55}
+ .night21 #s-selected .zone-here{min-height:22px}
+ .night21 #s-selected button:first-child{min-height:27px}
+ .night21 #s-act button.kit10 small{font-size:11px}
+ #shadow .ticker21 button{font-size:12px;min-height:32px;padding:5px}
+ #shadow .ticker21 #last21{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #shadow .ticker21{grid-template-columns:minmax(0,1fr)}
+ #shadow #s-near button{min-height:33px}
+ .post21 .codex-body{padding:9px;gap:8px}
+ .routeTable21>div{font-size:12px}
+ .codex-pane .roadCard21{gap:9px}
+ .roadCard21 em{font-size:12px}
+ .preview21>div{padding:4px}
+ .preview21 strong{font-size:14px}
+}
+@media(max-height:520px) and (min-width:560px){
+ #shadow .status21{left:max(4px,env(safe-area-inset-left));right:236px;top:58px;gap:4px}
+ #shadow .status21 :is(#civil-line,#shadow-raid){font-size:11px;padding:3px;min-height:30px}
+ #shadow .quick21{display:none}
+ .night21 #shadow #s-tools{max-width:calc(100vw - 242px);bottom:4px;gap:3px}
+ .night21 #shadow #s-tools button{min-height:34px;padding:3px 6px;font-size:12px}
+ .night21 #shadow nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+ .night21 #shadow nav button{padding:3px;min-height:32px}
+ .night21 #s-selected p{line-height:1.5}
+ .night21 #s-selected button:first-child{min-height:27px}
+ .night21 #s-near,.night21 #shadow nav{margin:4px 0}
+ .night21 #s-act button.kit10{min-height:51px}
+ .night21 #s-selected .zone-here{font-size:11px}
+}
+@media(max-width:376px){
+ .night21 #shadow #s-tools button{font-size:12px;padding:2px}
+ .night21 #shadow nav button{font-size:12px}
+ .night21 #s-act button.kit10 small{font-size:10px}
+ .night21 #s-selected button:first-child{font-size:13px}
+}
+.roadStill21{overflow:hidden;isolation:isolate}
+.roadStill21 .plate21{position:absolute;inset:0;display:block;background:url(roads21.png) no-repeat;background-size:202% 303%}
+.codex-pane .branch21{position:relative;isolation:isolate;overflow:hidden;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#f2e9ce;border-color:#be9d64;background:#132123;min-height:clamp(108px,21dvh,194px);padding:14px 16px;box-shadow:inset 0 0 0 2px #342814}
+.branch21 .roadStill21{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.branch21:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#101718fa 0,#152123a3 42%,#0c131506 80%);z-index:-1}
+.branch21 strong{font:700 19px/1.4 system-ui;color:#ffe4ae;text-shadow:0 2px 4px #181007}
+.branch21 span{font:14px/1.5 system-ui;color:#fbf6e8;text-shadow:0 1px 4px #121413}
+.codex-pane .branch21:is(:hover,:focus-visible){border-color:#ffe3a3;box-shadow:0 0 0 2px #a79153}
+@media(max-height:520px) and (min-width:560px){
+ .post21 .codex-body:has(.branch21){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .post21 .codex-body:has(.branch21)>p{grid-column:1/-1}
+ .codex-pane .branch21{padding:10px;min-height:146px}
+}
+
+</style>
+<style>
+#live20 .steps21,#live20 .proof21,#live20 .flag21,#live20 .calls21,#live20 .peer21{pointer-events:none}
+#live20 :is(.steps21,.flag21,.proof21){font:600 12px/1.38 system-ui}
+#live20 .steps21{color:#99dcc9;flex:0 0 auto;max-width:70px;letter-spacing:.06em}
+#live20 .flag21{display:block;color:#9bdfc5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#live20 .flag21.bad21{color:#f4a27d}
+#live20 .peer21{position:absolute;left:9px;top:44px;width:55px;border-radius:3px}
+#live20[data-where=map]:not(.mini20,.closed20){
+ color:#f2edda;background:linear-gradient(115deg,#22382ffa 0,#122121fa 72%),#111d1b;
+ padding:5px 9px 8px;border:1px solid #b4a16d;border-top:2px solid #e9c784;border-radius:4px;box-shadow:0 5px 12px #05100f54;
+ max-height:var(--room20);overflow:visible
+}
+#live20[data-where=map].danger20:not(.mini20,.closed20){background:linear-gradient(127deg,#48271f,#241e1ef7);border-color:#d2845e}
+#live20[data-where=map]:not(.mini20,.closed20) .body20{margin:4px 0 0 66px;min-height:58px;max-height:min(115px,calc(var(--room20) - 54px));padding:0 0 2px;scrollbar-width:thin}
+#live20[data-where=map].lit21:not(.mini20,.closed20) .body20{max-height:min(112px,calc(var(--room20) - 95px))}
+#live20 .body20 p{color:#e9e9dc}
+#live20 .body20 strong{font-size:16px;line-height:1.3;margin:0 0 3px;color:#ffde9d}
+#live20 .ribbon20{gap:5px}
+#live20 .ribbon20 :is(button,select){border-color:#71807477;background:#162b27e0;color:#ddedda;min-height:31px}
+#live20 .ribbon20 button#off20{color:#c8cebf}
+#live20 .ribbon20 #choose20{width:78px;padding-inline:3px;font:13px/1.3 system-ui}
+#live20 .calls21{display:flex;gap:6px;margin-top:5px}
+#live20 .calls21 button{flex:1;min-width:0;min-height:39px;line-height:1.3;white-space:normal;word-break:break-word;border-radius:3px;font-size:14px;letter-spacing:.01em;padding:5px}
+#live20 .calls21 #find20{background:linear-gradient(#f6dcaa,#d4ae69);color:#221d11;font-weight:750;box-shadow:0 1px 3px #070a0b66;border:1px solid #ffdf9f}
+#live20 .calls21 #another21{background:linear-gradient(#30544b,#1c3934);color:#d3eee4;border-color:#83ab95}
+#live20 .calls21 #why21{flex:0 0 62px;background:#112523e3;color:#d4e5dc}
+#live20 .calls21 button:active{filter:brightness(.9)}
+#live20 .body20.scroll20{pointer-events:auto;overscroll-behavior:contain}
+#live20[data-where=book]:not(.mini20,.closed20){background:linear-gradient(135deg,#203a33,#172a28);padding:4px 9px 6px;margin:4px 7px}
+#live20[data-where=book] .body20{max-height:88px}
+#live20[data-where=book] .body20 strong{font-size:15px}
+#live20[data-where=book] .body20 p{font-size:13px}
+#live20:is(.mini20,.closed20) :is(.peer21,.calls21,.steps21){display:none}
+#live20.closed20 #on20{background:#192e29e6;color:#f0d9a2;border-color:#ad925b}
+#live20.mini20 .ribbon20{min-width:198px}
+@media(max-width:560px),(max-height:570px),(max-width:935px) and (orientation:portrait){
+ #live20[data-where=map]:not(.mini20,.closed20){padding:3px 6px 5px}
+ #live20 .ribbon20{gap:3px}
+ #live20 .ribbon20 :is(button,select){font-size:12px;min-height:30px;padding:2px 6px}
+ #live20 .ribbon20 #choose20{width:74px;height:30px}
+ #live20 .ribbon20 .steps21{font-size:11px;letter-spacing:0}
+ #live20 .ribbon20 span{font-size:12px}
+ #live20 .peer21{top:39px;width:48px;left:6px}
+ #live20[data-where=map]:not(.mini20,.closed20) .body20{margin:3px 0 0 56px;min-height:50px;max-height:calc(var(--room20) - 46px);padding:0}
+ #live20[data-where=map].lit21:not(.mini20,.closed20) .body20{max-height:calc(var(--room20) - 87px)}
+ #live20 .body20 strong{font-size:14.5px;margin-bottom:1px;line-height:1.28}
+ #live20 .body20 p{font-size:13px;line-height:1.38}
+ #live20 .flag21{font-size:11.5px}
+ #live20 .calls21{margin-top:4px;gap:4px}
+ #live20 .calls21 button{font-size:13px;min-height:36px;padding:4px 5px}
+ #live20 .calls21 #why21{flex-basis:53px}
+ #live20[data-where=book] .body20 p{font-size:12.5px}
+ #live20[data-where=book] .body20 strong{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #live20[data-where=map].lower20{top:var(--y20);bottom:auto}
+ #live20 .peer21{width:44px}
+ #live20 .body20 strong{font-size:14px}
+ #live20 .body20 p{font-size:12.5px}
+ #live20.tight21 .flag21{display:none}
+ #live20[data-where=map].lit21:not(.mini20,.closed20) .body20{max-height:calc(var(--room20) - 82px)}
+ #live20[data-where=book] .ribbon20{gap:3px}
+ #live20 .calls21 button{min-height:34px}
+}
+@media(max-width:355px){
+ #live20 .ribbon20 .steps21{display:none}
+ #live20 .ribbon20 :is(button,select){padding:2px 4px}
+ #live20 .calls21 button{font-size:12px;padding:3px}
+}
+
+</style>
+<style>
+/* Inside the existing confirmation bar, never over the terrain or confirmation buttons. */
+body #workspace-main #planned-order-bar:has(#drills21){display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 10px;padding:9px;width:min(670px,calc(100% - 14px));max-width:calc(100% - 14px);border:1px solid #a39066;background:linear-gradient(120deg,#1a2b2bfa,#0b191dfc);box-sizing:border-box}
+body #workspace-main #planned-order-bar.hidden{display:none!important}
+body #workspace-main #planned-order-bar #drills21{flex:1 0 100%;min-width:0;order:3;display:flex;flex-wrap:nowrap;gap:5px;align-items:stretch}
+body #workspace-main #planned-order-bar #drills21 button{appearance:none;min-height:45px;min-width:0;flex:1 1 0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:4px 2px;border-radius:4px;border:1px solid #64736b;background:linear-gradient(#293f3a,#162724);color:#dabf88;white-space:nowrap;text-shadow:none;cursor:pointer;font:600 14px/1.25 system-ui}
+body #workspace-main #planned-order-bar #drills21 button:disabled{opacity:.57;cursor:default}
+body #workspace-main #planned-order-bar #drills21 button.chosen21{background:linear-gradient(#604c2e,#433620);border-color:#f9cf7f;color:#ffe2ab}
+body #workspace-main #planned-order-bar #drills21 button.price21{flex:0 0 76px;color:#b8e3d9;background:#142426;letter-spacing:.02em}
+#drills21 button strong{font:inherit}
+#drills21 button small{display:block;color:#e8eeec;font:500 12px/1.15 system-ui}
+#drills21 button:focus-visible{outline:2px solid #fbe3a9}
+body #workspace-main:has(#drills21):has(#planned-order-bar:not(.hidden)) #combat-preview{bottom:var(--bar-clearance,156px)!important}
+@media(max-width:768px),(max-height:550px){
+ body #workspace-main #planned-order-bar:has(#drills21){gap:4px;padding:6px;max-height:none;max-width:calc(100% - 8px);width:calc(100% - 8px)}
+ body #workspace-main #planned-order-bar #drills21 button{min-height:41px;font-size:12px}
+ body #workspace-main #planned-order-bar #drills21{gap:3px}
+ body #workspace-main #planned-order-bar #drills21 button.price21{flex-basis:55px}
+ #drills21 button small{font-size:10.5px}
+ body #workspace-main #planned-order-bar:has(#drills21) #po-div-hint{display:none}
+ body #workspace-main #planned-order-bar:has(#drills21) #po-route-title{overflow:hidden;text-overflow:ellipsis;max-width:76vw}
+}
+@media(max-height:520px) and (orientation:landscape){
+ body #workspace-main #planned-order-bar:has(#drills21){padding:4px;max-height:114px;bottom:4px}
+ body #workspace-main #planned-order-bar:has(#drills21)>div:first-child{display:none}
+ body #workspace-main #planned-order-bar #drills21 button{min-height:36px;font-size:12px;padding:3px}
+}
+@media(max-width:368px){
+ body #workspace-main #planned-order-bar #drills21 button{font-size:11px}
+ body #workspace-main #planned-order-bar #drills21 button.price21{flex-basis:48px}
+}
+
+</style>
+</head>
 <body class="flex flex-col h-screen w-screen overflow-hidden">
 
   
@@ -3418,7 +3658,7 @@ addEventListener('appinstalled',()=>{
    <button id="btn-close-mobile-install" class="btn-tac" aria-label="关闭安装窗口">✕</button>
   </div>
   <div class="mobile-body15">
-   <div id="native15" hidden><strong>安卓离线版　1.2.1</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
+   <div id="native15" hidden><strong>安卓离线版　2.0.0</strong><p>已内置战场、剧情与全部 899 份军队动画。主战役存档可从存档菜单导出，首页导入。卸载会移除应用内存档。</p></div>
    <div id="not-native15">
     <p id="embedded15" hidden>应用内浏览器可能拦截下载。请点右上角菜单，选择「在浏览器中打开」，或复制本页链接。</p>
     <div class="pocket-row" id="qr15">
@@ -3437,7 +3677,7 @@ addEventListener('appinstalled',()=>{
 </section>
 <section id="download-armies" hidden>
   <strong>下载到浏览器 · 离线游玩</strong>
-  <p id="cache-progress" aria-live="polite">地图、战役和 899 份军队动画，完整下载约 168 MB。可暂停续传。</p>
+  <p id="cache-progress" aria-live="polite">地图、战役和 899 份军队动画，完整下载约 175 MB。可暂停续传。</p>
   <progress id="meter16" aria-label="离线资源下载进度" hidden max="1" value="0"></progress>
   <button id="cache-army" type="button">下载全部离线资源</button>
   <p id="offline-hint16" hidden>请保持本页打开。清除网站数据会移除存档与离线资源。</p>
@@ -3446,7 +3686,7 @@ addEventListener('appinstalled',()=>{
     <section id="apk-card15">
      <strong>安卓离线版</strong>
      <p>Android 8 及以上，已包含全部模型。点开下载好的 APK，按系统提示安装。</p>
-     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v1.2.1/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 168 MB</a>
+     <a id="apk15" href="https://github.com/CharlieW20192025/war-strategy-ww2/releases/download/android-v2.0.0/WarStrategy-WW2.apk" class="btn-brass">下载安卓 APK　约 175 MB</a>
     </section>
     <button id="copy15" class="btn-tac">复制手机安装页链接</button>
     <input id="address15" readonly aria-label="手机安装页网址" hidden value="https://charliew20192025.github.io/war-strategy-ww2/chrome.html">
